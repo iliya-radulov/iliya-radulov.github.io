@@ -45,7 +45,7 @@ cd xtts-finetune-webui
 pip install --upgrade pip
 pip install -r requirements.txt</code></pre>
     <p>Install completed cleanly — no dependency conflicts, just a genuinely heavy download (torch + full CUDA 12.1 toolkit + coqui-tts + spacy + faster-whisper, several GB total).</p>
-    <p>Hit a real GPU/PyTorch compatibility gap along the way — the RTX 5060 Ti's Blackwell architecture wasn't supported by the toolkit's pinned torch version. Full diagnosis lives with the machine's own documentation, since it's a property of the hardware, not this experiment: <a href="../../projects/active/infrastructure/ml-desktop-blackwell-fix.html">ML Desktop: Blackwell GPU Fix</a>.</p>
+    <p>Hit a real GPU/PyTorch compatibility gap along the way — the RTX 5060 Ti's Blackwell architecture wasn't supported by the toolkit's pinned torch version. Full diagnosis lives with the machine's own documentation, since it's a property of the hardware, not this experiment: <a href="../../../projects/active/infrastructure/ml-desktop-blackwell-fix.html">ML Desktop: Blackwell GPU Fix</a>.</p>
 
     <h2>Getting the dataset there</h2>
     <p>Located the round 2 Dimitar dataset on the home server (organized under <code>Dimitar_v2</code>, not the naming originally guessed):</p>
@@ -120,7 +120,7 @@ torch.load = _patched_torch_load
       <li>✅ ML Desktop's <code>xtts-finetune-webui</code> environment fully working end to end: data processing, training, and inference all confirmed functional</li>
       <li>✅ First real local GPU training run completed on the new machine</li>
       <li>✅ Genuinely interesting (if unintended) result — a Bulgarian-accented voice clone via a Russian-language proxy</li>
-      <li>Purely a curiosity thread throughout — no impact on the real <a href="../../projects/active/dimitar-voice-finetune/dimitar-finetune-round2-report.html">Dimitar/Piper voice work</a>, which remains the actual assistant voice</li>
+      <li>Purely a curiosity thread throughout — no impact on the real <a href="../../../projects/active/dimitar-voice-finetune/dimitar-finetune-round2-report.html">Dimitar/Piper voice work</a>, which remains the actual assistant voice</li>
     </ul>
   </div>
 
