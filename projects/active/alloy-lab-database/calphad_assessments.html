@@ -7,7 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/frame.css" />
 <style>
+  :root{ --frame-accent:#35e0d0; --frame-accent-ink:#06201d; --frame-surface:#101a30; --frame-border:#22304d; --frame-ink:#9aa8c7; --frame-ink-hover:#35e0d0; --frame-max:1032px; }
   :root{
     /* palette: deep vacuum blue, plasma magenta, copper, phase-line cyan */
     --bg:        #070b16;
@@ -196,9 +198,20 @@
 </style>
 </head>
 <body>
-  <div class="backbar">
-   ☰  <a href="../../../index.html">← Back to portfolio</a> ⚡ <a href="../active.html">← Back to </a>
-  </div>
+  <div class="wrap" style="padding-top:20px">
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html" class="current">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+  <a class="back-link" href="alloy-lab-database.html">← Back to Alloy Lab Database</a>
+</div>
 <header class="hero">
   <div class="wrap">
     <span class="kicker"><span class="dot"></span> CALPHAD · uncertainty quantification · Nd–Fe–B</span>
@@ -479,6 +492,12 @@ python diagnostics/sensitivity_relaxed.py       <span class="c"># re-admit the s
     </p>
   </div>
 </footer>
+<div class="wrap">
+  <footer class="frame-footer">
+    <span><em>Part of <a href="alloy-lab-database.html">Alloy Lab Database</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+</div>
 <script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
 async src="//gc.zgo.at/count.js"></script>
 </body>

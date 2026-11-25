@@ -527,10 +527,22 @@
                 display: none;
             }
         }
-    </style>
+    
+/* ---- back orb: a small figure from the page itself, links one level up ---- */
+.back-orb{position:fixed;top:14px;left:14px;z-index:999;display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  font-family:'Courier New',Courier,monospace;font-size:.78rem;letter-spacing:1px;color:#e8e0d8;}
+.back-orb .orb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;
+  background:#1a1816;border:1.5px solid #d94a4a;box-shadow:0 0 0 0 rgba(217,74,74,.25),0 2px 10px rgba(0,0,0,.45);
+  transition:transform .18s ease,box-shadow .18s ease;}
+.back-orb .orb-label{padding:5px 11px;border-radius:999px;background:#1a1816;border:1px solid rgba(217,74,74,.4);opacity:.9;transition:opacity .15s,color .15s;}
+.back-orb:hover .orb,.back-orb:focus-visible .orb{transform:scale(1.1) rotate(-8deg);box-shadow:0 0 0 5px rgba(217,74,74,.25),0 2px 10px rgba(0,0,0,.45);}
+.back-orb:hover .orb-label,.back-orb:focus-visible .orb-label{opacity:1;color:#d94a4a;}
+.back-orb:focus-visible{outline:2px solid #d94a4a;outline-offset:4px;border-radius:999px;}
+@media (max-width:520px){.back-orb .orb-label{display:none;}.back-orb .orb{width:44px;height:44px;}}
+</style>
 </head>
 <body>
-<a href="rag-triz.html" style="position:fixed;top:16px;left:16px;z-index:999;color:var(--accent-color);font-family:var(--font-family, sans-serif);font-size:0.8rem;text-decoration:none;opacity:0.6;letter-spacing:1px;">← TRIZ + RAG</a>
+<a class="back-orb" href="rag-triz.html" aria-label="Back to TRIZ + RAG" title="Back to TRIZ + RAG"><span class="orb" aria-hidden="true">🕊️</span><span class="orb-label">← TRIZ + RAG</span></a>
 
     <!-- ============================================================
     NOISE BACKGROUND
