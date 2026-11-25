@@ -1,110 +1,75 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Active Projects — Iliya Angelov Radulov</title>
+  <title>What I stand for — Iliya Angelov Radulov</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="../../assets/frame.css" />
 </head>
 <body class="subpage-body">
   <nav class="subpage-nav">
     <a href="../../index.html">🏠 Home</a>
-    <a href="../../projects/active/active.html" >⚡ Active</a>
+    <a href="../../projects/active/active.html">⚡ Active</a>
     <a href="../../projects/recent/recent.html">🕓 Recent</a>
     <a href="../../projects/former/former.html">📁 Former</a>
-    <a href="../../manuscripts/manuscripts.html"> 🗂️ Manuscripts</a>
+    <a href="../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
     <a href="../../index.html#scientific">🔬 Scientific Background</a>
-    <a href="../../index.html#fragments" class="current">🧩 Fragments</a>
+    <a href="../../index.html#stand" class="current">🧭 What I stand for</a>
+    <a href="../../index.html#tinker">🛠️ What I tinker with</a>
     <a href="../../index.html#gallery">🖼️ Gallery</a>
   </nav>
 
   <div class="section-head">
-    <div class="eyebrow">Portfolio / Fragments</div>
-    <h2>Active</h2>
+    <div class="eyebrow">Portfolio / What I stand for</div>
+    <h2>Thoughts &amp; opinions</h2>
   </div>
-  <p class="subpage-intro">My thoughts about certain topics provoked by readings or discussions..</p>
+  <p class="subpage-intro">My thoughts about certain topics, provoked by readings or discussions. Positions I am willing to defend, and to change when someone shows me a better argument.</p>
 
   <div class="tag-filter">
     <span class="filter-tab active" data-filter="all" onclick="filterCards(this)">All</span>
     <span class="filter-tab" data-filter="thoughts" onclick="filterCards(this)">🫀 Thoughts</span>
     <span class="filter-tab" data-filter="opinions" onclick="filterCards(this)">🫁 Opinions</span>
-    <span class="filter-tab" data-filter="ideas" onclick="filterCards(this)">🧠 Ideas</span>
   </div>
 
   <div class="subpage-grid" id="card-grid">
-    <a class="project-card" data-domain="thoughts" href="../active_fragments/newton-einstein/newton-einstein.html">
+    <a class="project-card" data-domain="thoughts" href="newton-einstein/newton-einstein.html">
       <span class="tag">🫀 Thoughts</span>
       <h4>Newton vs. Einstein · The Monitor Event Horizon</h4>
       <p>The right to be forgotten only makes sense in a world where forgetting is the default and remembering is the exception.</p>
       <div class="project-links"><span>→</span></div>
-    </a> 
+    </a>
 
-    <a class="project-card" data-domain="maker" href="../active_fragments/3D/makeblock_grbl_upgrade.html">
-      <span class="tag">🧠 Ideas</span>
-      <h4>Reviving a Dead Laser Cutter: Belt Holders to GRBL</h4>
-      <p>A 2015 Makeblock laser, dead since 2017 — brittle plastic reprinted, a custom protocol reverse-engineered, and a GRBL board wired, calibrated, and engraving.</p>
+    <a class="project-card" data-domain="opinions" href="../../projects/recent/ai-stack-verification/ai-stack-verification.html">
+      <span class="tag">🫁 Opinions</span>
+      <h4>Physics First, Verification Always</h4>
+      <p>A working position on where AI actually belongs in real scientific work: a prediction is a hypothesis to verify, not an answer to act on.</p>
       <div class="project-links"><span>→</span></div>
     </a>
 
-    <a class="project-card" data-domain="ideas" href="../active_fragments/rag-triz/rag-triz.html">
-      <span class="tag">🧠 Ideas</span>
-      <h4>TRIZ + RAG: Asking Authors Different Questions </h4>
-      <p>Small local Ollama-based RAG systems, started small to test the concept...</p>
-      <div class="project-links"><span>→</span></div>
-    </a> 
-
-    <a class="project-card" data-domain="opinions" href="../active_fragments/rag-triz/data-ethics-case-file.html">
+    <a class="project-card" data-domain="opinions" href="rag-triz/data-ethics-case-file.html">
       <span class="tag">🫁 Opinions</span>
       <h4>Data Ethics: Case Study</h4>
       <p>A case study on the ethical implications of data usage in AI development. Five witnesses called. Five questions, one each. None of them human...</p>
       <div class="project-links"><span>→</span></div>
-    </a>  
-    
-    <a class="project-card" data-domain="opinions" href="../active_fragments/bureau-of-borrowed-words/bureau-of-borrowed-words.html">
+    </a>
+
+    <a class="project-card" data-domain="opinions" href="bureau-of-borrowed-words/bureau-of-borrowed-words.html">
       <span class="tag">🫁 Opinions</span>
       <h4>Do we really talk about art, science and ethics here?</h4>
       <p>Filed during Data Ethics Week, on the case of three compound terms claiming descent from older, harder-won disciplines.</p>
       <div class="project-links"><span>→</span></div>
     </a>
 
-    <a class="project-card" data-domain="opinions" href="../active_fragments/bureau-of-endorsements/bureau-of-endorsements.html">
+    <a class="project-card" data-domain="opinions" href="bureau-of-endorsements/bureau-of-endorsements.html">
       <span class="tag">🫁 Opinions</span>
       <h4>Nineteen Years on arXiv, One Week Spent Asking Permission</h4>
       <p>A filter meant to catch spam ends up filtering for community membership instead — and a genuine offer to anyone stuck the way I was.</p>
       <div class="project-links"><span>→</span></div>
     </a>
-
-    <a class="project-card" data-domain="ideas" href="../active_fragments/xtts-voice-experiments/xtts-first-training-run.html">
-      <span class="tag">🧠 Ideas</span>
-      <h4>XTTS: First Training Run, and an Accidental Bulgarian Dialect</h4>
-      <p>Fine-tuned XTTS using Russian as a Bulgarian stand-in — the result sounded like a real, historically-isolated dialect, entirely by accident.</p>
-      <div class="project-links"><span>→</span></div>
-    </a>
-
-    <a class="project-card" data-domain="interdisciplinary" href="../active_fragments/3D/my_first_print.html">
-      <span class="tag">🧠 Ideas</span>
-      <h4>Design and print hex holes: learning FreeCAD</h4>
-      <p>A small project to revive my old Makeblock laser cutter.</p>
-      <div class="project-links"><span>→</span></div>
-    </a> 
-
-
-    <a class="project-card" data-domain="ideas" href="../active_fragments/lualatex-kit/lualatex-kit.html">
-      <span class="tag">🧠 Ideas</span>   
-      <h4>Modern LuaLaTeX Guide</h4>
-      <p>LuaLaTeX for linguists and computational researchers. One narrative tutorial. Written in 2026 for a student who just inherited a decade of stale advice from the internet.</p>
-      <div class="project-links"><span>→</span></div>
-    </a>
-<!--    
-    <a class="project-card" data-domain="interdisciplinary" href="../fragments/coming_soon/so101-data-poisoning.html">
-      <span class="tag">🎯 Interdisciplinary</span>
-      <h4>Data Poisoning on a Robot Arm: A Negative Result, Then a Working One</h4>
-      <p>A text-trigger backdoor attempt revealed an architectural dead end — then a corrected, genuinely working visual backdoor confirmed the fix.</p>
-      <div class="project-links"><span>→</span></div>
-    </a>
-   
-    -->
+  </div>
 
 <script>
   function filterCards(tab) {

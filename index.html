@@ -57,7 +57,8 @@
     <a href="#" onclick="show('resume', this)"><span class="dot"></span> Résumé</a>
     <a href="#" onclick="show('projects', this)"><span class="dot"></span> Projects</a>
     <a href="#" onclick="show('scientific', this)"><span class="dot"></span> Scientific Background</a>
-    <a href="#" onclick="show('fragments', this)"><span class="dot"></span> Fragments</a>
+    <a href="#" onclick="show('stand', this)"><span class="dot"></span> What I stand for</a>
+    <a href="#" onclick="show('tinker', this)"><span class="dot"></span> What I tinker with</a>
     <a href="#" onclick="show('gallery', this)"><span class="dot"></span> Gallery</a>
   </nav>
 </aside>
@@ -101,6 +102,10 @@
     <div class="resume-block">
       <h3>Education</h3>
       <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">2026 – 2027</div>
+          <div class="tl-body"><h4>IT Specialist in Data Science &amp; AI</h4><div class="where">WBS CODING SCHOOL, Berlin</div><p>Further training in machine learning, SQL and data analysis, including a compulsory 8-week internship (January – March 2027). Final project: <a href="projects/active/alloy-lab-database/closing-the-loop.html" style="color:var(--phoenix-light)">Closing the Loop</a>, a checkable prediction ledger for materials research.</p></div>
+        </div>
         <div class="tl-item">
           <div class="tl-year">2005 – 2008</div>
           <div class="tl-body"><h4>PhD in Condensed Matter Physics</h4><div class="where">Institute of Solid State Physics, Bulgarian Academy of Sciences</div><p>Magnetic properties of rare earth manganites</p></div>
@@ -155,12 +160,12 @@
       <h2>Projects</h2>
     </div>
     <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:36px;line-height:1.7;">
-      Coding, maker, and interdisciplinary work — organized by status. Filter by topic once inside.
+      Two long-running projects, finished work, and earlier years — organized by status. Small experiments live under “What I tinker with”.
     </p>
     <div class="hub-grid">
       <a class="hub-card" href="projects/active/active.html">
         <div class="hub-thumb">⚡</div>
-        <div class="hub-info"><div class="hub-title">Active</div><div class="hub-desc">What I'm working on right now.</div></div>
+        <div class="hub-info"><div class="hub-title">Active</div><div class="hub-desc">Two long-running projects, each told as a timeline: the alloy lab database and the robot.</div></div>
         <div class="hub-arrow">→</div>
       </a>
       <a class="hub-card" href="projects/recent/recent.html">
@@ -191,7 +196,7 @@
       <div class="project-category">
         <div class="category-header" onclick="toggleCategory(this)">
           <h3>🔬 Scientific Projects</h3>
-          <span class="badge">4</span>
+          <span class="badge">5</span>
         </div>
         <div class="category-grid">
           <a class="project-card" href="sci_projects/mc/magnetocaloric.html">
@@ -218,24 +223,48 @@
             <p>From lab to pilot scale — processing and optimization.</p>
             <div class="project-links"><span>→</span></div>
           </a>
+          <a class="project-card" href="sci_projects/ds/ds.html">
+            <span class="tag">Research · Data science</span>
+            <h4>Data Science for Materials Research</h4>
+            <p>Machine learning kept honest: validate, report the spread, write predictions down first.</p>
+            <div class="project-links"><span>→</span></div>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FRAGMENTS HUB -->
-  <section class="section" id="fragments">
+  <!-- WHAT I STAND FOR (was Fragments) -->
+  <section class="section" id="stand">
     <div class="section-head">
       <div class="eyebrow">Portfolio</div>
-      <h2>Fragments</h2>
+      <h2>What I stand for</h2>
     </div>
     <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:36px;line-height:1.7;">
-      My thoughts, opinions, and ideas — not organized. Just look inside. 
+      Thoughts and opinions, provoked by readings and discussions. Not organized. Just look inside.
     </p>
     <div class="hub-grid">
       <a class="hub-card" href="fragments/active_fragments/active_fragments.html">
-        <div class="hub-thumb">🧩 </div>
-        <div class="hub-info"><div class="hub-title">Active</div><div class="hub-desc">What I'm thinking about right now.</div></div>
+        <div class="hub-thumb">🧭</div>
+        <div class="hub-info"><div class="hub-title">Thoughts &amp; opinions</div><div class="hub-desc">What I'm thinking about right now.</div></div>
+        <div class="hub-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- WHAT I TINKER WITH -->
+  <section class="section" id="tinker">
+    <div class="section-head">
+      <div class="eyebrow">Portfolio</div>
+      <h2>What I tinker with</h2>
+    </div>
+    <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:36px;line-height:1.7;">
+      One-day projects and curiosity tests: does it work? Small, finished, sometimes accidentally interesting.
+    </p>
+    <div class="hub-grid">
+      <a class="hub-card" href="fragments/tinkering/tinkering.html">
+        <div class="hub-thumb">🛠️</div>
+        <div class="hub-info"><div class="hub-title">Small projects</div><div class="hub-desc">A revived laser cutter, local RAG, a Bulgarian dialect by accident, LuaLaTeX.</div></div>
         <div class="hub-arrow">→</div>
       </a>
     </div>
@@ -294,7 +323,8 @@
 
   // Support deep-linking from other pages, e.g. index.html#gallery
   function showFromHash() {
-    const id = window.location.hash.replace('#', '');
+    let id = window.location.hash.replace('#', '');
+    if (id === 'fragments') id = 'stand';   // old links keep working
     if (!id) return;
     const target = document.getElementById(id);
     if (!target || !target.classList.contains('section')) return;

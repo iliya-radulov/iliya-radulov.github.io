@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage 4: stop rules written down before the answer — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+  <style>
+    /* HUB PAGE: own palette, free design. Frame (nav/back/footer) comes from frame.css. */
+    :root { --bg:#070b16; --panel:#101a30; --line:#22304d; --ink:#e8eefc; --muted:#9aa8c7; --accent:#35e0d0; --accent-ink:#06201d; --warn:#ff9a3c;
+      --frame-accent: var(--accent); --frame-accent-ink: var(--accent-ink); --frame-surface: var(--panel);
+      --frame-border: var(--line); --frame-ink: var(--muted); --frame-ink-hover: var(--accent); --frame-max: 1040px;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background: var(--bg); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; line-height:1.65; font-size:17px; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1040px; margin:0 auto; padding: 24px 24px 0; }
+    .kicker { display:inline-block; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+      color: var(--accent); border:1px solid var(--line); background: var(--panel); padding:6px 12px; border-radius:999px; }
+    h1 { font-family:'Playfair Display',Georgia,serif; font-size: clamp(28px,5vw,46px); line-height:1.1; letter-spacing:-.01em; margin:22px 0 14px; }
+    .subtitle { font-size: clamp(17px,2vw,20px); color: var(--muted); max-width: 64ch; margin:0; }
+    .byline { margin:18px 0 0; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:13px; color: var(--muted); }
+    .stats { display:grid; grid-template-columns: repeat(4,1fr); gap:12px; margin:30px 0 8px; }
+    .stat { background: var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+    .stat .v { font-family:'Playfair Display',Georgia,serif; font-size:1.7rem; line-height:1.1; color: var(--accent); }
+    .stat .l { font-size:.82rem; color: var(--muted); margin-top:4px; }
+    section { margin-top: 46px; }
+    h2 { font-family:'Playfair Display',Georgia,serif; font-size: clamp(22px,3vw,30px); margin:0 0 12px; }
+    p { margin: 0 0 14px; max-width: 70ch; }
+    ol.steps { padding-left: 1.2em; max-width:70ch; } ol.steps li { margin-bottom: 10px; }
+    ul.plain { padding-left: 1.2em; max-width:70ch; } ul.plain li { margin-bottom: 8px; }
+    .tablewrap { overflow-x:auto; margin: 14px 0 18px; border:1px solid var(--line); border-radius:12px; background: var(--panel); }
+    table { border-collapse: collapse; width:100%; font-size:.9rem; min-width: 560px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align: top; }
+    th { font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color: var(--muted); }
+    tr:last-child td { border-bottom:0; }
+    code, .mono { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.86em; }
+    .callout { background: var(--panel); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:12px; padding:16px 20px; margin:18px 0; max-width: 78ch; }
+    .callout h3 { margin:0 0 6px; font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; }
+    .callout p:last-child { margin-bottom:0; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+    .chip { display:inline-block; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background: var(--panel); font-size:.85rem; font-weight:500; text-decoration:none; color: var(--ink); }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.hub { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    @media (max-width: 720px) { body { font-size:16px; } .stats { grid-template-columns: repeat(2,1fr); } }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html" class="current">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+  <a class="back-link" href="alloy-lab-database.html">← Back to Alloy Lab Database</a>
+
+  <header>
+    <span class="kicker">Stage 4 · paper 2 · protocol</span>
+    <h1>Stop rules written down before the answer</h1>
+    <p class="subtitle">Screening usually treats one published assessment as ground truth, although independent assessments disagree. This protocol builds an ensemble of them and decides in advance when to stop.</p>
+    <p class="byline">I. Radulov · 24 November 2026 · preprint (Zenodo)</p>
+    <div class="stats"><div class="stat"><div class="v">3</div><div class="l">pre-registered stop rules</div></div><div class="stat"><div class="v">4</div><div class="l">systems tested</div></div><div class="stat"><div class="v">2</div><div class="l">informative</div></div><div class="stat"><div class="v">2</div><div class="l">gates failed, and reported</div></div></div>
+  </header>
+
+  <section><h2>The idea</h2>
+    <p>Computational screening with CALPHAD thermodynamics usually treats one published assessment as ground truth, although independent assessments disagree. The protocol merges all available binary assessments of a ternary system into an ensemble of databases, and then decides <em>in advance</em> when the result is worth interpreting.</p>
+  </section>
+
+  <section><h2>The protocol</h2>
+    <ol class="steps">
+      <li>Merge every combination of the available binary assessments into one database each.</li>
+      <li>Keep only the combinations that reproduce their own binaries.</li>
+      <li>Compute one scalar observable for each survivor.</li>
+      <li>Apply three pre-registered stop rules <em>before any interpretation</em>: <strong>survival</strong> (enough combinations remain), <strong>lineage coverage</strong> (enough independent assessments are represented) and <strong>signal against noise</strong> (the signal stands out of the noise).</li>
+    </ol>
+    <p>If a gate fails, that line of work stops. A failed gate is a result and is reported as one: no rescue, no re-gating.</p>
+  </section>
+
+  <section><h2>Four systems</h2>
+    <div class="tablewrap"><table><thead><tr><th>System</th><th>Outcome</th><th>Note</th></tr></thead><tbody><tr><td>Nd–Fe–B</td><td>informative</td><td>computed before the gates were adopted</td></tr><tr><td>Al–Fe–Mn</td><td>informative</td><td>computed before the gates were adopted</td></tr><tr><td>Ni–Mn–Sn</td><td>gates failed</td><td>descriptor not informative for this system</td></tr><tr><td>Cr–Fe–Ni</td><td>gate failed (G3)</td><td>σ stabilisation not informative for the class question in this system</td></tr></tbody></table></div>
+    <p>The two informative systems were run before the gates existed, so they were not tested by them. Only the two failures show the rules working as designed.</p>
+  </section>
+
+  <section><h2>The two negative gates</h2>
+    <p><strong>Ni–Mn–Sn.</strong> All three gates failed.</p>
+    <div class="tablewrap"><table><thead><tr><th>Gate</th><th>Result</th><th>Pass</th></tr></thead><tbody><tr><td>G1 survival</td><td>24 of 154 combinations (criterion: at least 40)</td><td>no</td></tr><tr><td>G2 lineages</td><td>Mn–Ni 3, Ni–Sn 1, Mn–Sn 2</td><td>no</td></tr><tr><td>G3 signal / noise at 1000 K</td><td>signal 1.29, noise 0.96, ratio 1.35</td><td>no</td></tr></tbody></table></div>
+    <p><strong>Cr–Fe–Ni.</strong> The pre-registration was frozen on 19 November, and the checksums of the note and all scripts were compared on the running machine before the first run. The steps were run once, in order, with no stated deviation. G1 and G2 passed; G3 failed.</p>
+    <div class="tablewrap"><table><thead><tr><th>Gate</th><th>Result</th><th>Criterion</th><th>Pass</th></tr></thead><tbody><tr><td>G1 survival</td><td>81 of 288</td><td>at least 60</td><td>yes</td></tr><tr><td>G2 coverage (best file per σ convention)</td><td>15 / 15 / 17 survivors</td><td>at least 5 each</td><td>yes</td></tr><tr><td>G3 σ visible at 900 K</td><td>0 of 81 with S &gt; 0.05 kJ/mol per atom</td><td>at least 80 %</td><td><strong>no</strong></td></tr></tbody></table></div>
+    <p>Before recording the failure, it was checked whether it was a fault in the scripts or a property of the system. It was a property: at the target composition, bcc plus fcc is the stable pair, and σ lies a few to a few tens of J/mol per atom above it. The class analysis was never run, because the script refuses to.</p>
+    <div class="callout"><h3>What this says, and what it does not</h3>
+      <p>It says that σ stabilisation energy at this composition cannot discriminate between the sublattice conventions. It says nothing about whether the convention matters elsewhere in composition and temperature. The prior expectation was that it would matter; a G3 failure had not been foreseen, and that is stated plainly in the record. Any new composition or temperature would be a <em>new</em> pre-registration, not a rescue.</p></div>
+  </section>
+
+  <section><h2>What the record contains</h2>
+    <p>The Zenodo record holds the paper, the scripts, the frozen pre-registration notes with their SHA-256 values, and the result tables.</p>
+    <div class="chips"><a class="chip hub" href="https://doi.org/10.5281/zenodo.24501700">Paper and record (Zenodo)</a><a class="chip" href="https://doi.org/10.5281/zenodo.23155920">All code releases</a><a class="chip" href="https://github.com/iliya-radulov/my_db_project">Repository</a></div>
+  </section>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="alloy-lab-database.html">Alloy Lab Database</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+  </div>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

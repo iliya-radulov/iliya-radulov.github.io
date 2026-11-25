@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage 3: a literature advisor and a thermodynamics module — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+  <style>
+    /* HUB PAGE: own palette, free design. Frame (nav/back/footer) comes from frame.css. */
+    :root { --bg:#f6efe4; --panel:#fffaf2; --line:#e3d4bd; --ink:#2b2118; --muted:#6d5c4c; --accent:#9a5b1a; --accent-ink:#ffffff; --warn:#b5412a;
+      --frame-accent: var(--accent); --frame-accent-ink: var(--accent-ink); --frame-surface: var(--panel);
+      --frame-border: var(--line); --frame-ink: var(--muted); --frame-ink-hover: var(--accent); --frame-max: 1040px;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background: var(--bg); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; line-height:1.65; font-size:17px; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1040px; margin:0 auto; padding: 24px 24px 0; }
+    .kicker { display:inline-block; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+      color: var(--accent); border:1px solid var(--line); background: var(--panel); padding:6px 12px; border-radius:999px; }
+    h1 { font-family:'Playfair Display',Georgia,serif; font-size: clamp(28px,5vw,46px); line-height:1.1; letter-spacing:-.01em; margin:22px 0 14px; }
+    .subtitle { font-size: clamp(17px,2vw,20px); color: var(--muted); max-width: 64ch; margin:0; }
+    .byline { margin:18px 0 0; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:13px; color: var(--muted); }
+    .stats { display:grid; grid-template-columns: repeat(4,1fr); gap:12px; margin:30px 0 8px; }
+    .stat { background: var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+    .stat .v { font-family:'Playfair Display',Georgia,serif; font-size:1.7rem; line-height:1.1; color: var(--accent); }
+    .stat .l { font-size:.82rem; color: var(--muted); margin-top:4px; }
+    section { margin-top: 46px; }
+    h2 { font-family:'Playfair Display',Georgia,serif; font-size: clamp(22px,3vw,30px); margin:0 0 12px; }
+    p { margin: 0 0 14px; max-width: 70ch; }
+    ol.steps { padding-left: 1.2em; max-width:70ch; } ol.steps li { margin-bottom: 10px; }
+    ul.plain { padding-left: 1.2em; max-width:70ch; } ul.plain li { margin-bottom: 8px; }
+    .tablewrap { overflow-x:auto; margin: 14px 0 18px; border:1px solid var(--line); border-radius:12px; background: var(--panel); }
+    table { border-collapse: collapse; width:100%; font-size:.9rem; min-width: 560px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align: top; }
+    th { font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color: var(--muted); }
+    tr:last-child td { border-bottom:0; }
+    code, .mono { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.86em; }
+    .callout { background: var(--panel); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:12px; padding:16px 20px; margin:18px 0; max-width: 78ch; }
+    .callout h3 { margin:0 0 6px; font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; }
+    .callout p:last-child { margin-bottom:0; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+    .chip { display:inline-block; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background: var(--panel); font-size:.85rem; font-weight:500; text-decoration:none; color: var(--ink); }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.hub { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    @media (max-width: 720px) { body { font-size:16px; } .stats { grid-template-columns: repeat(2,1fr); } }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html" class="current">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+  <a class="back-link" href="alloy-lab-database.html">← Back to Alloy Lab Database</a>
+
+  <header>
+    <span class="kicker">Stage 3 · measure, don’t assume · preprint 26 Oct 2026</span>
+    <h1>Measure, don’t assume</h1>
+    <p class="subtitle">Two helpers for before the synthesis: an advisor that reads the laboratory’s own books, and a CALPHAD module that says whether a phase can form. Both were measured against checks that could have come out wrong.</p>
+    <p class="byline">I. Radulov · 26 October 2026 · preprint (Zenodo)</p>
+    <div class="stats"><div class="stat"><div class="v">10 → 51 %</div><div class="l">right passage in the top five</div></div><div class="stat"><div class="v">19 → 7</div><div class="l">wrong or missing answers</div></div><div class="stat"><div class="v">72,530</div><div class="l">passages from 96 books</div></div><div class="stat"><div class="v">19,701</div><div class="l">grid points per isothermal section</div></div></div>
+  </header>
+
+  <section><h2>Why these two</h2>
+    <p>Before a new alloy is made, a researcher asks two questions that Stages 1 and 2 could not answer. What does the literature say about making something like it? And is the composition thermodynamically plausible at all: which phases are stable at the processing temperatures, and how much liquid forms on the way? Stage 3 answers them with two largely independent components.</p>
+    <p>A laboratory rarely has enough homogeneous data to train a property-prediction model from scratch, so the advisor came first. It is a bridge for the early stage of a research programme, not a permanent substitute for machine learning.</p>
+  </section>
+
+  <section><h2>The literature advisor</h2>
+    <p>The advisor retrieves passages from a locally indexed corpus of the laboratory's own books, 72,530 text chunks from 96 books in three topical collections, including OCR of scanned books. A locally hosted language model (Qwen2.5-14B, temperature 0, the four best passages as context) generates the guidance, and no data leaves the machine. The main application calls the advisor as a subprocess and gets one JSON object back; the answer is shown followed by the books it was drawn from.</p>
+    <p>The first check was qualitative: two queries whose answers the researcher knew. Both looked right, but such a check cannot say how often the right passage is found. So there is a benchmark.</p>
+  </section>
+
+  <section><h2>A benchmark that can show failure</h2>
+    <p>The benchmark has 46 questions. The author wrote 41 of them from the indexed books, each answered by a specific passage with a verbatim gold phrase. Two were dropped because their phrases turned out to be the wording of an earlier advisor answer rather than of a book, which leaves 39 scored questions, seven of them answered by Russian-language sources. Five more questions ask for something no book contains, to test whether the advisor declines; one was written by the author and four were drafted with an AI assistant and kept. The same chunks and questions were used for both embedding models, so any difference is due to the model alone.</p>
+    <div class="tablewrap"><table><thead><tr><th></th><th>all-MiniLM-L6-v2 (default)</th><th>bge-m3 (multilingual, long context)</th></tr></thead><tbody><tr><td>Right passage in the top 1</td><td>0.05</td><td>0.33</td></tr><tr><td>Right passage in the top 5</td><td>0.10 [0.04, 0.24]</td><td>0.51 [0.36, 0.66]</td></tr><tr><td>Right passage in the top 10</td><td>0.10</td><td>0.62</td></tr><tr><td>Answers correct (of 39)</td><td>17</td><td>24</td></tr><tr><td>Correct or partly correct</td><td>20</td><td>32</td></tr><tr><td><strong>Wrong or no answer</strong></td><td><strong>19</strong></td><td><strong>7</strong></td></tr><tr><td>Declined although the books contain the answer</td><td>15</td><td>4</td></tr><tr><td>Correct when the right passage was among the four</td><td>4 of 4</td><td>18 of 18</td></tr><tr><td>Answers with claims not in their passages (of 44)</td><td>3</td><td>4</td></tr><tr><td>Out-of-corpus questions correctly declined (of 5)</td><td>5</td><td>4</td></tr></tbody></table></div>
+    <p>Brackets are 95 % Wilson intervals. The answers were graded by the author.</p>
+    <p>The cause was measurable. The default model reads only the first 256 tokens of each chunk, yet the median chunk is 592 to 631 tokens long, so on average 59 to 62 % of a chunk's text never reached the embedding. It was also trained on English only, while Russian makes up 3.5 % of the synthesis and 9.2 % of the magnetic collection. Every answer whose context held the right passage was correct. The advisor kept answering fluently the whole time, which is why only a measurement made for the purpose could show it.</p>
+    <p>The numbers go both ways. With the better model the advisor makes slightly more claims that are not in its passages (4 against 3) and declines one fewer out-of-corpus question correctly (4 against 5). These differences are within the uncertainty of a small benchmark.</p>
+    <div class="callout"><h3>A language gap</h3>
+      <p>Asked in English, the advisor could practically not reach the Russian books. A Russian version of the query, searched among the Russian passages, now adds one passage from them. With it, five of seven Russian-source questions were answered correctly, four of them from the Russian source.</p></div>
+  </section>
+
+  <section><h2>The thermodynamics module</h2>
+    <p>The module selects published binary assessments from the open SGTE collection, merges them into one ternary description, and computes isothermal sections with pycalphad on a grid of 19,701 interior points. The results are served through a nearest-neighbour index to a web advisor, so a phase query no longer waits for a live equilibrium calculation of several seconds per temperature. Eight temperatures are cached.</p>
+    <p>Fe–Nd–B is used as a public validation case, and the compositions shown are representative, not taken from unpublished work. A description merged from binaries cannot contain a genuinely ternary phase, so the merged Fe–Nd–B description has fourteen phases but no Nd₂Fe₁₄B. The code does not invent it.</p>
+    <p>The merged description is checked against the binary files it was built from, at 30 points per edge. For Fe–Nd–B the largest energy difference rounds to 0.0 J/mol. The first version of the merge, which combined the files as text, failed this check by up to 155 kJ/mol.</p>
+  </section>
+
+  <section><h2>How stable would a missing phase have to be?</h2>
+    <p>Because the merged description cannot contain Nd₂Fe₁₄B, a feasibility screen asks how negative its formation energy would have to be for the phase to appear. It was verified on a hand-computable case before being applied to real data.</p>
+    <div class="tablewrap"><table><thead><tr><th>Binary descriptions used</th><th>Threshold at 800 K, kJ/mol per atom</th></tr></thead><tbody><tr><td>Open SGTE binaries, merged</td><td>−9.2 (−7.0 to −9.2 between 800 and 1500 K)</td></tr><tr><td>Binaries of Chen et al., 2019</td><td>−8.7</td></tr><tr><td>Binaries of Hallemans et al., 1995</td><td>−8.4</td></tr></tbody></table></div>
+    <p>The SGTE threshold is 0.2 to 0.8 kJ/mol per atom more negative than with the binaries of the two full ternary assessments. Combined with the SGTE binaries, the Nd₂Fe₁₄B phase of either assessment comes out stable over most of its known range, up to about 1380 K (Chen) or 1430 K (Hallemans), 20 to 70 K below the measured peritectic at 1453 K, and by at most 0.6 kJ/mol per atom. The choice of binaries moves the threshold by nearly as much as the margin by which the phase is stable, which is why the paper does not compare it with measured formation energies yet.</p>
+    <p>The screen's target has no formation entropy, so its high-temperature part is not a prediction of where Nd₂Fe₁₄B melts.</p>
+  </section>
+
+  <section><h2>Defects found on the way</h2>
+    <p>As in the earlier stages, the paper reports the engineering defects as results, each turned into a lesson.</p>
+    <ul class="plain">
+      <li>The merge silently removed iron from the liquid and the iron solid solutions, and counted shared parameters twice. Every thermodynamic result looked plausible until the merged description was compared with its source files.</li>
+      <li>A coordinate swap in the web advisor survived a qualitative check and was found by a lever-rule calculation on a screenshot.</li>
+      <li>In the advisor, truncated embeddings, colliding book identifiers (eight scanned books were never indexed) and the language gap produced no symptom at all.</li>
+      <li>For a time, the advisor that the application ran was not the one that had been evaluated.</li>
+    </ul>
+    <p>The common lesson is that a check finds defects only if its expected result is a number that could have come out wrong.</p>
+  </section>
+
+  <section><h2>Limits, stated in the paper</h2>
+    <ul class="plain">
+      <li>The benchmark is small, with 39 scored questions written and graded by one person. Only the large differences between the two models are firmly established.</li>
+      <li>The corpus consists of copyrighted books, so others can reproduce the system and the procedure, but not its answers. Answers also change with any model setting.</li>
+      <li>Formulas in an answer must be checked against the book, not against the extracted text.</li>
+      <li>A description merged from binaries has no ternary terms, so its ternary phase relations are an extrapolation.</li>
+      <li>There is no automated test suite yet, and a code review found absolute paths to the author's machine in several phase-diagram scripts.</li>
+      <li>One laboratory, one snapshot of a living codebase.</li>
+    </ul>
+  </section>
+
+  <section><h2>Cite and read</h2>
+    <div class="chips"><a class="chip hub" href="../../../manuscripts/coding/AlloyDBStage3.pdf">Paper (PDF)</a><a class="chip" href="https://doi.org/10.5281/zenodo.23666935">Preprint (Zenodo)</a><a class="chip" href="https://doi.org/10.5281/zenodo.23667266">Code release v3.0</a><a class="chip" href="https://github.com/iliya-radulov/my_db_project">Repository</a></div>
+  </section>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="alloy-lab-database.html">Alloy Lab Database</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+  </div>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage 4: rebuilding La–Fe–Si from its printed tables — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+  <style>
+    /* HUB PAGE: own palette, free design. Frame (nav/back/footer) comes from frame.css. */
+    :root { --bg:#070b16; --panel:#101a30; --line:#22304d; --ink:#e8eefc; --muted:#9aa8c7; --accent:#35e0d0; --accent-ink:#06201d; --warn:#ff9a3c;
+      --frame-accent: var(--accent); --frame-accent-ink: var(--accent-ink); --frame-surface: var(--panel);
+      --frame-border: var(--line); --frame-ink: var(--muted); --frame-ink-hover: var(--accent); --frame-max: 1040px;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background: var(--bg); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; line-height:1.65; font-size:17px; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1040px; margin:0 auto; padding: 24px 24px 0; }
+    .kicker { display:inline-block; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+      color: var(--accent); border:1px solid var(--line); background: var(--panel); padding:6px 12px; border-radius:999px; }
+    h1 { font-family:'Playfair Display',Georgia,serif; font-size: clamp(28px,5vw,46px); line-height:1.1; letter-spacing:-.01em; margin:22px 0 14px; }
+    .subtitle { font-size: clamp(17px,2vw,20px); color: var(--muted); max-width: 64ch; margin:0; }
+    .byline { margin:18px 0 0; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:13px; color: var(--muted); }
+    .stats { display:grid; grid-template-columns: repeat(4,1fr); gap:12px; margin:30px 0 8px; }
+    .stat { background: var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+    .stat .v { font-family:'Playfair Display',Georgia,serif; font-size:1.7rem; line-height:1.1; color: var(--accent); }
+    .stat .l { font-size:.82rem; color: var(--muted); margin-top:4px; }
+    section { margin-top: 46px; }
+    h2 { font-family:'Playfair Display',Georgia,serif; font-size: clamp(22px,3vw,30px); margin:0 0 12px; }
+    p { margin: 0 0 14px; max-width: 70ch; }
+    ol.steps { padding-left: 1.2em; max-width:70ch; } ol.steps li { margin-bottom: 10px; }
+    ul.plain { padding-left: 1.2em; max-width:70ch; } ul.plain li { margin-bottom: 8px; }
+    .tablewrap { overflow-x:auto; margin: 14px 0 18px; border:1px solid var(--line); border-radius:12px; background: var(--panel); }
+    table { border-collapse: collapse; width:100%; font-size:.9rem; min-width: 560px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align: top; }
+    th { font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color: var(--muted); }
+    tr:last-child td { border-bottom:0; }
+    code, .mono { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.86em; }
+    .callout { background: var(--panel); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:12px; padding:16px 20px; margin:18px 0; max-width: 78ch; }
+    .callout h3 { margin:0 0 6px; font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; }
+    .callout p:last-child { margin-bottom:0; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+    .chip { display:inline-block; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background: var(--panel); font-size:.85rem; font-weight:500; text-decoration:none; color: var(--ink); }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.hub { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    @media (max-width: 720px) { body { font-size:16px; } .stats { grid-template-columns: repeat(2,1fr); } }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html" class="current">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+  <a class="back-link" href="alloy-lab-database.html">← Back to Alloy Lab Database</a>
+
+  <header>
+    <span class="kicker">Stage 4 · paper 3 · audit</span>
+    <h1>Rebuilding a published description from its printed tables</h1>
+    <p class="subtitle">Transcription errors, a descriptor test against microstructure data, and re-optimisation attempts that failed. What the audit of a La–Fe–Si assessment found, and what it could not fix.</p>
+    <p class="byline">I. Radulov · 24 November 2026 · preprint (Zenodo)</p>
+    <div class="stats"><div class="stat"><div class="v">3</div><div class="l">sign errors found (τ4, τ5, τ6)</div></div><div class="stat"><div class="v">+84.7 → 1.76</div><div class="l">driving force, kJ/mol per atom, after the builder fix</div></div><div class="stat"><div class="v">ρ = −0.457</div><div class="l">against a registered threshold of −0.5</div></div><div class="stat"><div class="v">0 of 3</div><div class="l">re-optimisations accepted</div></div></div>
+  </header>
+
+  <section><h2>Why this paper</h2>
+    <p>Thermodynamic descriptions of La(Fe,Si)₁₃ magnetocaloric alloys exist as CALPHAD assessments, but they are usually available only as printed parameter tables. To use one, you have to rebuild it. This paper rebuilds the La–Fe–Si description of Feng et al. (2023) from its Table 5 and reports honestly what went wrong on the way.</p>
+  </section>
+
+  <section><h2>What the check found</h2>
+    <p>The working copy was checked against the page images of the paper. Three sign errors turned up in the transcription, in the τ4, τ5 and τ6 rows, and none in the cubic and tetragonal 1:13 phases τ1 and τ2. The printed table is unambiguous, so these were errors of the working copy, not of the assessment.</p>
+    <p>A second and larger defect lay in the merge builder itself. It dropped pure-element terms and produced a spurious driving force of +84.7 kJ/mol per atom instead of 1.76.</p>
+  </section>
+
+  <section><h2>A descriptor test that stayed open</h2>
+    <p>A driving-force descriptor was tested against the area fraction of a dark phase in backscattered-electron images from a suction-cast annealing series. The test was pre-registered (frozen on 16 November 2026). The correlation (Spearman ρ = −0.457) had the predicted sign but did not reach the registered threshold of −0.5, so the test is <strong>inconclusive</strong>.</p>
+  </section>
+
+  <section><h2>Three re-optimisations, none accepted</h2>
+    <p>Three variants for the τ1 and τ2 phases were tried in sequence against published phase-equilibrium data (71 equilibria of Niitsu and Kainuma, 2012), each with stated acceptance criteria. The later variants were chosen after the earlier ones failed, and none met its criteria.</p>
+    <div class="callout"><h3>Where that leaves the description</h3>
+      <p>The sign-corrected published τ1 and τ2 description remains the best available. The paper says so rather than presenting a refit that did not earn its place.</p></div>
+  </section>
+
+  <section><h2>What can and cannot be reproduced</h2>
+    <ul class="plain">
+      <li><strong>Released:</strong> the merge builder, the checks, the descriptor and the pre-registered test, the analysis of the area fractions as tables, and the scripts, frozen rules and summary results of the re-optimisations. Every file is listed with its SHA-256 value.</li>
+      <li><strong>Not released:</strong> database files (they contain parameters of published assessments), the transcribed tables of the literature, and the microscopy images.</li>
+      <li><strong>Not reproducible:</strong> the paper's self-contained database. The merged build of three binary assessments reproduces its descriptor values to within about 1 J/mol per atom.</li>
+      <li><strong>A stated limit:</strong> the area-fraction table cannot be re-derived from the images, because the images are not published.</li>
+    </ul>
+    <p>The test was pre-registered and frozen on 16 November 2026. Numerical values may change in the last digits with another pycalphad or numpy version.</p>
+  </section>
+
+  <section><h2>Cite and code</h2>
+    <div class="chips"><a class="chip hub" href="https://doi.org/10.5281/zenodo.24515016">Paper (Zenodo)</a><a class="chip" href="https://doi.org/10.5281/zenodo.24514744">Code and data (Zenodo)</a><a class="chip" href="https://doi.org/10.5281/zenodo.23155920">All code releases</a><a class="chip" href="https://github.com/iliya-radulov/my_db_project">Repository</a></div>
+  </section>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="alloy-lab-database.html">Alloy Lab Database</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+  </div>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

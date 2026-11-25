@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage 5: a screening threshold with its scatter band — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+  <style>
+    /* HUB PAGE: own palette, free design. Frame (nav/back/footer) comes from frame.css. */
+    :root { --bg:#f1f4ee; --panel:#ffffff; --line:#d6ddd2; --ink:#1d2a24; --muted:#5b6b62; --accent:#2f6f57; --accent-ink:#ffffff; --warn:#c98a1a;
+      --frame-accent: var(--accent); --frame-accent-ink: var(--accent-ink); --frame-surface: var(--panel);
+      --frame-border: var(--line); --frame-ink: var(--muted); --frame-ink-hover: var(--accent); --frame-max: 1040px;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background: var(--bg); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; line-height:1.65; font-size:17px; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1040px; margin:0 auto; padding: 24px 24px 0; }
+    .kicker { display:inline-block; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+      color: var(--accent); border:1px solid var(--line); background: var(--panel); padding:6px 12px; border-radius:999px; }
+    h1 { font-family:'Playfair Display',Georgia,serif; font-size: clamp(28px,5vw,46px); line-height:1.1; letter-spacing:-.01em; margin:22px 0 14px; }
+    .subtitle { font-size: clamp(17px,2vw,20px); color: var(--muted); max-width: 64ch; margin:0; }
+    .byline { margin:18px 0 0; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:13px; color: var(--muted); }
+    .stats { display:grid; grid-template-columns: repeat(4,1fr); gap:12px; margin:30px 0 8px; }
+    .stat { background: var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+    .stat .v { font-family:'Playfair Display',Georgia,serif; font-size:1.7rem; line-height:1.1; color: var(--accent); }
+    .stat .l { font-size:.82rem; color: var(--muted); margin-top:4px; }
+    section { margin-top: 46px; }
+    h2 { font-family:'Playfair Display',Georgia,serif; font-size: clamp(22px,3vw,30px); margin:0 0 12px; }
+    p { margin: 0 0 14px; max-width: 70ch; }
+    ol.steps { padding-left: 1.2em; max-width:70ch; } ol.steps li { margin-bottom: 10px; }
+    ul.plain { padding-left: 1.2em; max-width:70ch; } ul.plain li { margin-bottom: 8px; }
+    .tablewrap { overflow-x:auto; margin: 14px 0 18px; border:1px solid var(--line); border-radius:12px; background: var(--panel); }
+    table { border-collapse: collapse; width:100%; font-size:.9rem; min-width: 560px; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align: top; }
+    th { font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color: var(--muted); }
+    tr:last-child td { border-bottom:0; }
+    code, .mono { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.86em; }
+    .callout { background: var(--panel); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:12px; padding:16px 20px; margin:18px 0; max-width: 78ch; }
+    .callout h3 { margin:0 0 6px; font-family:'Playfair Display',Georgia,serif; font-size:1.15rem; }
+    .callout p:last-child { margin-bottom:0; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+    .chip { display:inline-block; padding:6px 14px; border-radius:999px; border:1px solid var(--line); background: var(--panel); font-size:.85rem; font-weight:500; text-decoration:none; color: var(--ink); }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.hub { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    @media (max-width: 720px) { body { font-size:16px; } .stats { grid-template-columns: repeat(2,1fr); } }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html" class="current">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+  <a class="back-link" href="alloy-lab-database.html">← Back to Alloy Lab Database</a>
+
+  <header>
+    <span class="kicker">Stage 5 · technical note · contract 1.0</span>
+    <h1>A screening threshold with its scatter band</h1>
+    <p class="subtitle">Is a candidate phase predicted to be more stable than the best combination of the three binary systems? The competing side is an ensemble of open CALPHAD assessments, so it is a band, not a single number.</p>
+    <p class="byline">I. Radulov, Claude (Anthropic) · 24 November 2026 · technical note, not a full paper</p>
+    <div class="stats"><div class="stat"><div class="v">78 / 84</div><div class="l">Nd–Fe–B combinations survive</div></div><div class="stat"><div class="v">313 / 594</div><div class="l">Al–Fe–Mn combinations survive</div></div><div class="stat"><div class="v">16 / 20</div><div class="l">Fe–La–Si combinations survive</div></div><div class="stat"><div class="v">&lt; 10⁻⁵</div><div class="l">re-run difference, kJ/mol per atom</div></div></div>
+  </header>
+
+  <section><h2>The question</h2>
+    <p>For a ternary composition, is a candidate phase predicted to be more stable than the best combination of the three binary systems at that composition? The competing side comes from an ensemble of open binary CALPHAD assessments, so it carries an assessment-scatter band (median, 5th and 95th percentile), not a single number. The candidate side is a Materials Project 0 K entry with a Bartel SISSO finite-temperature correction, used as a secondary axis only.</p>
+    <p>This is a technical note, not a full paper. It fixes what each stored number means, how labels are assigned and what the tool does not claim, so that results stay interpretable when the tool is extended. Stage 5 is where the living project moved on while Stage 4 was frozen; the <a href="alloy-lab-database.html#timeline">overview</a> explains why there are two stages.</p>
+  </section>
+
+  <section><h2>Pipeline</h2>
+    <ol class="steps">
+      <li><strong>Audit.</strong> Every open assessment on each binary edge is checked. Third-generation files, files that do not parse, files with conflicting unary functions and files with an interstitial-site defect are excluded, and every decision is written to the audit log.</li>
+      <li><strong>Merge and edge check.</strong> One file per edge makes a combination. The merge order is part of the specification, because on conflicting parameters the first file wins. A combination is kept only if the merged database reproduces each of its own binaries (|ΔG| ≤ 1 J/mol).</li>
+      <li><strong>Threshold.</strong> For each survivor, the equilibrium energy of the binary phases at the target composition, relative to the SGTE element references. Over the survivors: median, 5th and 95th percentile, from 800 to 1600 K.</li>
+      <li><strong>Gates.</strong> G1: at least 25 % of the combinations survive. G2: at least two surviving lineages per edge. These are engineering defaults, not pre-registered values. A failed gate marks the result <span class="mono">ensemble_unreliable</span>.</li>
+      <li><strong>Candidate side (optional).</strong> A Materials Project entry with its SISSO correction. If this step fails, the CALPHAD result is kept and labelled <span class="mono">sisso_unavailable</span>.</li>
+      <li><strong>Compare and store.</strong> Classification against the band, a stability window over temperature, and storage in the PostgreSQL database.</li>
+    </ol>
+  </section>
+
+  <section><h2>Labels</h2>
+    <p>Classes come from the CALPHAD band only. The SISSO margin is reported as an approximate extra field and never changes a class.</p>
+    <div class="tablewrap"><table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="mono">stable_across_band</span></td><td>candidate energy below the 5th percentile of the band</td></tr><tr><td><span class="mono">borderline_within_band</span></td><td>between the 5th and 95th percentile: the offset is smaller than the assessment scatter</td></tr><tr><td><span class="mono">metastable_above_band</span></td><td>above the 95th percentile</td></tr><tr><td><span class="mono">ensemble_unreliable</span></td><td>a gate failed</td></tr><tr><td><span class="mono">sisso_unavailable</span></td><td>the candidate side could not be computed</td></tr><tr><td><span class="mono">no_dft_entry</span></td><td>no suitable Materials Project entry</td></tr><tr><td><span class="mono">prototype_indicative_only</span></td><td>a nearest prototype stands in for the target, so no verdict at the target</td></tr></tbody></table></div>
+  </section>
+
+  <section><h2>Results of the frozen runs</h2>
+    <p>CALPHAD binary-ensemble thresholds at 800 K, in kJ/mol per atom relative to SER. Width is the 95th minus the 5th percentile.</p>
+    <div class="tablewrap"><table><thead><tr><th>System (target)</th><th>Survivors</th><th>Gates</th><th>Threshold at 800 K: median [p05, p95]</th><th>Width at 800 K</th></tr></thead><tbody><tr><td>Nd₂Fe₁₄B</td><td>78 / 84 (93 %)</td><td>pass</td><td>−8.79 [−9.20, −8.40]</td><td>0.80</td></tr><tr><td>Al₁₆Fe₅Mn₅</td><td>313 / 594 (53 %)</td><td>pass</td><td>−25.51 [−26.52, −24.06]</td><td>2.46</td></tr><tr><td>La₇.₁Fe₈₂.₁Si₁₀.₈</td><td>16 / 20 (80 %)</td><td>pass</td><td>−17.78 [−19.00, −16.47]</td><td>2.53</td></tr></tbody></table></div>
+    <p>The merge order matters. Nd–Fe–B gives 78 of 84 survivors in the order used here and 52 of 84 on the same data in alphabetical order. The Al–Fe–Mn run has 594 combinations against 144 in the Stage 4 paper, because the file selection differs: the earlier paper restricted the set by hand, this audit applies only its general exclusion rules to a larger collection. The survivor counts of the two are therefore not comparable.</p>
+  </section>
+
+  <section><h2>Fe–La–Si with the SISSO overlay</h2>
+    <p>Nearest prototypes with the Fe and Si sites grouped, values at 800 K. The band is evaluated at each prototype's own composition.</p>
+    <div class="tablewrap"><table><thead><tr><th>Prototype (Materials Project)</th><th>Distance to target</th><th>SISSO energy</th><th>Band at prototype: median [p05, p95]</th><th>Margin</th></tr></thead><tbody><tr><td>LaFe₉Si₄ (mp-662529, I4/mcm)</td><td>0.252</td><td>−37.68</td><td>−33.13 [−35.06, −31.21]</td><td>−4.55</td></tr><tr><td>LaFe₈Si₅ (mp-1211378, I4/mcm)</td><td>0.353</td><td>−41.92</td><td>−36.38 [−38.50, −34.27]</td><td>−5.54</td></tr><tr><td>LaFe₈Si₅ (mp-1223067, C2/m)</td><td>0.353</td><td>−41.04</td><td>−36.38 [−38.50, −34.27]</td><td>−4.66</td></tr></tbody></table></div>
+    <p>At their own Si-rich compositions these entries lie 4 to 6 kJ/mol per atom below the competing binaries, and move into the band at 1375 to 1600 K. This is evidence about these structures at those compositions. It is <strong>not</strong> a verdict on the target composition, which is 0.25 to 0.35 away. The margins are of the size of the usual SISSO error and of the band width, which is why SISSO stays secondary.</p>
+    <p>Without the site grouping, the closest entry is LaFe₉ at +14.5 kJ/mol per atom: a high-energy entry that is not a useful stand-in. Earlier displays compared a prototype with the band at the <em>target</em> composition and showed large negative margins. Those were artifacts of the composition mismatch and no longer occur.</p>
+  </section>
+
+  <section>
+    <div class="callout"><h3>A benchmark that does not flatter the tool</h3>
+      <p>Nd₂Fe₁₄B is experimentally stable. At 800 K its SISSO value is −3.0 kJ/mol per atom against a threshold of −8.8, so the tool places it 5.8 above the competing binaries (class <span class="mono">metastable_above_band</span>). This run of 23 November is not part of the frozen files.</p>
+      <p>The difference grows with temperature by about +15 J/mol per atom per kelvin, which would correspond to an implausible formation entropy. The cause is untested, and nothing in the code compensates for it. The reference-axis correction explains only about 1.6 of the 5.8 kJ/mol per atom.</p></div>
+  </section>
+
+  <section><h2>What the tool does not claim</h2>
+    <ul class="plain">
+      <li><strong>Binary competitors only.</strong> Ternary competing phases and ternary terms of the competing assemblage are missing, so the comparison is a necessary screen, not a sufficient one.</li>
+      <li><strong>SISSO is approximate.</strong> Its model error is not part of the class and is usually larger than the band.</li>
+      <li><strong>A prototype is not the target.</strong> The class at a prototype describes the structure type at its own composition.</li>
+      <li><strong>The band depends on specification choices:</strong> the merge order, the gate defaults and which open assessments exist. A zero-width band means that no scatter is available, not that confidence is high.</li>
+      <li><strong>Magnetic and polymorph state</strong> of the Materials Project entries is not controlled; entries of the same composition differ by about 1 kJ/mol per atom.</li>
+      <li><strong>Temperature range</strong> is 800 to 1600 K. Nothing is claimed beyond it.</li>
+    </ul>
+  </section>
+
+  <section><h2>Reproducibility</h2>
+    <p>The code is released as tag <span class="mono">v5.0-stage5</span>. Each frozen report stores its specification hash, the hash of the accepted database files, the merge order and every combination's result, with SHA-256 values in the release. On 24 November 2026 the current code re-ran all three ensembles from scratch. The same combinations survive (16/20, 78/84, 313/594), the specification hashes are identical, and every per-combination threshold differs by less than 10⁻⁵ kJ/mol per atom. Run times with four workers were 159 s, 228 s and 4125 s. The test suite gives 78 passed and 6 skipped (they need tkinter). Environment: Python 3.13, pycalphad 0.11.2.</p>
+    <p>Planned, and not part of version 1.0: SISSO overlays for the other two systems (needs a Materials Project key), a temperature-dependent SISSO calibration study (needs a validation set), and any rule that promotes a nearest prototype to a verdict. Each would be a new version with a changelog entry; results are always labelled with the version that produced them.</p>
+  </section>
+
+  <section><h2>Cite and code</h2>
+    <div class="chips"><a class="chip hub" href="https://doi.org/10.5281/zenodo.24516682">Technical note (Zenodo)</a><a class="chip" href="https://doi.org/10.5281/zenodo.24507546">Code release v5.0</a><a class="chip" href="https://doi.org/10.5281/zenodo.23155920">All code releases</a><a class="chip" href="https://github.com/iliya-radulov/my_db_project">Repository</a></div>
+  </section>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="alloy-lab-database.html">Alloy Lab Database</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+  </div>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

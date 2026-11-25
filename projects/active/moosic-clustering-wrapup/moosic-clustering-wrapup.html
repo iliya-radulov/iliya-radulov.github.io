@@ -9,7 +9,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
   <style>
     :root {
       --bg: #241A2E;
@@ -21,7 +21,19 @@
       --ink: #F5EFE6;
       --ink-muted: #B3A3B8;
       --line: #453655;
+
+      /* frame.css (nav / back-link) in this page's palette */
+      --frame-accent: var(--gold);
+      --frame-accent-ink: #241A2E;
+      --frame-surface: var(--surface);
+      --frame-border: var(--line);
+      --frame-ink: var(--ink-muted);
+      --frame-ink-hover: var(--gold);
+      --frame-max: 900px;
+      --frame-font: 'IBM Plex Sans', sans-serif;
     }
+
+    .top { padding: 24px 0 8px; }
 
     * {
       box-sizing: border-box;
@@ -64,18 +76,6 @@
       font-style: italic;
     }
 
-    .topbar {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
-      color: var(--ink-muted);
-    }
-
-    .topbar a {
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-
     nav.section-nav {
       display: flex;
       flex-wrap: wrap;
@@ -92,39 +92,6 @@
     nav.section-nav a:hover {
       color: var(--gold);
       text-decoration: none;
-    }
-
-    nav.site-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    nav.site-nav a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 500;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink-muted);
-      text-decoration: none;
-    }
-
-    nav.site-nav a:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-    
-    nav.site-nav a.current {
-      background: var(--phoenix);
-      border-color: var(--phoenix);
-      color: #fff;
     }
 
     .hero {
@@ -422,8 +389,19 @@
 <body>
 
   <div class="wrap">
-    <div class="topbar">
-      <a href="../../../index.html">← Iliya Angelov Radulov — portfolio</a>
+    <div class="top">
+      <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific" class="current">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+      <a class="back-link" href="../../../sci_projects/ds/ds.html">← Back to Data Science for Materials Research</a>
     </div>
 
     <nav class="section-nav">
@@ -432,17 +410,6 @@
       <a href="#findings">Findings</a>
       <a href="#recommendation">Recommendation</a>
       <a href="#reflection">Reflection</a>
-    </nav>
-
-    <nav class="site-nav">
-      <a href="../../../index.html">🏠 Home</a>
-      <a href="../../active/active.html" class="current">⚡ Active</a>
-      <a href="../../recent/recent.html">🕓 Recent</a>
-      <a href="../../former/former.html">📁 Former</a>
-      <a href="../../../manuscripts/manuscripts.html"> 🗂️ Manuscripts</a>
-      <a href="../../../index.html#scientific">🔬 Scientific Background</a>
-      <a href="../../../index.html#fragments">🧩 Fragments</a>
-      <a href="../../../index.html#gallery">🖼️ Gallery</a>
     </nav>
 
     <div class="hero">
