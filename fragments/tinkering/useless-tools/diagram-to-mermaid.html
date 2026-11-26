@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagram to Mermaid — Useless Tools — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+</head>
+<body class="subpage-body">
+
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker" class="current">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+
+  <a class="back-link" href="useless-tools.html">← Back to Useless Tools</a>
+
+  <div class="article-body">
+
+    <div class="eyebrow">Maker · Tinkering · Useless Tools</div>
+
+    <h1>Diagram to Mermaid</h1>
+    <p class="subtitle">Draw boxes and arrows on a canvas, and get the Mermaid code for the diagram.</p>
+
+    <div class="abstract-box">
+      <strong>Key takeaway:</strong> Drawing is faster than remembering the syntax. The tool writes the Mermaid text, with colours, and keeps the drawing as a file you can reopen.
+    </div>
+
+    <img src="screens/diagram-mermaid.png" alt="Diagram to Mermaid Converter: tools for shapes and colours on the left, a canvas with a rectangle, a circle and a diamond joined by lines in the middle, and the generated Mermaid code on the right." class="site-photo">
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:-16px;">Three nodes and two connections drawn on the canvas; the generated Mermaid code (graph TD, node styles, connections) appears on the right.</p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Shapes:</strong> rectangle, circle, ellipse, square, diamond, plus lines, arrows and text.</li>
+      <li><strong>Colours</strong> for each shape; they are written into the Mermaid <code>style</code> lines.</li>
+      <li><strong>Modes:</strong> select and move, or draw shapes.</li>
+      <li><strong>Generate Mermaid</strong>, then <strong>copy</strong> the code or <strong>preview</strong> it; the status line reports the result (“3 nodes, 2 connections”).</li>
+      <li><strong>JSON export and import</strong>, to save a drawing and continue later.</li>
+    </ul>
+
+    <h2>Built with</h2>
+    <p>Python desktop application (the repository describes it as a script that converts diagrams into Mermaid syntax).</p>
+
+    <h2>Status and limits</h2>
+    <table>
+      <tr><th>Item</th><th>Status</th></tr>
+      <tr><td>✅</td><td>Draw, generate, copy and preview; JSON export and import</td></tr>
+      <tr><td>⚠️</td><td>The folder name in the repository is spelled <code>diagram_to_maremaid</code>; the link above uses it as it is</td></tr>
+      <tr><td>⚠️</td><td>Personal toolbox, not a maintained package: expect rough edges</td></tr>
+    </table>
+
+    <h2>Get it</h2>
+    <p><a href="https://github.com/iliya-radulov/UselessTools/tree/HEAD/diagram_to_maremaid">This tool on GitHub</a> · <a href="https://github.com/iliya-radulov/UselessTools">whole Useless Tools repository</a> · <a href="https://doi.org/10.5281/zenodo.23153751">Zenodo archive (DOI 10.5281/zenodo.23153751)</a>. Each tool in the repository is independent, with no shared setup. Check the script or its <code>requirements.txt</code>, where there is one, for the dependencies.</p>
+
+  </div>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="useless-tools.html">Useless Tools</a>, listed under <a href="../tinkering.html">What I tinker with</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Analyzer — Useless Tools — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+</head>
+<body class="subpage-body">
+
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker" class="current">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+
+  <a class="back-link" href="useless-tools.html">← Back to Useless Tools</a>
+
+  <div class="article-body">
+
+    <div class="eyebrow">Maker · Tinkering · Useless Tools</div>
+
+    <h1>Book Analyzer</h1>
+    <p class="subtitle">A Streamlit app that takes a text and reports what is in it: words, mood, reading level, topics.</p>
+
+    <div class="abstract-box">
+      <strong>Key takeaway:</strong> Give it a text, tick the analyses you want, and read the result in the browser. A text report can be exported. The screenshot shows it on one of my own database texts.
+    </div>
+
+    <img src="screens/book-analyzer.png" alt="Book Analyzer Pro in the browser: language and analysis options on the left, then a word cloud and a word frequency table with a bar chart." class="site-photo">
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:-16px;">Book Analyzer Pro on one of my own database texts: 4,451 words, 1,168 unique, 200 sentences, readability 164.3 (“Easy”).</p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Overview numbers:</strong> total words, unique words, sentences analysed, and a readability class with its score.</li>
+      <li><strong>Five analyses, each switched on or off:</strong> word cloud, word frequency (table and top-20 chart), sentiment, readability scores, topic modeling.</li>
+      <li><strong>Languages:</strong> a language selector, with stopwords taken from NLTK, plus a box for custom stopwords (for example “chapter”, “introduction”).</li>
+      <li><strong>Sliders:</strong> number of topics (5 in the screenshot) and the maximum number of words in the cloud (200).</li>
+      <li><strong>Export:</strong> a generated text report to download.</li>
+    </ul>
+
+    <h2>Built with</h2>
+    <p>Python and <strong>Streamlit</strong>; stopwords from NLTK. It runs locally (<code>localhost:8501</code> in the screenshot).</p>
+
+    <h2>Status and limits</h2>
+    <table>
+      <tr><th>Item</th><th>Status</th></tr>
+      <tr><td>✅</td><td>Runs locally and produces the five analyses shown</td></tr>
+      <tr><td>⚠️</td><td>The word cloud on this text is dominated by the vocabulary of the text itself (“ensemble”, “file”, “system”); custom stopwords are the lever</td></tr>
+      <tr><td>⚠️</td><td>Personal toolbox, not a maintained package: expect rough edges</td></tr>
+    </table>
+
+    <h2>Get it</h2>
+    <p><a href="https://github.com/iliya-radulov/UselessTools/tree/HEAD/book_analyzer">This tool on GitHub</a> · <a href="https://github.com/iliya-radulov/UselessTools">whole Useless Tools repository</a> · <a href="https://doi.org/10.5281/zenodo.23153751">Zenodo archive (DOI 10.5281/zenodo.23153751)</a>. Each tool in the repository is independent, with no shared setup. Check the script or its <code>requirements.txt</code>, where there is one, for the dependencies.</p>
+
+  </div>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="useless-tools.html">Useless Tools</a>, listed under <a href="../tinkering.html">What I tinker with</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

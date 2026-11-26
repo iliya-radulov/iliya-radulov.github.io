@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>String Art — Useless Tools — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+</head>
+<body class="subpage-body">
+
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker" class="current">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+
+  <a class="back-link" href="useless-tools.html">← Back to Useless Tools</a>
+
+  <div class="article-body">
+
+    <div class="eyebrow">Maker · Tinkering · Useless Tools</div>
+
+    <h1>String Art</h1>
+    <p class="subtitle">Turns a picture into a thread path around a ring of pins, with a real-size PDF for winding the physical piece.</p>
+
+    <div class="abstract-box">
+      <strong>Key takeaway:</strong> The pattern is quick to compute. Winding the physical piece takes days, so that part is waiting for a quieter time.
+    </div>
+
+    <img src="screens/string-art.png" alt="String Art Real Size Export: a star pattern drawn with thread lines around 150 pins, with sliders for pins, lines, thread width, contrast, diameter and DPI." class="site-photo">
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:-16px;">A star rendered with 150 pins and 846 lines. The tool stopped early because no further line improved the picture (2000 were requested).</p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Pins and lines:</strong> up to 500 pins around a circle, and a line budget (2000 in the screenshot), with pin numbers shown on the ring.</li>
+      <li><strong>Picture controls:</strong> contrast, sharpness, thread width, and an option to remove a white background.</li>
+      <li><strong>Real size:</strong> set the diameter in cm (30) and the print resolution in DPI (200); the tool shows the export size in pixels (about 2362).</li>
+      <li><strong>Outputs:</strong> a real-size PDF, a print preview, and the path as text.</li>
+      <li><strong>Stops by itself</strong> when no further line improves the picture.</li>
+    </ul>
+
+    <h2>Built with</h2>
+    <p>A single HTML page with JavaScript for the interface and rendering, and Python in the same folder (the repository lists “HTML/JS + Python”). The file in the screenshot is <code>string-art-pro-v4.html</code>, opened straight from disk.</p>
+
+    <h2>Status and limits</h2>
+    <table>
+      <tr><th>Item</th><th>Status</th></tr>
+      <tr><td>✅</td><td>Pattern, preview and PDF export work</td></tr>
+      <tr><td>☐</td><td>The physical piece has not been wound yet: it needs days of thread work</td></tr>
+      <tr><td>⚠️</td><td>Personal toolbox, not a maintained package: expect rough edges</td></tr>
+    </table>
+
+    <h2>Get it</h2>
+    <p><a href="https://github.com/iliya-radulov/UselessTools/tree/HEAD/string_art">This tool on GitHub</a> · <a href="https://github.com/iliya-radulov/UselessTools">whole Useless Tools repository</a> · <a href="https://doi.org/10.5281/zenodo.23153751">Zenodo archive (DOI 10.5281/zenodo.23153751)</a>. Each tool in the repository is independent, with no shared setup. Check the script or its <code>requirements.txt</code>, where there is one, for the dependencies.</p>
+
+  </div>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="useless-tools.html">Useless Tools</a>, listed under <a href="../tinkering.html">What I tinker with</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

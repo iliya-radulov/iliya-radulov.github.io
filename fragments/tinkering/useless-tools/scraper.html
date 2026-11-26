@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scraping Tools — Useless Tools — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+</head>
+<body class="subpage-body">
+
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker" class="current">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+
+  <a class="back-link" href="useless-tools.html">← Back to Useless Tools</a>
+
+  <div class="article-body">
+
+    <div class="eyebrow">Maker · Tinkering · Useless Tools</div>
+
+    <h1>Scraping Tools</h1>
+    <p class="subtitle">A Beautiful Soup scraper with a small web interface, and a Scrapy setup next to it.</p>
+
+    <div class="abstract-box">
+      <strong>Key takeaway:</strong> Enter one address or a whole batch, optionally narrow it with a CSS selector, look at a preview, scrape, and export the result.
+    </div>
+
+    <img src="screens/scraper.png" alt="Beautiful Soup Scraper with Export and Batch Processing: tabs for a single URL and batch URLs, a CSS selector field, a Scrape Now button, and a results panel with Export and Clear." class="site-photo">
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:-16px;">The scraper’s web page on a test address (example.com): one result, status 200, shown as JSON with export and clear buttons.</p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Single URL or batch:</strong> two tabs; the batch tab takes several addresses at once.</li>
+      <li><strong>CSS selector (optional):</strong> for example <code>.main-content</code>, <code>#title</code> or <code>.product-item</code>, to scrape only what you need.</li>
+      <li><strong>Preview</strong> of the page before scraping.</li>
+      <li><strong>Result panel:</strong> status code, number of items, timestamp, and the scraped data as JSON; <strong>export</strong> and <strong>clear</strong> buttons.</li>
+      <li><strong>Second setup:</strong> a Scrapy version of the scraper in the same folder.</li>
+    </ul>
+
+    <h2>Built with</h2>
+    <p><strong>Beautiful Soup</strong> in Python behind a small local web page (<code>127.0.0.1:5000</code> in the screenshot), and <strong>Scrapy</strong> for the second setup.</p>
+
+    <h2>Status and limits</h2>
+    <table>
+      <tr><th>Item</th><th>Status</th></tr>
+      <tr><td>✅</td><td>Single and batch scraping with CSS selector, preview and export</td></tr>
+      <tr><td>⚠️</td><td>Check a site’s terms and robots.txt before scraping it; the tool does not do this for you</td></tr>
+      <tr><td>⚠️</td><td>Personal toolbox, not a maintained package: expect rough edges</td></tr>
+    </table>
+
+    <h2>Get it</h2>
+    <p><a href="https://github.com/iliya-radulov/UselessTools/tree/HEAD/Scraping_tools">This tool on GitHub</a> · <a href="https://github.com/iliya-radulov/UselessTools">whole Useless Tools repository</a> · <a href="https://doi.org/10.5281/zenodo.23153751">Zenodo archive (DOI 10.5281/zenodo.23153751)</a>. Each tool in the repository is independent, with no shared setup. Check the script or its <code>requirements.txt</code>, where there is one, for the dependencies.</p>
+
+  </div>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="useless-tools.html">Useless Tools</a>, listed under <a href="../tinkering.html">What I tinker with</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
