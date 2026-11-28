@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odenwald Monitor — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+</head>
+<body class="subpage-body">
+
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker" class="current">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+
+  <a class="back-link" href="../tinkering.html">← Back to What I tinker with</a>
+
+  <div class="article-body">
+
+    <div class="eyebrow">Maker · Tinkering · Side project</div>
+
+    <h1>Odenwald Monitor</h1>
+    <p class="subtitle">A live map of train delays and weather on the Odenwald lines between Frankfurt, Darmstadt and Eberbach.</p>
+
+    <div class="abstract-box">
+      <strong>Goal:</strong> see at a glance, per station, how late the next trains are and what the weather is doing there.<br><br>
+      <strong>Result:</strong> ✅ A working local web app with live data. It shows the current state only and stores nothing. It is not a hosted service: you download it and run it yourself, with the commands in the README.
+    </div>
+
+    <img src="screens/odenwald-monitor.jpg" alt="Odenwald Monitor: a map of the Rhine-Main and Odenwald region with coloured station markers, a popup for Bad König with delay, weather and next departures, a detail panel on the right and a colour legend at the lower left." class="site-photo">
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:-16px;">Friday 27 November 2026, 19:39, the app running on my computer. The popup shows Bad König: RB82 to Eberbach, +13 minutes.</p>
+
+    <h2>What it shows</h2>
+    <ul>
+      <li><strong>Stations as markers,</strong> coloured by the worst current delay: on time (0–3 min), slight (3–10), moderate (10–30), severe (over 30), cancelled, and a separate colour for weather risk.</li>
+      <li><strong>A popup per station</strong> with the lines that stop there, the delay, the weather, and the next three departures with destination and delay.</li>
+      <li><strong>A detail panel</strong> with the maximum delay, number of departures, cancellations, and the weather in full: temperature, rain, wind, gusts, humidity, visibility.</li>
+      <li><strong>Weather risk</strong> as a simple rating (LOW in the screenshot), driven mainly by rain.</li>
+      <li><strong>Timestamps and sources</strong> in the panel: last update, and where each number comes from.</li>
+    </ul>
+
+    <h2>Built with</h2>
+    <p>A Leaflet map on OpenStreetMap tiles in the browser. Train data comes live from the DB Timetables source; the weather comes from a weather station in the region (the panel for Bad König names Michelstadt-Vielbrunn).</p>
+
+    <h2>What it deliberately is not</h2>
+    <p>It does not collect history. When I built it, a university project already tracked how late trains are at stations over time, and doing the same again made no sense. So this is a viewer for right now, not a statistics project, and it makes no claims about which line is late how often.</p>
+
+    <h2>Status and limits</h2>
+    <table>
+      <tr><th>Item</th><th>Status</th></tr>
+      <tr><td>Live map with delay colours, popups and detail panel</td><td>✅ works</td></tr>
+      <tr><td>Weather risk rating</td><td>✅ works, mainly rain-based; the exact thresholds are in the code, not described here</td></tr>
+      <tr><td>Detail panel shows “Lines: N/A” for Bad König although the popup lists four lines</td><td>⚠️ known inconsistency, not fixed yet</td></tr>
+      <tr><td>Delay history and statistics</td><td>☐ not planned</td></tr>
+      <tr><td>Public hosted version</td><td>☐ none: it runs locally, each person installs it themselves</td></tr>
+    </table>
+
+    <h2>Get it</h2>
+    <p><a href="https://github.com/iliya-radulov/odenwald-monitor">Odenwald Monitor on GitHub</a>. The README has the install and start commands.</p>
+
+  </div>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="../tinkering.html">What I tinker with</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
