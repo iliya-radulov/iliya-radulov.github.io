@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Origin Data Rescue — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+</head>
+<body class="subpage-body">
+
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker" class="current">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+
+  <a class="back-link" href="../tinkering.html">← Back to What I tinker with</a>
+
+  <div class="article-body">
+
+    <div class="eyebrow">Maker · Tinkering · Data rescue</div>
+
+    <h1>Origin Data Rescue</h1>
+    <p class="subtitle">Read the numbers out of Origin project files without Origin and without Windows, and export them to CSV.</p>
+
+    <div class="abstract-box">
+      <strong>Goal:</strong> get the data out of old measurement projects (<code>.opj</code>, <code>.opju</code>, and Origin graphs embedded in PowerPoint, Word or Excel files) when Origin is not available.<br><br>
+      <strong>Result:</strong> ✅ A pure-Python reader, written from scratch from the files themselves, with a small window and a command line. It reads numeric columns with their long names and units, and lists every column it cannot decode instead of guessing. Status: <strong>early and experimental</strong>.
+    </div>
+
+    <img src="screens/origin-rescue-window.png" alt="Origin Data Rescue window: a list of three demo files with what was found in each, a tree of worksheets with column and row counts, a data preview table with temperature, magnetic field and moment columns, and the export section with output folder and export buttons." class="site-photo">
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:-16px;">The window on demo files. Left: the worksheets found in two <code>.opju</code> projects and a PowerPoint file. Right: a preview of the first 300 rows, with long names and units as headers. No real measurement data is shown.</p>
+
+    <h2>Why</h2>
+    <p>Origin, a common program for measurement data, runs on Windows. Projects written with it hold years of data, and when the program or the machine is gone, so is the access. This is the same instinct as the rest of my work: the numbers should outlive the software that wrote them.</p>
+
+    <h2>What it reads</h2>
+    <table>
+      <tr><th>Source</th><th>Numeric columns</th><th>Names, units, comments</th><th>Text cells</th></tr>
+      <tr><td><code>.opj</code> (file versions 4.2946, 4.3024)</td><td>yes</td><td>yes, with the import file path</td><td>no</td></tr>
+      <tr><td>Graphs embedded in .pptx / .docx / .xlsx</td><td>yes, also the older 4.2946 graphs</td><td>yes, where a workbook is embedded</td><td>no</td></tr>
+      <tr><td><code>.opju</code> (file versions 4.3445, 4.3721)</td><td>yes</td><td>yes, plus sheet names and date/time formats</td><td>no</td></tr>
+    </table>
+
+    <h2>How it was checked</h2>
+    <p>The reader was compared with values that are independent of it. On one instrument project, 60 numeric columns equal the instrument’s own CSV export in every row, and all 69 long names and units equal the header and units rows of that CSV. Other checks use instrument standard series, distributions that must sum to 100 %, and the preview images stored in the files. Every column the reader cannot decode is listed with the reason, and objects found without a recognised record header are labelled “searched”. Nothing is guessed. Because the reader is written from the files themselves, <code>FORMAT.md</code> in the repository records what is known and how each point was verified.</p>
+
+    <h2>How to use it</h2>
+    <p><strong>The window:</strong> run <code>python -m origin_rescue</code> without file names. Add files or a whole folder, pick a worksheet to preview, choose the output folder, and press <em>Export everything to CSV</em> (or only the selected worksheet or project). Files that cannot be read are reported and do not stop the others, and existing files are never replaced without asking. It needs only the Python standard library (tkinter). On Windows, <code>origin_rescue_gui.pyw</code> can be double-clicked, and a stand-alone program can be built with PyInstaller.</p>
+    <p><strong>The command line:</strong> <code>python -m origin_rescue project.opju slides.pptx -o export/</code> writes one CSV per worksheet, plus one JSON file per project with short name, long name, units, comment, import file and number format for every column. The window writes exactly the same files; this was checked byte for byte on real projects. There is also a small Python interface (<code>projects</code>, <code>read</code>, <code>read_labels</code>) for use in scripts.</p>
+
+    <h2>Clean room</h2>
+    <p>The reader is written from the files, not from other readers. The long-standing open reader <code>liborigin</code> is under the GPL and was not used. A second clean-room reader announced elsewhere was not consulted either. The compression of the newer files follows a published method for double-precision data (Burtscher and Ratanaworabhan, IEEE Transactions on Computers 58, 2009). The tool reads your own data from files Origin wrote; it does not use or modify Origin, and it is not affiliated with or endorsed by OriginLab Corporation.</p>
+
+    <h2>Status and limits</h2>
+    <table>
+      <tr><th>Item</th><th>Status</th></tr>
+      <tr><td>Numeric columns, long names and units from <code>.opj</code>, <code>.opju</code> and embedded graphs</td><td>✅ works, checked against independent values</td></tr>
+      <tr><td>Window and command line, same output</td><td>✅ works</td></tr>
+      <tr><td>Text cells</td><td>☐ not read</td></tr>
+      <tr><td>Other file versions</td><td>☐ only the versions in the table above have been tested</td></tr>
+      <tr><td>Tests</td><td>✅ codec, labels, export logic and window tests; checks on real files need sample files, which are not distributed</td></tr>
+      <tr><td>Overall maturity</td><td>⚠️ early and experimental</td></tr>
+    </table>
+
+    <h2>Get it</h2>
+    <p><a href="https://github.com/iliya-radulov/origin_data_rescue">Origin Data Rescue on GitHub</a>. The README has the install and start commands.</p>
+
+  </div>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="../tinkering.html">What I tinker with</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
