@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odenwald Monitor — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+</head>
+<body class="subpage-body">
+
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker" class="current">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+
+  <a class="back-link" href="../tinkering.html">← Back to What I tinker with</a>
+
+  <div class="article-body">
+
+    <div class="eyebrow">Maker · Tinkering · Side project</div>
+
+    <h1>Odenwald Monitor</h1>
+    <p class="subtitle">A live map of train delays and weather on the Odenwaldbahn: 30 stations on the lines RE80, RB81, RB82, RE85 and RB86, between Frankfurt/Darmstadt, Hanau and Eberbach.</p>
+
+    <div class="abstract-box">
+      <strong>Goal:</strong> see at a glance, per station, how late the next trains are and what the weather is doing there.<br><br>
+      <strong>Result:</strong> ✅ A working web app with live data, built as a home-server project. It shows the current state only and keeps no history. It is not a hosted service: you download it and run it yourself. That needs a free key for the DB Timetables API; the README has all the commands.
+    </div>
+
+    <img src="screens/odenwald-monitor.jpg" alt="Odenwald Monitor: a map of the Rhine-Main and Odenwald region with coloured station markers, a popup for Bad König with delay, weather and next departures, a detail panel on the right and a colour legend at the lower left." class="site-photo">
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:-16px;">The app running on my computer. The popup shows Bad König: RB82 to Eberbach, +13 minutes.</p>
+
+    <h2>What it shows</h2>
+    <ul>
+      <li><strong>Stations as markers,</strong> coloured by the worst current delay: on time (0–3 min), slight (3–10), moderate (10–30), severe (over 30), cancelled.</li>
+      <li><strong>A weather ring</strong> around each marker: green for low, orange for medium, red and dashed for high weather risk (explained below).</li>
+      <li><strong>A popup per station</strong> with the lines that stop there, the delay, the weather, and the next three departures with destination and delay.</li>
+      <li><strong>A detail panel</strong> with the maximum delay, number of departures, cancellations and the full weather: temperature, rain, wind, gusts, humidity, visibility, plus the time of the last update and the source of each number.</li>
+    </ul>
+
+    <h2>How it works</h2>
+    <p>A Python script (<code>scheduler.py</code>) fetches train and weather data every 10 minutes and writes it to small JSON files. The frontend is a single <code>index.html</code> with a Leaflet map on OpenStreetMap tiles, with no framework and no build step. Trains come from the <strong>DB Timetables API</strong> (free tier, registration required); the weather comes from <strong>Bright Sky</strong>, which serves data of the German weather service DWD and needs no key. On my side it runs in a <code>screen</code> session on a home Ubuntu server.</p>
+    <p>For the trains, two calls per station and hour are merged by trip ID: the planned timetable and the real-time changes. The difference is the delay in minutes.</p>
+
+    <h2>The weather ring, exactly</h2>
+    <p>The ring shows the <strong>current conditions at the nearest DWD weather station</strong>. It is not a forecast: the rain figure is what fell in the last 60 minutes. The script adds points for each condition:</p>
+    <table>
+      <tr><th>Condition at the weather station</th><th>Points</th></tr>
+      <tr><td>More than 0.5 mm of rain in the last 60 min</td><td>+2</td></tr>
+      <tr><td>More than 2 mm in the last 60 min (in addition)</td><td>+2</td></tr>
+      <tr><td>Condition contains “snow” or “ice”</td><td>+3</td></tr>
+      <tr><td>Mean wind above 40 km/h</td><td>+2</td></tr>
+      <tr><td>Wind above 60 km/h (in addition)</td><td>+2</td></tr>
+      <tr><td>Condition contains “fog” or “mist”</td><td>+1</td></tr>
+      <tr><td>Temperature below −5 °C</td><td>+2</td></tr>
+    </table>
+    <p><strong>Low</strong> is 0–2 points, <strong>medium</strong> 3–4, <strong>high</strong> 5 or more. So light rain alone stays low, heavy rain is medium, and high needs a combination, for example heavy rain with strong wind, or snow with frost. The thresholds are my own engineering defaults, not validated against actual delays.</p>
+
+    <h2>The hard part: station IDs</h2>
+    <p>The DB API identifies stations by a numeric EVA ID. Many IDs in commonly circulating lists are wrong for Odenwaldbahn stations, because they collide with stations elsewhere in Germany. For example, the ID I had for Bad König Zell returned trains for Zieverich near Cologne, and the one for Langstadt returned Langlau in Bavaria. Fixing this took several attempts with different APIs and cross-checking. The corrected set is in the repository, and the README keeps a list of the dead ends so others do not repeat them. If a station still shows “Fallback (simulated)” in the sidebar, its ID is probably still wrong for that station, and the app then shows flagged simulated data instead of nothing.</p>
+
+    <h2>What it deliberately is not</h2>
+    <p>It does not collect history. When I built it, a university project already tracked how late trains are at stations over time, and doing the same again made no sense. So this is a viewer for right now, not a statistics project, and it makes no claims about which line is late how often.</p>
+
+    <h2>Status and limits</h2>
+    <table>
+      <tr><th>Item</th><th>Status</th></tr>
+      <tr><td>Live map with delay colours, popups and detail panel</td><td>✅ works</td></tr>
+      <tr><td>Weather ring from current DWD measurements</td><td>✅ works; rules documented above</td></tr>
+      <tr><td>Station IDs</td><td>✅ corrected set; a few small halts may still fall back to simulated data, flagged in the sidebar</td></tr>
+      <tr><td>Delay history and statistics</td><td>☐ not planned</td></tr>
+      <tr><td>Public hosted version</td><td>☐ none: each person installs it themselves, with their own free DB API key</td></tr>
+    </table>
+
+    <h2>Get it</h2>
+    <p><a href="https://github.com/iliya-radulov/odenwald-monitor">Odenwald Monitor on GitHub</a> (MIT licence). The README has the install and start commands.</p>
+
+  </div>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="../tinkering.html">What I tinker with</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
