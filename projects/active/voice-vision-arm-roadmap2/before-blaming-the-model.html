@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Before Blaming the Model — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+</head>
+<body class="subpage-body">
+
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html" class="current">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker" >🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+
+  <a class="back-link" href="../robot-arm/robot-arm.html">← Back to Robot arm</a>
+
+  <div class="article-body">
+
+    <div class="eyebrow">Robotics · Preprint · November 2026</div>
+
+    <h1>Before Blaming the Model</h1>
+    <p class="subtitle">Four checks from what looked like language collapse in a multi-task SmolVLA on a low-cost SO-101 arm.</p>
+
+    <div class="abstract-box">
+      <strong>Goal:</strong> find out why a multi-task SmolVLA policy first seemed to ignore its prompt, and then would not start moving.<br><br>
+      <strong>Result:</strong> in the cases I could resolve, the cause sat in the demonstrations, the recording sessions or the camera view, not in the model. One failure, <em>push</em>, stays unexplained. I list the candidate causes without ranking them and call the topic <strong>frozen, not closed</strong>. The robot results are small trials counted by eye, so there is no formal evaluation.
+    </div>
+
+    <img src="screens/before-blaming-the-model-setup.jpg" alt="The workspace: a green cutting mat with a yellow border and a small yellow cube in the middle, an SO-101 arm at the far edge of the mat, a second arm at the right, and a yellow stand at the left." class="site-photo">
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:-16px;">The workspace: the cube on the cutting mat, an SO-101 arm at the far edge and a second arm on the right.</p>
+
+    <h2>The four checks</h2>
+    <table>
+      <tr><th>Check</th><th>What it exposed</th><th>How strong</th></tr>
+      <tr><td><strong>1 · Data content and provenance</strong><br>Look inside the episodes, and log date, arm and camera view.</td><td>The first multi-task models ignored the prompt because the 48 push demonstrations of 10 Nov were bad: gripper range 19–95 units (mean 51) against 0.2–1.6 in the clean set. A contact sheet of first frames showed that old view meant pick and new view meant push, so the picture alone could tell the task. With clean data the prompt effect is about 3.5–4 times the noise floor.</td><td>Strong (scripted, all episodes). The prompt effect is offline and open loop: a direction, not a robot measurement.</td></tr>
+      <tr><td><strong>2 · Idle time</strong><br>Measure the idle phase at the start and end of every episode.</td><td>The 20 Sept pick demonstrations idle 2.1 s at the start and 5.5 s at the end. The longer the training, the later the model predicts its start: for one model the share of predicted starts fell from 100% at 5k steps to 12% at 20k. Trimming the idle time removed this in offline tests, but not reliably on the robot. A plausible cause, not proven.</td><td>Strong for the statistics, medium for the start-decision scans (same session only).</td></tr>
+      <tr><td><strong>3 · Camera view</strong><br>Treat the view as part of the model.</td><td>In an offline shift test, the multi-task start was 92% unshifted but flipped between 25% and 100% for 10 px shifts. A rotated table stopped the push-only model from starting. A single-task control model was robust only near the old table and positions, and its 3 of 3 on the old table became 0 of 5 on the new one. That comparison is confounded by table size, height, brightness and camera distance.</td><td>Medium offline (one checkpoint); weak on the robot.</td></tr>
+      <tr><td><strong>4 · Proxy calibration</strong><br>Check every offline proxy and displayed number against a known-good control.</td><td>The displayed client rate counts observations (about 5 per second), not control steps (about 20 per second), so a drop from 8 to 4.5 was misread as degradation. A first onset metric counted wrist twitches as starts. Offline proxies rank checkpoints within one session and cannot settle a robot result.</td><td>Strong (server logs).</td></tr>
+    </table>
+
+    <h2>The case I could not fix: push</h2>
+    <p>In the last check (25 Nov, cable, 40 s per trial), the multi-task model started in 13 of 14 trials but touched the cube in only 1 of 14 (exact 95% intervals 66–99.8% and 0.2–34%; counted by eye, weak). The arm goes towards the cube and moves back and forth. The push-only model behaves similarly. Start across checkpoints is non-monotone (10k dead, 15k late, 20k dead). The control rate was ruled out, and idle trimming, augmentation, a longer executed chunk, same-view data, push-only training, state z-scores and a cable instead of Wi-Fi had no clear effect.</p>
+    <p>The open candidates are the push task or its data, forgetting or interference between tasks, the camera view, and something not identified. None of my experiments confirms one candidate over the others. <strong>Status: frozen, not closed.</strong></p>
+
+    <h2>How the results are graded</h2>
+    <table>
+      <tr><th>Strength</th><th>Examples</th></tr>
+      <tr><td><strong>Strong</strong> (scripted on the recorded data)</td><td>Swap-test prompt effect (offline), gripper range of the bad push set, idle statistics, provenance of the datasets, measured rates and network values</td></tr>
+      <tr><td><strong>Medium</strong></td><td>Offline shift test and start-decision scans; the known-good control on the old table, 3 of 3 at each of two positions (exact 95% interval 29–100%)</td></tr>
+      <tr><td><strong>Weak, exploratory</strong></td><td>Most multi-task robot success rates (pick on the current rig about 10%); the control on the new table, 0 of 5 at each of two positions; push 13 of 14 starts, 1 of 14 touched</td></tr>
+    </table>
+
+    <h2>Protocol checklist from the paper</h2>
+    <ul>
+      <li>Record every task in one session, with the same arm and the same camera view.</li>
+      <li>Log provenance (date, arm, camera) per episode, and look at a contact sheet of first frames before merging.</li>
+      <li>Measure and trim idle time; check start decisions before long training.</li>
+      <li>Fix pass conditions before each experiment, and stop when they fail.</li>
+      <li>Prefer a cable over Wi-Fi, and log the actual control rate in steps per second.</li>
+      <li>Re-run a known-good single-task control on the day, with test positions defined in robot coordinates or by markers.</li>
+    </ul>
+
+    <h2>Limits</h2>
+    <p>One low-cost leader arm with two follower arms (the original, and a spare after a motor failure), one operator, and 96 demonstrations per task. The robot trials are small, counted by eye, without a pre-set protocol.</p>
+
+    <h2>Get it</h2>
+    <p><a href="../../../manuscripts/robotics/Before_Blaming_the_Model.pdf">PDF</a> · <a href="https://doi.org/10.5281/zenodo.24658633">all versions, DOI 10.5281/zenodo.24658633</a> (always the latest) · <a href="https://doi.org/10.5281/zenodo.24659389">version 2, DOI 10.5281/zenodo.24659389</a> (Zenodo). This paper builds on <a href="https://doi.org/10.5281/zenodo.23919529">Getting SmolVLA to Run on a Low-Cost Arm</a>, which also describes the single-task control model used here.</p>
+    <p><strong>Cite as:</strong> Radulov, I. <em>Before Blaming the Model: Four Checks from What Looked Like Language Collapse in a Multi-Task SmolVLA.</em> Zenodo, version 2, 29 November 2026. <a href="https://doi.org/10.5281/zenodo.24659389">https://doi.org/10.5281/zenodo.24659389</a></p>
+
+  </div>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="../robot-arm/robot-arm.html">Robot arm</a>, listed under <a href="../../../manuscripts/manuscripts.html">Manuscripts</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
