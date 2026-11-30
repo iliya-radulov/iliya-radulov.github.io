@@ -6,6 +6,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .badges { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:20px 28px; border-bottom:1px solid var(--border, #2a2a2a); }
+    .badges a { display:block; line-height:0; border-radius:4px; transition:transform .15s, opacity .15s; }
+    .badges a:hover { transform:translateX(3px); opacity:.9; }
+    .badges img { display:block; height:24px; width:auto; }
+  </style>
 </head>
 <body>
 
@@ -19,37 +25,14 @@
     <div class="tagline">Researcher &amp; Developer</div>
   </div>
 
-  <div class="socials">
-    <a href="https://www.linkedin.com/in/iliyaradulov/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-      <svg class="icon icon-linkedin" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8.5H4.5V24H.5V8.5zM8 8.5h3.8v2.1h.1c.5-1 1.8-2.3 3.9-2.3 4.2 0 5 2.8 5 6.5V24h-4v-7.8c0-1.9 0-4.4-2.7-4.4s-3.1 2.1-3.1 4.3V24H8V8.5z"/>
-      </svg>
-    </a>
-    <a href="https://github.com/iliya-radulov" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-      <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.2.8-.5v-1.8c-3.3.7-4-1.4-4-1.4-.6-1.6-1.4-2-1.4-2-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.2 3 .9.1-.7.4-1.2.7-1.5-2.7-.3-5.5-1.4-5.5-6.1 0-1.3.5-2.4 1.3-3.2-.1-.4-.6-1.8.1-3.7 0 0 1.1-.3 3.6 1.3a12.4 12.4 0 0 1 6.6 0c2.5-1.7 3.6-1.3 3.6-1.3.7 1.9.2 3.3.1 3.7.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.8-5.5 6.1.4.4.8 1 .8 2.1v3.1c0 .3.2.6.8.5A12 12 0 0 0 12 .5z"/>
-      </svg>
-    </a>
-    <a href="https://codeberg.org/iliya-radulov" target="_blank" rel="noopener noreferrer" aria-label="Codeberg" title="Codeberg">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M3 18.5V5.5c0-.8.7-1.5 1.5-1.5h15c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5h-15C3.7 20 3 19.3 3 18.5zM6 7v10l7-5-7-5z"/>
-      </svg>
-    </a>
-    <a href="https://orcid.org/0000-0001-8943-5083" target="_blank" rel="noopener noreferrer" aria-label="ORCID">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M8.2 19.5H6.1V4.5h2.1v15zm3.5-11.7c2.9 0 5.1 2.1 5.1 4.8 0 2.7-2.2 4.8-5.1 4.8H9.9V7.8h1.8zm0 7.8c1.7 0 3-1.2 3-3 0-1.8-1.3-3-3-3h-.8v6h.8zm5.8-7.8h2.1v15h-2.1v-15z"/>
-      </svg>
-    </a>
-    <a href="https://www.scopus.com/authid/detail.uri?authorId=56022860600" target="_blank" rel="noopener noreferrer" aria-label="Scopus">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M5 4h10l4 4v12H5V4zm10 1.5V9h3.5L15 5.5zM8 12h8v1.8H8V12zm0 3h8v1.8H8V15zm0-6h4v1.8H8V9z"/>
-      </svg>
-    </a>
-        <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Radulov%2C%20Iliya%20A.%22&l=list&p=1&s=10&sort=bestmatch" target="_blank" rel="noopener noreferrer" aria-label="Zenodo">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M5 4h10l4 4v12H5V4zm10 1.5V9h3.5L15 5.5zM8 12h8v1.8H8V12zm0 3h8v1.8H8V15zm0-6h4v1.8H8V9z"/>
-      </svg>
-    </a>
+  <div class="badges">
+    <a href="https://www.linkedin.com/in/iliyaradulov/" target="_blank" rel="noopener noreferrer"><img src="assets/badges/linkedin.svg" alt="LinkedIn" height="24"></a>
+    <a href="https://github.com/iliya-radulov" target="_blank" rel="noopener noreferrer"><img src="assets/badges/github.svg" alt="GitHub" height="24"></a>
+    <a href="https://codeberg.org/iliya-radulov" target="_blank" rel="noopener noreferrer"><img src="assets/badges/codeberg.svg" alt="Codeberg" height="24"></a>
+    <a href="https://orcid.org/0000-0001-8943-5083" target="_blank" rel="noopener noreferrer"><img src="assets/badges/orcid.svg" alt="ORCID" height="24"></a>
+    <a href="https://www.scopus.com/authid/detail.uri?authorId=56022860600" target="_blank" rel="noopener noreferrer"><img src="assets/badges/scopus.svg" alt="Scopus" height="24"></a>
+    <a href="https://scholar.google.com/citations?user=iBSuLZwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/badges/scholar.svg" alt="Google Scholar" height="24"></a>
+    <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Radulov%2C%20Iliya%20A.%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch" target="_blank" rel="noopener noreferrer"><img src="assets/badges/zenodo.svg" alt="Zenodo" height="24"></a>
   </div>
 
   <nav>

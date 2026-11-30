@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="24" viewBox="0 0 166 24" role="img" aria-label="Codeberg: iliya-radulov">
+<title>Codeberg: iliya-radulov</title>
+<clipPath id="r"><rect width="166" height="24" rx="4"/></clipPath>
+<g clip-path="url(#r)"><rect width="79" height="24" fill="#2185D0"/><rect x="79" width="87" height="24" fill="#2b2b2b"/></g>
+<rect x=".5" y=".5" width="165" height="23" rx="3.5" fill="none" stroke="#3d3d3d"/>
+<g font-family="Verdana,'DejaVu Sans',Geneva,sans-serif" font-size="11" text-anchor="middle">
+<text x="39.5" y="16" fill="#ffffff" font-weight="bold">Codeberg</text>
+<text x="122.5" y="16" fill="#e8e0d4">iliya-radulov</text></g></svg>
