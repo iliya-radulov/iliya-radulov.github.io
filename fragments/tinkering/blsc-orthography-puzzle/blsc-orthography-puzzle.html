@@ -1,0 +1,3262 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЯТЪ · BLSC Bulgarian Orthography Puzzle Game</title>
+  <style>
+    :root {
+      --bg: #12100d;
+      --bg-grad: radial-gradient(circle at 18% 12%, rgba(217, 164, 65, 0.09), transparent 44%),
+                 radial-gradient(circle at 86% 18%, rgba(200, 75, 49, 0.08), transparent 40%),
+                 #12100d;
+      --surface: #1b1713;
+      --surface-2: #241e18;
+      --surface-3: #2e261f;
+      --border: #3a3026;
+      --border-soft: #2c241c;
+      --text: #f3ecdf;
+      --muted: #ada08b;
+      --faint: #7d715f;
+      --gold: #dca848;
+      --gold-soft: rgba(220, 168, 72, 0.16);
+      --gold-border: rgba(220, 168, 72, 0.42);
+      --crimson: #d6573b;
+      --crimson-soft: rgba(214, 87, 59, 0.16);
+      --emerald: #3db37c;
+      --emerald-soft: rgba(61, 179, 124, 0.16);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.16);
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      --radius: 20px;
+      --font-serif: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Noto Serif', 'Times New Roman', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4eee1;
+      --bg-grad: radial-gradient(circle at 14% 10%, rgba(176, 122, 32, 0.10), transparent 44%),
+                 radial-gradient(circle at 88% 15%, rgba(158, 42, 43, 0.07), transparent 42%),
+                 #f4eee1;
+      --surface: #fcf9f2;
+      --surface-2: #f4ede0;
+      --surface-3: #ebe1cf;
+      --border: #d9cbb3;
+      --border-soft: #e6dac5;
+      --text: #221b14;
+      --muted: #665847;
+      --faint: #8e7f6b;
+      --gold: #9e6b15;
+      --gold-soft: rgba(158, 107, 21, 0.12);
+      --gold-border: rgba(158, 107, 21, 0.36);
+      --crimson: #a83226;
+      --crimson-soft: rgba(168, 50, 38, 0.12);
+      --emerald: #1c7c54;
+      --emerald-soft: rgba(28, 124, 84, 0.13);
+      --violet: #6d47c8;
+      --violet-soft: rgba(109, 71, 200, 0.12);
+      --cyan: #0369a1;
+      --cyan-soft: rgba(3, 105, 161, 0.12);
+      --shadow: 0 18px 44px rgba(58, 42, 24, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding: 18px 14px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      padding: 18px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(180deg, rgba(220, 168, 72, 0.06), transparent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .seal-emblem {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 15px;
+      background: linear-gradient(145deg, var(--gold-soft), var(--crimson-soft));
+      border: 1.5px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--gold);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+      user-select: none;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .brand-sub a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--gold-border);
+    }
+
+    .brand-sub a:hover {
+      border-bottom-style: solid;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hud-pill .val {
+      font-family: var(--font-mono);
+      color: var(--gold);
+    }
+
+    .hud-pill.streak .val {
+      color: var(--crimson);
+    }
+
+    .hud-pill.seals .val {
+      color: var(--emerald);
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold-border);
+      background: var(--surface-3);
+    }
+
+    .icon-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    /* Mode Navigation */
+    .mode-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .mode-tab:hover {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--gold-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .mode-tab .tab-glyph {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .mode-tab.active .tab-glyph {
+      background: var(--gold);
+      color: #16120c;
+    }
+
+    /* Main Workspace */
+    .stage {
+      padding: 22px 24px 28px;
+    }
+
+    .mode-panel {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .mode-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Controls Bar */
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text);
+      border-color: var(--gold-border);
+    }
+
+    .filter-pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    /* Folio Manuscript Card */
+    .folio {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .folio::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 3px solid var(--gold-border);
+      pointer-events: none;
+      border-radius: var(--radius);
+    }
+
+    .folio-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .chip.mono { font-family: var(--font-mono); }
+    .chip.gold { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); font-weight: 600; }
+    .chip.emerald { background: var(--emerald-soft); border-color: rgba(61,179,124,0.35); color: var(--emerald); font-weight: 600; }
+    .chip.crimson { background: var(--crimson-soft); border-color: rgba(214,87,59,0.35); color: var(--crimson); font-weight: 600; }
+    .chip.violet { background: var(--violet-soft); border-color: rgba(167,139,250,0.35); color: var(--violet); font-weight: 600; }
+    .chip.cyan { background: var(--cyan-soft); border-color: rgba(56,189,248,0.35); color: var(--cyan); font-weight: 600; }
+
+    .manuscript-quote {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      line-height: 1.72;
+      color: var(--text);
+      margin: 6px 0 18px;
+      letter-spacing: 0.005em;
+    }
+
+    /* Mode 1: Glyph Slots & Palette */
+    .target-word-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      padding: 2px 10px 3px;
+      margin: 0 2px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-border);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .glyph-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 36px;
+      margin: 0 4px;
+      padding: 0 6px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 2px dashed var(--gold);
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: all 0.15s ease;
+    }
+
+    .glyph-slot.active-slot {
+      border-style: solid;
+      box-shadow: 0 0 0 4px var(--gold-soft);
+      transform: translateY(-1px);
+    }
+
+    .glyph-slot.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      border-style: solid;
+      color: var(--emerald);
+    }
+
+    .glyph-slot.wrong {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      border-style: solid;
+      color: var(--crimson);
+      animation: shake 0.32s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-size: 0.9rem;
+    }
+
+    .modern-clue {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--emerald);
+      padding: 2px 10px;
+      border-radius: 8px;
+      background: var(--emerald-soft);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .glyph-tile {
+      appearance: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px 10px;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      position: relative;
+      transition: all 0.14s ease;
+    }
+
+    .glyph-tile:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--surface-3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    .glyph-tile:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .glyph-tile .key-hint {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--faint);
+    }
+
+    .glyph-tile .big-char {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--gold);
+    }
+
+    .glyph-tile .char-name {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .glyph-tile .char-val {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--faint);
+    }
+
+    /* Feedback Card */
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .feedback-box.good {
+      border-color: rgba(61, 179, 124, 0.5);
+      background: linear-gradient(90deg, var(--emerald-soft), var(--surface) 45%);
+    }
+
+    .feedback-box.bad {
+      border-color: rgba(214, 87, 59, 0.5);
+      background: linear-gradient(90deg, var(--crimson-soft), var(--surface) 45%);
+    }
+
+    .feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-box.good .feedback-title { color: var(--emerald); }
+    .feedback-box.bad .feedback-title { color: var(--crimson); }
+
+    .feedback-rule {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .pair-compare {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .pair-compare .old { color: var(--gold); font-weight: 700; }
+    .pair-compare .new { color: var(--emerald); font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--gold-border);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #16110a;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .actions-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Mode 2: Reform Modernizer */
+    .modernize-passage {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      line-height: 2.05;
+      margin: 10px 0 18px;
+    }
+
+    .word-tok {
+      display: inline-block;
+      padding: 1px 6px;
+      margin: 2px 1px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.14s ease;
+    }
+
+    .word-tok:hover {
+      background: var(--surface-3);
+    }
+
+    .word-tok.needs-fix.guided {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--text);
+    }
+
+    .word-tok.selected {
+      background: var(--crimson-soft) !important;
+      border-color: var(--crimson) !important;
+      box-shadow: 0 0 0 3px var(--crimson-soft);
+    }
+
+    .word-tok.fixed {
+      background: var(--emerald-soft);
+      border-color: rgba(61, 179, 124, 0.42);
+      color: var(--emerald);
+      cursor: default;
+    }
+
+    .word-tok.flash-modern {
+      animation: shake 0.3s ease;
+      background: var(--surface-3);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      margin: 8px 0 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .modernize-dock {
+      padding: 16px 18px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1.5px solid var(--gold-border);
+      margin-top: 10px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--surface-3);
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .choice-btn.wrong {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .type-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 210px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    /* Mode 3: Era Sleuth */
+    .xray-yat { background: var(--gold-soft); color: var(--gold); border-radius: 4px; padding: 0 2px; font-weight: 700; }
+    .xray-yus { background: var(--violet-soft); color: var(--violet); border-radius: 4px; padding: 0 2px; font-weight: 700; }
+    .xray-cs { background: var(--crimson-soft); color: var(--crimson); border-radius: 4px; padding: 0 2px; font-weight: 700; }
+    .xray-iy { background: var(--cyan-soft); color: var(--cyan); border-radius: 4px; padding: 0 2px; font-weight: 700; }
+    .xray-er { background: rgba(220,168,72,0.12); color: var(--gold); border-bottom: 1.5px dotted var(--gold); padding: 0 1px; }
+
+    .era-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .era-card {
+      appearance: none;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .era-card:hover:not(:disabled) {
+      border-color: var(--gold-border);
+      background: var(--surface-3);
+    }
+
+    .era-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .era-card.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .era-card.wrong {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    .era-span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .era-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 3px 0;
+    }
+
+    .era-clue {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .timeline-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .year-readout {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .timeline-slider {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .timeline-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--faint);
+    }
+
+    /* Mode 4: Match Board */
+    .match-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .match-board { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .manuscript-quote { font-size: 1.24rem; }
+      .topbar, .mode-nav, .stage { padding-left: 14px; padding-right: 14px; }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .col-heading {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--muted);
+      padding-left: 4px;
+    }
+
+    .match-tile {
+      appearance: none;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(0.96rem, 2.3vw, 1.15rem);
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      word-break: break-word;
+      transition: all 0.14s ease;
+    }
+
+    .match-tile:hover:not(:disabled) {
+      border-color: var(--gold-border);
+      background: var(--surface-3);
+      transform: translateY(-1px);
+    }
+
+    .match-tile.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .match-tile.matched {
+      border-color: rgba(61,179,124,0.42);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      cursor: default;
+      opacity: 0.78;
+    }
+
+    .match-tile.wrong {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+      animation: shake 0.3s ease;
+    }
+
+    .shift-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--emerald);
+      border: 1px solid rgba(61,179,124,0.35);
+    }
+
+    /* Mode 5: Codex & Corpus Explorer */
+    .codex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .codex-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .codex-card.unlocked {
+      border-color: var(--gold-border);
+    }
+
+    .codex-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .codex-char {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .codex-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .codex-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .codex-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .codex-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    /* Parallel Reader */
+    .reader-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .corpus-select {
+      flex: 1;
+      min-width: 260px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .parallel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .parallel-grid { grid-template-columns: 1fr; }
+    }
+
+    .text-pane {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .pane-body {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.78;
+      white-space: pre-wrap;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .diff-old {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+
+    .diff-new {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+
+    .footer-note {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-note a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface-3);
+      border: 1.5px solid var(--gold-border);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal-emblem" title="Ят (U+0463)">ѣ</div>
+        <div class="brand-text">
+          <h1>
+            <span data-i18n="appTitle">ЯТЪ · Правописен пъзел</span>
+            <span class="brand-badge">BLSC v1 · 1762–1925</span>
+          </h1>
+          <p class="brand-sub">
+            <span data-i18n="appSubtitle">Интерактивна игра по историческия корпус</span>
+            <a href="https://github.com/blsc-org/blsc-core" target="_blank" rel="noopener">Bulgarian Language &amp; Script Corpus (blsc-org)</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-pill" title="Score / XP">
+          <span>★</span>
+          <span data-i18n="hudScore">Точки</span>:
+          <span class="val" id="hud-score">0</span>
+        </div>
+        <div class="hud-pill streak" title="Current Streak">
+          <span>🔥</span>
+          <span class="val" id="hud-streak">0</span>
+        </div>
+        <div class="hud-pill seals" title="Unlocked Glyph Seals">
+          <span>⚜</span>
+          <span id="hud-rank" style="color:var(--text)">Писар</span>
+          <span class="val" id="hud-seals">0/9</span>
+        </div>
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Toggle Parchment / Scriptorium Theme">☀️</button>
+        <button class="icon-btn active" id="btn-lang" title="Switch Bulgarian / English">БГ / EN</button>
+      </div>
+    </header>
+
+    <nav class="mode-nav" role="tablist">
+      <button class="mode-tab active" data-mode="glyph" role="tab">
+        <span class="tab-glyph">ѣ</span>
+        <span data-i18n="tabGlyph">Ятов детектив</span>
+      </button>
+      <button class="mode-tab" data-mode="modernize" role="tab">
+        <span class="tab-glyph">✎</span>
+        <span data-i18n="tabModernize">Реформа 1945</span>
+      </button>
+      <button class="mode-tab" data-mode="era" role="tab">
+        <span class="tab-glyph">⏳</span>
+        <span data-i18n="tabEra">Епоха и правопис</span>
+      </button>
+      <button class="mode-tab" data-mode="match" role="tab">
+        <span class="tab-glyph">⇄</span>
+        <span data-i18n="tabMatch">Словоред</span>
+      </button>
+      <button class="mode-tab" data-mode="codex" role="tab">
+        <span class="tab-glyph">📜</span>
+        <span data-i18n="tabCodex">Кодекс и BLSC</span>
+      </button>
+    </nav>
+
+    <main class="stage">
+      <!-- MODE 1: GLYPH RESTORATION -->
+      <section class="mode-panel active" id="panel-glyph">
+        <div class="subbar">
+          <div class="pill-group" id="glyph-filters">
+            <button class="filter-pill active" data-filter="all" data-i18n="fltAll">Всички букви</button>
+            <button class="filter-pill" data-filter="yat" data-i18n="fltYat">Ят (ѣ)</button>
+            <button class="filter-pill" data-filter="yus" data-i18n="fltYus">Голям юс (ѫ)</button>
+            <button class="filter-pill" data-filter="er" data-i18n="fltEr">Ерове (ъ / ь)</button>
+            <button class="filter-pill" data-filter="revival" data-i18n="fltRevival">Ранни (ѡ, ѹ, ѧ, і, ы)</button>
+          </div>
+          <div class="pill-group">
+            <button class="icon-btn active" id="btn-glyph-clue">
+              <span>💡</span> <span data-i18n="toggleModernHint">Съвременна форма</span>
+            </button>
+            <span class="chip mono" id="glyph-counter">1 / 1</span>
+          </div>
+        </div>
+
+        <div class="folio">
+          <div class="folio-meta">
+            <div class="meta-chips" id="glyph-meta-chips"></div>
+            <div class="meta-chips">
+              <span class="chip" id="glyph-difficulty-badge"></span>
+            </div>
+          </div>
+
+          <div class="manuscript-quote" id="glyph-sentence"></div>
+
+          <div class="hint-bar" id="glyph-hint-bar">
+            <span style="color:var(--muted)" data-i18n="modernFormLabel">Съвременна нормализирана дума:</span>
+            <span class="modern-clue" id="glyph-modern-word"></span>
+            <span style="margin-left:auto; font-size:0.8rem; color:var(--faint)" data-i18n="glyphInstruction">Избери историческата буква (клавиши 1–9)</span>
+          </div>
+
+          <div class="palette-grid" id="glyph-palette"></div>
+
+          <div class="feedback-box" id="glyph-feedback">
+            <div class="feedback-head">
+              <div class="feedback-title" id="glyph-fb-title"></div>
+              <div class="pair-compare" id="glyph-fb-pair"></div>
+            </div>
+            <p class="feedback-rule" id="glyph-fb-rule"></p>
+          </div>
+
+          <div class="actions-row">
+            <div class="pill-group">
+              <button class="btn" id="btn-glyph-reveal" data-i18n="btnReveal">Покажи отговора</button>
+              <button class="btn" id="btn-glyph-open-doc" data-i18n="btnOpenInCodex">Отвори текста в BLSC</button>
+            </div>
+            <button class="btn primary" id="btn-glyph-next" data-i18n="btnNext">Следващ пъзел →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 2: REFORM 1945 MODERNIZER -->
+      <section class="mode-panel" id="panel-modernize">
+        <div class="subbar">
+          <div class="pill-group">
+            <button class="filter-pill active" id="btn-mod-guided" data-i18n="modGuided">Насочен (маркирани думи)</button>
+            <button class="filter-pill" id="btn-mod-expert" data-i18n="modExpert">Експерт (открий сам)</button>
+            <button class="filter-pill" id="btn-mod-type" data-i18n="modTypeToggle">Режим писане</button>
+          </div>
+          <div class="pill-group">
+            <span class="chip emerald" id="mod-progress-label">0 / 0</span>
+            <span class="chip crimson" id="mod-mistakes-label">0</span>
+          </div>
+        </div>
+
+        <div class="folio">
+          <div class="folio-meta">
+            <div class="meta-chips" id="mod-meta-chips"></div>
+            <span class="chip" data-i18n="modHint">Кликни върху старинна дума, за да я модернизираш</span>
+          </div>
+
+          <div class="progress-bar-wrap"><div class="progress-fill" id="mod-progress-bar"></div></div>
+
+          <div class="modernize-passage" id="mod-passage"></div>
+
+          <div class="modernize-dock" id="mod-dock" style="display:none;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <div>
+                <span style="color:var(--muted); font-size:0.84rem;" data-i18n="modChooseFor">Избери съвременния правопис на:</span>
+                <strong id="mod-selected-raw" style="font-family:var(--font-serif); font-size:1.28rem; color:var(--gold); margin-left:6px;"></strong>
+              </div>
+              <span class="chip mono" id="mod-rule-tag"></span>
+            </div>
+            <div class="choice-grid" id="mod-choices"></div>
+            <div class="type-row" id="mod-type-wrap" style="display:none;">
+              <input type="text" class="text-input" id="mod-type-input" autocomplete="off" spellcheck="false" />
+              <button class="btn primary" id="btn-mod-type-submit" data-i18n="btnCheck">Провери</button>
+            </div>
+          </div>
+
+          <div class="feedback-box" id="mod-feedback">
+            <div class="feedback-head">
+              <div class="feedback-title" id="mod-fb-title"></div>
+              <span class="chip emerald" id="mod-fb-xp"></span>
+            </div>
+            <p class="feedback-rule" id="mod-fb-summary"></p>
+          </div>
+
+          <div class="actions-row">
+            <button class="btn" id="btn-mod-solve-all" data-i18n="btnSolveAll">Завърши автоматично</button>
+            <button class="btn primary" id="btn-mod-next" data-i18n="btnNextPassage">Следващ откъс →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 3: ERA & ORTHOGRAPHY SLEUTH -->
+      <section class="mode-panel" id="panel-era">
+        <div class="subbar">
+          <div class="pill-group">
+            <button class="icon-btn" id="btn-era-xray">
+              <span>🔍</span> <span data-i18n="btnXray">Рентген на правописа</span>
+            </button>
+            <div class="pill-group" id="era-census-chips"></div>
+          </div>
+          <span class="chip mono" id="era-counter">1 / 12</span>
+        </div>
+
+        <div class="folio">
+          <div class="folio-meta">
+            <span class="chip gold" data-i18n="eraPrompt">Определи правописната епоха и годината на този автентичен BLSC текст</span>
+            <span class="chip mono" id="era-hidden-id">BLSC · ???</span>
+          </div>
+
+          <div class="manuscript-quote" id="era-excerpt"></div>
+
+          <div class="era-grid" id="era-options"></div>
+
+          <div class="timeline-box">
+            <div class="timeline-head">
+              <span style="font-weight:700;" data-i18n="eraTimelineLabel">Предполагаема година на написване / печат:</span>
+              <span class="year-readout" id="era-year-val">1879</span>
+            </div>
+            <input type="range" class="timeline-slider" id="era-year-slider" min="1760" max="1945" value="1879" step="1" />
+            <div class="timeline-ticks">
+              <span>1762 Паисий</span>
+              <span>1806 Софроний</span>
+              <span>1878 Освобождение</span>
+              <span>1899 Иванчев</span>
+              <span>1945 Реформа</span>
+            </div>
+          </div>
+
+          <div class="feedback-box" id="era-feedback">
+            <div class="feedback-head">
+              <div class="feedback-title" id="era-fb-title"></div>
+              <span class="chip gold" id="era-fb-points"></span>
+            </div>
+            <p class="feedback-rule" id="era-fb-details"></p>
+          </div>
+
+          <div class="actions-row">
+            <button class="btn primary" id="btn-era-submit" data-i18n="btnSubmitGuess">Потвърди диагнозата</button>
+            <button class="btn primary" id="btn-era-next" style="display:none;" data-i18n="btnNextExcerpt">Следващ ръкопис →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 4: CENTURY WORD MATCH -->
+      <section class="mode-panel" id="panel-match">
+        <div class="subbar">
+          <div class="pill-group">
+            <button class="filter-pill active" id="btn-match-zen" data-i18n="matchZen">Спокоен режим</button>
+            <button class="filter-pill" id="btn-match-sprint" data-i18n="matchSprint">Блиц 60 сек</button>
+          </div>
+          <div class="pill-group">
+            <span class="chip gold" id="match-combo">Combo ×1</span>
+            <span class="chip mono" id="match-timer" style="display:none;">60s</span>
+            <span class="chip emerald" id="match-cleared">0 / 6</span>
+          </div>
+        </div>
+
+        <div class="folio">
+          <div class="folio-meta">
+            <span style="font-size:0.9rem;" data-i18n="matchInstruction">Свържи всяка историческа дума от BLSC със съвременната ѝ форма</span>
+            <span class="chip" id="match-last-rule" style="display:none;"></span>
+          </div>
+
+          <div class="match-board">
+            <div class="match-col">
+              <div class="col-heading" data-i18n="colHistorical">Исторически правопис (Raw)</div>
+              <div id="match-left" class="match-col"></div>
+            </div>
+            <div class="match-col">
+              <div class="col-heading" data-i18n="colModern">Съвременен правопис (Normalized)</div>
+              <div id="match-right" class="match-col"></div>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <span style="font-size:0.84rem; color:var(--muted);" id="match-status-msg"></span>
+            <button class="btn primary" id="btn-match-new" data-i18n="btnNewBoard">Нова дъска ↻</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 5: CODEX & BLSC PARALLEL CORPUS -->
+      <section class="mode-panel" id="panel-codex">
+        <div class="subbar">
+          <div class="pill-group">
+            <button class="filter-pill active" data-codex-tab="letters" data-i18n="codexLetters">Кодекс на старите букви (9)</button>
+            <button class="filter-pill" data-codex-tab="reader" data-i18n="codexReader">Паралелен корпус BLSC</button>
+          </div>
+          <div class="pill-group">
+            <button class="icon-btn" id="btn-sync-github">
+              <span>☁</span> <span data-i18n="btnSyncGithub">Синхронизирай с GitHub (blsc-core)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="codex-letters-view">
+          <div class="codex-grid" id="codex-grid"></div>
+        </div>
+
+        <div id="codex-reader-view" style="display:none;">
+          <div class="reader-controls">
+            <select class="corpus-select" id="corpus-select"></select>
+            <button class="icon-btn active" id="btn-reader-diff">
+              <span>±</span> <span data-i18n="btnHighlightDiff">Оцвети разликите</span>
+            </button>
+            <button class="btn primary" id="btn-practice-doc" data-i18n="btnPracticeDoc">Упражнявай този текст</button>
+          </div>
+
+          <div class="meta-chips" id="reader-meta-chips" style="margin-bottom:10px;"></div>
+          <p id="reader-notes" style="font-size:0.86rem; color:var(--muted); margin:0 0 12px;"></p>
+
+          <div class="parallel-grid">
+            <div class="text-pane">
+              <div class="pane-head">
+                <span data-i18n="paneRaw">Оригинален правопис (BLSC raw)</span>
+                <span class="chip mono" id="pane-raw-orth"></span>
+              </div>
+              <div class="pane-body" id="pane-raw-body"></div>
+            </div>
+            <div class="text-pane">
+              <div class="pane-head">
+                <span data-i18n="paneNorm">Нормализиран текст (BLSC normalized)</span>
+                <span class="chip emerald" data-i18n="paneModernTag">Съвременен стандарт</span>
+              </div>
+              <div class="pane-body" id="pane-norm-body"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <div>
+        <strong data-i18n="footerCorpus">Корпус:</strong>
+        Bulgarian Language &amp; Script Corpus (<a href="https://github.com/blsc-org/blsc-core" target="_blank" rel="noopener">blsc-org/blsc-core</a>) · Public Domain historical texts (1762–1925) · MIT Code
+      </div>
+      <div id="footer-stats-summary"></div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script id="blsc-embedded-corpus" type="application/json">[{"id": "sample003", "title": "История славянобългарска (откъс)", "author": "Паисий Хилендарски", "year": 1762, "era": "early_revival", "orthography": "church_slavonic_hybrid", "orthLabelBg": "Църковнославянски хибрид", "orthLabelEn": "Church Slavonic Hybrid", "genre": "historiography", "rights": "public_domain", "source": "Център за семиотични и културни изследвания, електронно издание, 2013", "notes": "Early Bulgarian Revival text in Church Slavonic hybrid orthography (1762). Reference edition: Centre for Semiotic and Cultural Studies, 2013. Editorial and graphical reproduction rights reserved. Transcription pending verification.", "facsimile": null, "raw": "А кои не любятъ за свои родъ болгарски знати, но се ѡвращаютъ на чѹжда политика и на чѹжди ѧзикъ и не радатъ за свои ѧзикъ болгарски, но се ѹчатъ четати и дѹмати по грчки и срамат се да се нареча болгаре. Ѡ, неразѹмне ї юроде, поради что се срамишъ да се наречешъ болгаринъ и не четишъ по свои ѧзикъ и не дѹмашъ. Или не са имали болгари цр҃ство и г[о]сподсво. За толїко лета цр҃ствували и били славни и чѹенї по сва землѧ и много пѹти ѿ сїлнї римлѧне и ѿ мѹдрї грци данъ възимали. И давали имъ царове и кралеве свої царски дъщери въ сѹпрѹжество да би имели миръ ї лю[бо]въ с ц҃арї болгарскїе.", "normalized": "А които не обичат да знаят за своя български род, но се обръщат към чужда политика и към чужд език и не се грижат за своя български език, а се учат да четат и говорят на гръцки и се срамуват да се нарекат българи. О, неразумни и юроде, защо се срамуваш да се наречеш българин и не четеш на своя език, и не говориш? Или българите не са имали царство и господство? Толкова години са царували и са били славни и прочути по цялата земя и много пъти са вземали данък от силните римляни и от мъдрите гърци. И царе и крале са им давали своите царски дъщери за съпруги, за да имат мир и любов с българските царе."}, {"id": "sample006", "title": "Кириакодромион, сиреч Неделник (Послесловие, откъс)", "author": "Софроний Врачански", "year": 1806, "era": "early_revival", "orthography": "church_slavonic_vernacular", "orthLabelBg": "Ранен новобългарски преход", "orthLabelEn": "Early Vernacular Transition", "genre": "religious_didactic", "rights": "Public Domain", "source": "Public Domain • Първо издание, Римник (1806)", "notes": "First printed book in Modern Bulgarian (1806), bridging Church Slavonic and vernacular Bulgarian.", "facsimile": null, "raw": "Понеже тия сказуемия евангелия и поучения на всякая неделя прочитаются по церквахъ, а мирстии человецы не разумеваютъ по словенскому языку, того ради преведохъ ихъ на болгарский простый языкъ да разумеваютъ вси.", "normalized": "Понеже тия тълкувани евангелия и поучения всяка неделя се прочитат по църквите, а светските човеци не разбират по славянски език, затова ги преведох на прост български език, за да ги разбират всички."}, {"id": "sample011", "title": "Българи от старо време", "author": "Любен Каравелов", "year": 1867, "era": "revival_pre1878", "orthography": "karavelov_pre_reform", "orthLabelBg": "Възрожденски (Каравелов)", "orthLabelEn": "Revival (Karavelov)", "genre": "fiction", "rights": "public_domain", "source": "Любен Каравелов, Българи от старо време, 1867 г.", "notes": "Възрожденски правопис от 60-те години на XIX век с употреба на ят (ѣ), голям юс (ѫ) и краесловни ерове (ъ, ь).", "facsimile": null, "raw": "Дѣдо Либенъ и хаджи Генчо бѣхѫ стари приятели, но тѣхното приятелство приличаше на онова приятелство, което сѫществува между котката и кучето, кога тѣ живѣятъ въ една кѫща. Дѣдо Либенъ обичаше да пие старо вино, да язди добри коне и да се хвали съ своитѣ юнашки дѣла; а хаджи Генчо обичаше да учи дѣцата на четмо и писмо, да събира подаръци отъ родителитѣ имъ и да показва на свѣта, че безъ него нищо не може да стане въ Копривщица.", "normalized": "Дядо Либен и хаджи Генчо бяха стари приятели, но тяхното приятелство приличаше на онова приятелство, което съществува между котката и кучето, кога те живеят в една къща. Дядо Либен обичаше да пие старо вино, да язди добри коне и да се хвали със своите юнашки дела; а хаджи Генчо обичаше да учи децата на четмо и писмо, да събира подаръци от родителите им и да показва на света, че без него нищо не може да стане в Копривщица."}, {"id": "sample007", "title": "в. Знаме, бр. 23 — Революционна публицистика (откъс)", "author": "Христо Ботев", "year": 1875, "era": "revival_pre1878", "orthography": "revival_pre1878", "orthLabelBg": "Възрожденски (предреформен)", "orthLabelEn": "Pre-Liberation Revival", "genre": "journalism", "rights": "Public Domain", "source": "Public Domain • Вестник 'Знаме', Букурещ (27 юли 1875)", "notes": "Pre-Liberation Bulgarian revolutionary journalism in pre-reform orthography (1875).", "facsimile": null, "raw": "Само разумниятъ и братскиятъ съюзъ между народитѣ ще унищожатъ теглилата, сиромашията и паразититѣ на человѣческия родъ, и само тоя съюзъ е въ състояние да въдвори истинна свобода, братство, равенство и щастие на земното кълбо.", "normalized": "Само разумният и братският съюз между народите ще унищожат теглилата, сиромашията и паразитите на човешкия род, и само тоя съюз е в състояние да въдвори истинска свобода, братство, равенство и щастие на земното кълбо."}, {"id": "sample014", "title": "Уводна статия срещу предаването на българи от австрийския параход „Франц Йосиф“ на турските власти във Видин", "author": "Редакция на в. „Български гласъ“ (Болград)", "year": 1876, "era": "revival_pre1878", "orthography": "revival_pre1878", "orthLabelBg": "Възрожденски (в. Български гласъ)", "orthLabelEn": "Pre-Liberation Press", "genre": "journalism", "rights": "public_domain", "source": "В. „Български гласъ“ (Вестник политически и книжевний), Год. I, бр. 10, Болград, 22 юния 1876 г., с. 1.", "notes": "Автентичен възрожденски вестникарски текст от 1876 г. с употреба на ят (ѣ), голям юс (ѫ), десетично и (і) и краесловни ерове (ъ, ь). Снимката на първа страница е налична като факсимиле.", "facsimile": "sample014.jpg", "raw": "ГОДИНА I. | БОЛГРАДЪ 22. ЮНИЯ 1876. | БРОЙ 10.\nБЪЛГАРСКІЙ ГЛАСЪ.\nВѢСТНИКЪ ПОЛИТИЧЕСКИ И КНИЖЕВНІЙ.\n\nБОЛГРАДЪ 21. Юния.\n\nКогато турското правителство угнѣтява съ най-безчовѣченъ и съ най-звѣрски начинъ своитѣ подданници, когато Мурадъ ефенди съ своята въображаема конституция иска да излъже възстаналитѣ христиански народности на балканскійтъ полуостровъ и съ това да ги възвърне пакъ въ своитѣ си лапи и сѣтнѣ да ги коли като кокошки, както това направи по преди съ херцеговцитѣ и бошняцитѣ, когато се възвърнаха изъ Австрия; когато Ружди-паша, който е по честосърдеченъ турчинъ и който се казва привѣче, че Мидхатъ-пашовата конституция трѣбва да се въведе въ Турция и въ сѫщото врѣме не пропуща ни една стѫпка за да не би тая никаква конституция да даде право на христианитѣ да бѫдатъ равни съ мюсюлманитѣ; когато Шехъ-юлъ-Исламътъ нерачи съвсѣмъ да приеме тая конституция; когато Англия съ своитѣ бронзови вапори заплашва свѣтътъ; когато тая образованна и человѣколюбива държава праща пари и орѫжие на турцитѣ за да потѫпчатъ възстаналитѣ славянски народности на балканскійтъ полуостровъ; когато народътъ почти на сичкитѣ европейски нации съчувствува на тыя възстанници, които сѫ станали не за друго, а само за своята свобода и независимость, като прочитатъ чернитѣ страници както на предишната така и на сегашната турска история. — Тогава ехидната и двулична Австрия, — посестрима на Турция, прѣдава нашитѣ българе отъ своитѣ собственни вапори по Дунавъ на турцитѣ за да ставатъ невинни и явни жертви на турското бѣсило. Българската пословица казва, че вълкътъ си измѣнява своята козина, а нъравътъ никога. Такава е въ днешно врѣме и Австрия. Ніе но отколѣ познаваме Австрия колко е мислила и какво мисли за славянскитѣ народи и народности въобще и особенно, като посестрима на Турция, за славянскитѣ народности на балканскійтъ полуостровъ и най-повече за българетѣ. Преди десеть дни Австрия предаде двама българина отъ свойтъ си параходъ „Францъ Иосифъ“ на турцитѣ въ Видинъ на явно бѣсило, пъкъ тя още отколѣ се е научила и е вършила това по нейното си природно лукавство както и днесъ го върши и съ това иска да отслужи на своята посестрима и задушевна приятелка Турция. Австрия още въ 1867 година извърши такъвъ единъ подвигъ на параходътъ си „Германия“ въ Русчукъ, та предаде двамата българина: Цвѣтка Павловича и Никола Войводова на турцитѣ на явна смърть. Може ще каже Австрия, че е имала право въ 1867 година както и сега направи съ параходътъ „Францъ Иосифъ“ та предаде на явна смърть двамата българе; защото ако не поддържа тя изгнилата и разсипующата се Турция, то и Австрия ще испита сѫщата участь както и Турция днесъ. Но да не мисли Австрия, че съ това предателство и съ други подобни примки на възстаналитѣ славянски народности ще осигури цѣлостьта на турската империя. Ніе можемъ и фактически да докажемъ, че съ подобни начини Австрия не само че не може та помогне нищо на Турция, но още повече й вреди, — вреди и сама на себе си. Ето какво: Австрия сама единъ славянинъ съ какво око е глѣдалъ той предателството на Ц. Павлова и Н. Войводова и сега какъ глѣда на предателството на онзиденшнитѣ двама невинни български търговци, които станаха въ Видинъ жертва на турската ненаситность. Не мисли ли тя че подобни низки предателства не се забравятъ така лесно, а са записватъ въ черната страница на историята й? Кой славянинъ, билъ българинъ, билъ чехъ, билъ сърбинъ не би са погнусилъ като чуе това мръсно и низко предателство! По ченѣй отъ каквото го е страхъ, отъ него никога нѣма и да са отърве. Това и Австрия. Като вижда политическійтъ горизонтъ въ Европа че са е задимилъ, че възстанието на балканскійтъ полуостровъ се повече и повече зима голѣмо разширение, и че славянскитѣ нейни подданници съчувствуватъ сърдечно за освобождението на своитѣ братя херцеговци и българе, то тя предъ своитѣ подданници иска да са покаже кротка, умилна и Андрашия увѣрява свѣтътъ, че мирътъ въ Европа е осигуренъ и че Турция дава на своитѣ ситуции и преобразования, а отъ друга страна, за да отслужи ужъ на Турция, то съ своето отношение къмъ българетѣ и славянетѣ въобще подклажда още повече огъньтъ съ собственно своитѣ си рѫцѣ, който, ако са хора тя дѣлати се така, както и до сега, ще пламне още по силно и ще са распространи и къмъ западъ. Австрия, ако и да са е оправдила отъ свойтъ си параходъ двама души българе на турцитѣ въ Видинъ, които българе си ходѣха по своитѣ частни работи, то тя, казваме, съ това нейно лукавство възбужда не яко ненависть между нейнитѣ славянски подданници, а шестайсеть, които виждатъ предъ очитѣ си нейни подли постапки къмъ славянетѣ, то и тіе начеватъ да мислятъ, насърбени отъ това, за собственно своето бѫдаще. А какво печели Австрия съ това предателство на българетѣ сама за себе си? Ето какво: Австрия, ако и да имаше какво-годѣ съчувствие отъ нейнитѣ славянски подданници, които до сега са испълняли вѣрно нейнитѣ роли, то, като глѣдатъ предъ очитѣ си явно своята владѣтелница и всички старающита са за тѣхнитѣ интереси, тя губи сѣко довѣрие и уважение отъ своитѣ подданници, които скоро ще дигнатъ и тіе орѫжието си противъ тѣхнитѣ си нящицъ, които никакъ не мисля искренно за участьта на своитѣ славянски подданници. Ако ли славянетѣ на балканскійтъ полуостровъ не бѣха явни врагове, както противъ турцитѣ днесъ, то, като виждатъ днесъ това низко предателство, ще станатъ за сѣкога явни врагове нейни. Сърбия и Черна-гора, ако са имали къмъ нея нѣкакво си уважение, то и това уважение Австрия го изгубва съ подобни гнуснави постапки. Даже и самитѣ европейски държави, въ кабинетитѣ на които тя презъ представитель си Андрашия зимаше участие въ засѣданията, разсѫжденията и улегченията участьта на христианскитѣ подданници въ Турция, споредъ онзиденшното си лукаво предателство губи и най-малкото си довѣрие въ тѣзи кабинети, защото презъ това тя явно си показа заднитѣ мисли за славянетѣ, и е отишла само за очи да засѣдава въ...", "normalized": "ГОДИНА I. | БОЛГРАД 22 ЮНИЯ 1876. | БРОЙ 10.\nБЪЛГАРСКИ ГЛАС.\nВЕСТНИК ПОЛИТИЧЕСКИ И КНИЖЕВНИЙ.\n\nБОЛГРАД 21 Юния.\n\nКогато турското правителство угнетява с най-безчовечен и с най-зверски начин своите поданици, когато Мурад ефенди с своята въображаема конституция иска да излъже въстаналите християнски народности на балканския полуостров и с това да ги възвърне пак в своите си лапи и сетне да ги коли като кокошки, както това направи по-преди с херцеговците и бошняците, когато се възвърнаха из Австрия; когато Ружди-паша, който е по-честосърдечен турчин и който се казва при вече, че Мидхат-пашовата конституция трябва да се въведе в Турция и в същото време не пропуща ни една стъпка, за да не би тая никаква конституция да даде право на християните да бъдат равни с мюсюлманите; когато Шейх-юл-Исламът не рачи съвсем да приеме тая конституция; когато Англия с своите бронзови вапори заплашва светът; когато тая образована и человеколюбива държава праща пари и оръжие на турците, за да потъпчат въстаналите славянски народности на балканския полуостров; когато народът почти на всичките европейски нации съчувствува на тия въстаници, които са станали не за друго, а само за своята свобода и независимост, като прочитат черните страници както на предишната, така и на сегашната турска история. — Тогава ехидната и двулична Австрия — посестрима на Турция, предава нашите българи от своите собствени вапори по Дунав на турците, за да стават невинни и явни жертви на турското бесило. Българската пословица казва, че вълкът си изменява своята козина, а нравът никога. Такава е в днешно време и Австрия. Ние отколе познаваме Австрия колко е мислила и какво мисли за славянските народи и народности въобще и особено, като посестрима на Турция, за славянските народности на балканския полуостров и най-повече за българите. Преди десет дни Австрия предаде двама българина от своя си параход „Франц Йосиф“ на турците във Видин на явно бесило, пък тя още отколе се е научила и е вършила това по нейното си природно лукавство, както и днес го върши, и с това иска да отслужи на своята посестрима и задушевна приятелка Турция. Австрия още в 1867 година извърши такъв един подвиг на парахода си „Германия“ в Русчук, та предаде двамата българина: Цветко Павловича и Никола Войводова на турците на явна смърт. Може ще каже Австрия, че е имала право в 1867 година, както и сега направи с парахода „Франц Йосиф“, та предаде на явна смърт двамата българи; защото ако не поддържа тя изгнилата и разсипующата се Турция, то и Австрия ще изпита същата участ както и Турция днес. Но да не мисли Австрия, че с това предателство и с други подобни примки на въстаналите славянски народности ще осигури целостта на турската империя. Ние можем и фактически да докажем, че с подобни начини Австрия не само че не може да помогне нищо на Турция, но още повече й вреди — вреди и сама на себе си. Ето какво: Австрия сама един славянин с какво око е гледал той предателството на Ц. Павлова и Н. Войводова и сега как гледа на предателството на онзиденшните двама невинни български търговци, които станаха във Видин жертва на турската ненаситност. Не мисли ли тя, че подобни низки предателства не се забравят така лесно, а се записват в черната страница на историята й? Кой славянин, бил българин, бил чех, бил сърбин не би се погнусил като чуе това мръсно и низко предателство! Поне от каквото го е страх, от него никога няма и да се отърве. Това и Австрия. Като вижда политическия хоризонт в Европа, че се е задимил, че въстанието на балканския полуостров все повече и повече взима голямо разширение и че славянските нейни поданици съчувствуват сърдечно за освобождението на своите братя херцеговци и българи, то тя пред своите поданици иска да се покаже кротка, умилна и Андрашия уверява светът, че мирът в Европа е осигурен и че Турция дава на своите институции и преобразования, а от друга страна, за да отслужи уж на Турция, то с своето отношение към българите и славяните въобще подклажда още повече огънят с собствено своите си ръце, който, ако се хора тя делати все така, както и до сега, ще пламне още по-силно и ще се разпространи и към запад. Австрия, ако и да се е оправдала от своя си параход двама души българи на турците във Видин, които българи си ходеха по своите частни работи, то тя, казваме, с това нейно лукавство възбужда не яко ненавист между нейните славянски поданици, а шестнайсет, които виждат пред очите си нейни подли постъпки към славяните, то и тия начеват да мислят, насърбени от това, за собствено своето бъдеще. А какво печели Австрия с това предателство на българите сама за себе си? Ето какво: Австрия, ако и да имаше какво-годе съчувствие от нейните славянски поданици, които до сега са изпълняли вярно нейните роли, то, като гледат пред очите си явно своята владетелница и всички старающите се за техните интереси, тя губи всяко доверие и уважение от своите поданици, които скоро ще вдигнат и тия оръжието си против техните си немци, които никак не мислят искрено за участта на своите славянски поданици. Ако ли славяните на балканския полуостров не бяха явни врагове, както против турците днес, то, като виждат днес това низко предателство, ще станат завинаги явни врагове нейни. Сърбия и Черна гора, ако са имали към нея някакво си уважение, то и това уважение Австрия го изгубва с подобни гнуснави постъпки. Даже и самите европейски държави, в кабинетите на които тя през представителя си Андрашия взимаше участие в заседанията, разсъжденията и улегченията участта на християнските поданици в Турция, според онзиденшното си лукаво предателство губи и най-малкото си доверие в тези кабинети, защото през това тя явно си показа задните мисли за славяните и е отишла само за очи да заседава в..."}, {"id": "sample004", "title": "Търновска конституция (чл. 4 и чл. 12)", "author": "Учредително народно събрание", "year": 1879, "era": "drinov_1878_1899", "orthography": "drinov_pre1899", "orthLabelBg": "Дриновски правопис (1878–1899)", "orthLabelEn": "Drinov Orthography (1878–1899)", "genre": "legal", "rights": "Public Domain", "source": "Public Domain • Конституция на Българското Княжество (1879)", "notes": "Post-Liberation constitutional text in Drinov orthography (1879).", "facsimile": null, "raw": "Чл. 4. Българското Княжество е монархия наслѣдственна и конституционна, съ народно представителство. Чл. 12. Изпълнителната власть принадлежи на Князя; всичкытѣ органи на тая власть дѣйствуватъ отъ Негово име и подъ Неговъ върховенъ надзоръ.", "normalized": "Чл. 4. Българското княжество е монархия наследствена и конституционна, с народно представителство. Чл. 12. Изпълнителната власт принадлежи на князя; всичките органи на тая власт действат от негово име и под негов върховен надзор."}, {"id": "sample013", "title": "Правилник за вътрешния порядък на Учредителното Народно събрание в Търново (фрагмент)", "author": "Учредително Народно събрание", "year": 1879, "era": "drinov_1878_1899", "orthography": "drinov_pre1899", "orthLabelBg": "Дриновски правопис (1878–1899)", "orthLabelEn": "Drinov Orthography (1878–1899)", "genre": "legal_parliamentary", "rights": "public_domain", "source": "Фотография на исторически печатен правилник, одобрен в Търново на 10 февруари 1879 г.; точната библиографска публикация не е установена.", "notes": "Фрагмент от първата страница на правилника, съдържащ точки 1–14 и началото на т. 15. Транскрипцията е работна и съдържа несигурни прочити. Нормализираният текст е производен от нея. Не е преминала окончателна проверка спрямо факсимилето.", "facsimile": "sample013.jpg", "raw": "ПРАВИЛНИКЪ\nЗа вътрешний порядъкъ на учредителното Народно Събрание.\nОдобрено въ Търново на 10 Февруарий 1879.\n\nЗа Народното Събрание.\n\n1. Народното Българско Събрание въ Търново е събрание учредително, свикано, по распореждание, отъ Императорский Русский комисарь, да разгледа свободно органический уставъ и да утвърди държавното устройство на Българското Княжество.\n\n2. Събранието, ако и да състои отъ членове по [неясно: право/…], по назначение и по изборъ отъ народа, съставлява [нечетливо] безъ никаква разлика, и тѣзи членове, които [нечетливо] депутати, представляватъ всекий единъ не [нечетливо] мѣстото отъ гдето е изпратенъ, но всичкото народонаселение, живущо въ предѣлитѣ на Българското Княжество.\n\n3. Пълномощието на всекий депутатъ си остава непокътнато до всичкото продължение на сегашното Събрание.\n\n4. Народнитѣ депутати сѫ неприкосновенни до като трае тѣхното пълномощие. За престѫпления, извършени презъ или подиръ отваряньето на събранието, може да се преслѣдва единъ депутатъ само слѣдъ предварително съгласие на събранието.\n\n5. Народнитѣ депутати не сѫ отговорни предъ никого и не може да се преслѣдва отъ никого за мнѣнията изказани отъ него по разискванията на събранието, нито за [нечетливо] въ засѣданията на събранието.\n\nЗа Засѣданията.\n\n6. Засѣданията на народното събрание ставатъ редовно три пѫти въ недѣлята, а именно въ Понедѣлникъ, Срѣда и Петъкъ, отъ 11 ч. до 4 подиръ пладнѣ. По предложение обаче станало въ събранието и прието по вишегласие, числото на засѣданията може, споредъ нуждитѣ и споредъ важностьта на въпроситѣ, да се увеличава или умалява.\n\n7. Засѣданията сѫ публични. Тѣ не могатъ да се прѣобръщатъ въ тайни, освѣнъ въ нѣкои извънредни случаи, и то тогава, когато това се поиска отъ председателя или отъ двадесеть депутати съ подписитѣ имъ и се приеме поне отъ едната третя часть на представителитѣ.\n\n8. Засѣданията се отварятъ отъ председателя, затварятъ се тоже отъ него слѣдъ допитване до народното събрание. При отваряньето на всяко засѣдание той напомнюва въпроситѣ, които има да се разискватъ, а пакъ при затваряньето предлага на събранието да рѣши, кога ще се събере, и при това показва, споредъ установенний порядъкъ въпроситѣ, които ще се разискватъ въ послѣдующето засѣдание.\n\n9. При отваряньето на всяко засѣдание, единъ отъ секретаритѣ прочита протоколътъ, върху който ставатъ потрѣбнитѣ бѣлѣжки.\n\n10. Въ салата на засѣдания сѣдатъ само депутатитѣ, а на публиката се показватъ мѣста особено назначени.\n\n11. Разискванията въ засѣданията ставатъ свободно, но въ сѫщото време порядочно, благоприлично и кротко. Всекий който иска да говори, длъженъ е предварително да поиска словото отъ председателя и да почне да говори само тогава, когато му се извѣсти, съ произнасянье на името му, че редътъ му е дошелъ.\n\n12. Всекий говорящий е длъженъ да излѣзе на трибуната и отъ тамъ да изложи своето мнѣние. Отъ мѣстото си може единъ депутатъ, подиръ като поиска и вземе словото, да даде само нѣкое кратко разяснение или да отговори кратко на нѣщо, което се касае до него лично или до предложението отъ него мѣние, но въ всѣкий случай, той трѣба да стои правъ.\n\n13. Личнитѣ нападения и неприличнитѣ изражения сѫ запретени въ засѣданията на народното събрание.\n\n14. За улеснение на разискванията на представенитѣ въпроси, събранието избира помежду си разни комисии за да разглеждатъ тия въпроси и приготвятъ разглежданието имъ въ събранието.\n\n15. Комисиитѣ въ предидущий членъ [нечетливо: продължава извън кадъра].", "normalized": "ПРАВИЛНИК\nЗа вътрешния порядък на учредителното Народно събрание.\nОдобрено в Търново на 10 февруари 1879.\n\nЗа Народното събрание.\n\n1. Народното Българско събрание в Търново е събрание учредително, свикано, по разпореждане, от Императорския руски комисар, да разгледа свободно органически устав и да утвърди държавното устройство на Българското княжество.\n\n2. Събранието, ако и да състои от членове по [неясно: право/…], по назначение и по избор от народа, съставлява [нечетливо] без никаква разлика, и тези членове, които [нечетливо] депутати, представляват всеки един не [нечетливо] мястото, отгдето е изпратен, но всичкото народонаселение, живущо в пределите на Българското княжество.\n\n3. Пълномощието на всеки депутат си остава непокътнато до всичкото продължение на сегашното събрание.\n\n4. Народните депутати са неприкосновени, докато трае тяхното пълномощие. За престъпления, извършени през или подир отварянето на събранието, може да се преследва един депутат само след предварително съгласие на събранието.\n\n5. Народните депутати не са отговорни пред никого и не може да се преследва от никого за мненията, изказани от него по разискванията на събранието, нито за [нечетливо] в заседанията на събранието.\n\nЗа заседанията.\n\n6. Заседанията на народното събрание стават редовно три пъти в неделята, а именно в понеделник, сряда и петък, от 11 ч. до 4 подир пладне. По предложение обаче, станало в събранието и прието по вишегласие, числото на заседанията може, според нуждите и според важността на въпросите, да се увеличава или умалява.\n\n7. Заседанията са публични. Те не могат да се преобръщат в тайни, освен в някои извънредни случаи, и то тогава, когато това се поиска от председателя или от двадесет депутати с подписите им и се приеме поне от едната трета част на представителите.\n\n8. Заседанията се отварят от председателя, затварят се тоже от него след допитване до народното събрание. При отварянето на всяко заседание той напомнюва въпросите, които има да се разискват, а пак при затварянето предлага на събранието да реши кога ще се събере, и при това показва, според установения порядък, въпросите, които ще се разискват в последующето заседание.\n\n9. При отварянето на всяко заседание един от секретарите прочита протокола, върху който стават потребните бележки.\n\n10. В салата на заседания седят само депутатите, а на публиката се показват места особено назначени.\n\n11. Разискванията в заседанията стават свободно, но в същото време порядочно, благоприлично и кротко. Всеки, който иска да говори, длъжен е предварително да поиска словото от председателя и да почне да говори само тогава, когато му се извести, с произнасяне на името му, че редът му е дошъл.\n\n12. Всеки говорящ е длъжен да излезе на трибуната и оттам да изложи своето мнение. От мястото си може един депутат, подир като поиска и вземе словото, да даде само някое кратко разяснение или да отговори кратко на нещо, което се касае до него лично или до предложението от него мнение, но във всеки случай той трябва да стои прав.\n\n13. Личните нападения и неприличните изражения са запретени в заседанията на народното събрание.\n\n14. За улеснение на разискванията на представените въпроси събранието избира помежду си разни комисии, за да разглеждат тия въпроси и приготвят разглеждането им в събранието.\n\n15. Комисиите в предидущия член [нечетливо: продължава извън кадъра]."}, {"id": "sample010", "title": "Записки по българските въстания (откъс)", "author": "Захари Стоянов", "year": 1884, "era": "drinov_1878_1899", "orthography": "drinov_pre1899", "orthLabelBg": "Дриновски / следосвобожденски", "orthLabelEn": "Post-Liberation Drinov", "genre": "memoir", "rights": "Public Domain", "source": "Public Domain • Записки по българските въстания, том I, Пловдив (1884)", "notes": "19th-century historical memoir prose featuring classical pre-1945 orthography with yat (ѣ), big yus (ѫ), and full definite articles.", "facsimile": null, "raw": "Наставаше вече пролѣтьта на 1876 година — оная паметна и велика година, въ която българскиятъ народъ рѣши да строши вѣковнитѣ си окови и да докаже прѣдъ цѣлия образованъ свѣтъ, че той не е стадо, родено само да робува и да плаща данъкъ. По всичкитѣ краища на нашето отечество кипѣше трескава подготовка. Въ тайнитѣ събрания, подъ свѣтлината на мѫждивата вощеница, млади и стари цѣлуваха револвера и камата и се заклеваха да умратъ за свободата на България. Никой не мислѣше за имотъ, за кѫща или за спокойствие; всѣки гледаше напрѣдъ къмъ Балкана, гдѣто се ковеше бѫдещето на народа.", "normalized": "Наставаше вече пролетта на 1876 година — оная паметна и велика година, в която българският народ реши да строши вековните си окови и да докаже пред целия образован свят, че той не е стадо, родено само да робува и да плаща данък. По всичките краища на нашето отечество кипеше трескава подготовка. В тайните събрания, под светлината на мъждивата вощеница, млади и стари целуваха револвера и камата и се заклеваха да умрат за свободата на България. Никой не мислеше за имот, за къща или за спокойствие; всеки гледаше напред към Балкана, гдето се ковеше бъдещето на народа."}, {"id": "sample005", "title": "Под игото (откъс)", "author": "Иван Вазов", "year": 1894, "era": "drinov_1878_1899", "orthography": "drinov_pre1899", "orthLabelBg": "Класически предреформен (XIX в.)", "orthLabelEn": "Late 19th-c. Pre-Reform", "genre": "literature", "rights": "Public Domain", "source": "Public Domain • Първо издание на романа 'Подъ игото' (1894)", "notes": "Canonical 19th-century Bulgarian novel excerpt in pre-1899/1945 orthography.", "facsimile": null, "raw": "Тая прохладна майска вечеръ чорбаджи Марко, гологлавъ, по халатъ, вечеряше съ челядьта си на двора. Господарьтъ бѣше човѣкъ съ добро сърдце, но строгъ и справедливъ.", "normalized": "Тая прохладна майска вечер чорбаджи Марко, гологлав, по халат, вечеряше с челядта си на двора. Господарят беше човек с добро сърце, но строг и справедлив."}, {"id": "sample009", "title": "Бай Ганьо тръгна по Европа (откъс)", "author": "Алеко Константинов", "year": 1895, "era": "drinov_1878_1899", "orthography": "drinov_pre1899", "orthLabelBg": "Класически предреформен (XIX в.)", "orthLabelEn": "Late 19th-c. Pre-Reform", "genre": "satire", "rights": "Public Domain", "source": "Public Domain • Първо книжно издание, София (1895)", "notes": "Late 19th-century Bulgarian satirical prose in pre-reform orthography, showcasing colloquial syntax and yat (ѣ) alternation.", "facsimile": null, "raw": "Помогнаха на бай Ганя да смъкне отъ плѣщитѣ си абичката, наметна си той една белгийска мантия — и всички рѣкоха, че бай Ганьо е вече цѣлъ европеецъ. Тръгнаха по виенскитѣ улици; бай Ганьо върви, поглежда налѣво, поглежда надѣсно, цъка съ езикъ, клати глава и все намира нѣщо да похули, все намира съ какво да сравни нашата мила майка България. Влѣзоха въ едно кафене; бай Ганьо седна, разположи се широко, извади отъ пояса си своята дебела, изтъркана кесия, погледна я изподъ вежди и поръча едно кафе по турски, ама да не е нѣкоя чорба, че ги знае той тѣзи нѣмски работи.", "normalized": "Помогнаха на бай Ганя да смъкне от плещите си абичката, наметна си той една белгийска мантия — и всички рекоха, че бай Ганьо е вече цял европеец. Тръгнаха по виенските улици; бай Ганьо върви, поглежда наляво, поглежда надясно, цъка с език, клати глава и все намира нещо да похули, все намира с какво да сравни нашата мила майка България. Влязоха в едно кафене; бай Ганьо седна, разположи се широко, извади от пояса си своята дебела, изтъркана кесия, погледна я изпод вежди и поръча едно кафе по турски, ама да не е някоя чорба, че ги знае той тези немски работи."}, {"id": "sample008", "title": "По жътва (начален откъс)", "author": "Елин Пелин", "year": 1904, "era": "ivanchev_1899_1945", "orthography": "ivanchev_1899_reform", "orthLabelBg": "Иванчевски правопис (1899–1945)", "orthLabelEn": "Ivanchev Standard (1899–1945)", "genre": "literature", "rights": "Public Domain", "source": "Public Domain • Сборник 'Разкази', том I (1904)", "notes": "Early 20th-century Bulgarian rural prose in Ivanchev orthography (1899–1945), rich in yat (ѣ) and big yus (ѫ) forms.", "facsimile": null, "raw": "Слънцето се бѣше спрѣло огнено и немилостиво въ небесата и сипѣше жарь и огънь върху широкото Софийско поле. Никѫдѣ не се виждаше сѣнка, никѫдѣ не се чуваше гласъ на птичка. Всичко бѣше замрѣло подъ тежкия, задушливъ пекъ на юлския день. Само жетваркитѣ пръснати изъ нивята, приведени надъ златнитѣ класове, неуморно жънеха и пѣеха. Тѣхнитѣ звънки гласове се носѣха високо изъ чистия въздухъ, сливаха се въ една обща хармония и трептѣха надъ полето като молитва. Сърповетѣ звънтѣха, снопитѣ растѣха, а по загорелитѣ лица на работницитѣ се стичаше едъръ, соленъ потъ.", "normalized": "Слънцето се беше спряло огнено и немилостиво в небесата и сипеше жар и огън върху широкото Софийско поле. Никъде не се виждаше сянка, никъде не се чуваше глас на птичка. Всичко беше замряло под тежкия, задушлив пек на юлския ден. Само жетварките, пръснати из нивите, приведени над златните класове, неуморно жънеха и пееха. Техните звънки гласове се носеха високо из чистия въздух, сливаха се в една обща хармония и трептяха над полето като молитва. Сърповете звънтяха, снопите растяха, а по загорелите лица на работниците се стичаше едър, солен пот."}, {"id": "sample012", "title": "Акт за полагане основния камък на електрическа централа „Виделина“", "author": "Кооперация „Виделина“ — гр. Горна Оряховица", "year": 1925, "era": "ivanchev_1899_1945", "orthography": "ivanchev_1899_reform", "orthLabelBg": "Иванчевски правопис (1899–1945)", "orthLabelEn": "Ivanchev Standard (1899–1945)", "genre": "archival_document", "rights": "public_domain", "source": "Учредителен акт на Електрическа кооперация „Виделина“, гр. Горна Оряховица, 5 юли 1925 г. (личен архив).", "notes": "Автентичен архивен акт в Иванчевски правопис (1899–1945) с употреба на ят (ѣ), голям юс (ѫ) и краесловни ерове (ъ, ь) от личния архив на съставителя.", "facsimile": "sample012.pdf", "raw": "АКТЪ\n\nДнесъ, 5 юлий хиляда деветстотинъ двадесеть и пета година отъ Рождеството на Исуса Христа, въ гр. Горна Орѣховица се положи основния камъкъ на новостроящата се електрическа централа „Виделина“.\nТова събитие се извърши при стечението на хилядна публика и се тури началото на електрификацията на града, и то следъ четиридесеть и седемь години отъ Освобождението на България отъ петвѣковното турско иго чрезъ орѫжието на Русия; тридесеть и една година отъ рождението на Н. В. Българския Православенъ Царь Борисъ III Търновски; седемнадесеть години отъ обявяването на Независимостьта на България.\nКооперацията е основана презъ 1923 година за електроснабдяване на града при участието на Общината съ 500 000 лева капиталъ, Популярната банка съ 200 000 лева и 785 граждани кооператори съ 2 200 000 лева дѣловъ капиталъ.\nГрадъ Горна Орѣховица презъ тази година брои 8356 жители, съ 1885 кѫщи. Градътъ има три основни училища, 1 прогимназия и едно педагогическо девическо училище, едно чехско училище при Захарната фабрика, едно женско стопанско училище, издържано отъ мѣстното Женско благотворително дружество. Презъ тази година се откри въ града ежегоденъ панаиръ.\nГрадътъ е желѣзопѫтенъ и търговски центъръ. Населението се занимава съ търговия, занаятчийство и лозарство.\nТова здание се издига като предвестникъ на благодетелното човѣшко изобрѣтение — електричеството, което е изиграло най-важната роля въ човѣчеството.\nУправление на Кооперация „Виделина“\nПредседатель:", "normalized": "АКТ\n\nДнес, 5 юли хиляда деветстотин двадесет и пета година от Рождеството на Исуса Христа, в гр. Горна Оряховица се положи основният камък на новостроящата се електрическа централа „Виделина“.\nТова събитие се извърши при стечението на хилядна публика и се тури началото на електрификацията на града, и то след четиридесет и седем години от Освобождението на България от петвековното турско иго чрез оръжието на Русия; тридесет и една година от рождението на Н. В. Българския Православен Цар Борис III Търновски; седемнадесет години от обявяването на Независимостта на България.\nКооперацията е основана през 1923 година за електроснабдяване на града при участието на Общината с 500 000 лева капитал, Популярната банка с 200 000 лева и 785 граждани кооператори с 2 200 000 лева дялов капитал.\nГрад Горна Оряховица през тази година брои 8356 жители, с 1885 къщи. Градът има три основни училища, 1 прогимназия и едно педагогическо девическо училище, едно чешко училище при Захарната фабрика, едно женско стопанско училище, издържано от местното Женско благотворително дружество. През тази година се откри в града ежегоден панаир.\nГрадът е железопътен и търговски център. Населението се занимава с търговия, занаятчийство и лозарство.\nТова здание се издига като предвестник на благодетелното човешко изобретение — електричеството, което е изиграло най-важната роля в човечеството.\nУправление на Кооперация „Виделина“\nПредседател:"}]</script>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // ==================== 1. BILINGUAL DICTIONARY ====================
+    const I18N = {
+      bg: {
+        appTitle: 'ЯТЪ · Правописен пъзел',
+        appSubtitle: 'Интерактивна игра по историческия корпус',
+        hudScore: 'Точки',
+        tabGlyph: 'Ятов детектив',
+        tabModernize: 'Реформа 1945',
+        tabEra: 'Епоха и правопис',
+        tabMatch: 'Словоред',
+        tabCodex: 'Кодекс и BLSC',
+        fltAll: 'Всички букви',
+        fltYat: 'Ят (ѣ)',
+        fltYus: 'Голям юс (ѫ)',
+        fltEr: 'Ерове (ъ / ь)',
+        fltRevival: 'Ранни (ѡ, ѹ, ѧ, і, ы)',
+        toggleModernHint: 'Съвременна форма',
+        modernFormLabel: 'Съвременна нормализирана дума:',
+        glyphInstruction: 'Избери историческата буква (клавиши 1–9)',
+        btnReveal: 'Покажи отговора',
+        btnOpenInCodex: 'Отвори текста в BLSC',
+        btnNext: 'Следващ пъзел →',
+        modGuided: 'Насочен (маркирани думи)',
+        modExpert: 'Експерт (открий сам)',
+        modTypeToggle: 'Режим писане',
+        modHint: 'Кликни върху старинна дума, за да я модернизираш',
+        modChooseFor: 'Избери съвременния правопис на:',
+        btnCheck: 'Провери',
+        btnSolveAll: 'Завърши автоматично',
+        btnNextPassage: 'Следващ откъс →',
+        btnXray: 'Рентген на правописа',
+        eraPrompt: 'Определи правописната епоха и годината на този автентичен BLSC текст',
+        eraTimelineLabel: 'Предполагаема година на написване / печат:',
+        btnSubmitGuess: 'Потвърди диагнозата',
+        btnNextExcerpt: 'Следващ ръкопис →',
+        matchZen: 'Спокоен режим',
+        matchSprint: 'Блиц 60 сек',
+        matchInstruction: 'Свържи всяка историческа дума от BLSC със съвременната ѝ форма',
+        colHistorical: 'Исторически правопис (Raw)',
+        colModern: 'Съвременен правопис (Normalized)',
+        btnNewBoard: 'Нова дъска ↻',
+        codexLetters: 'Кодекс на старите букви (9)',
+        codexReader: 'Паралелен корпус BLSC',
+        btnSyncGithub: 'Синхронизирай с GitHub (blsc-core)',
+        btnHighlightDiff: 'Оцвети разликите',
+        btnPracticeDoc: 'Упражнявай този текст',
+        paneRaw: 'Оригинален правопис (BLSC raw)',
+        paneNorm: 'Нормализиран текст (BLSC normalized)',
+        paneModernTag: 'Съвременен стандарт',
+        footerCorpus: 'Корпус:',
+        correctMsg: 'Точно попадение!',
+        wrongMsg: 'Опитай пак или виж правилото:',
+        revealedMsg: 'Отговорът е разкрит',
+        hardcoreBonus: 'Без подсказка (+50%)',
+        normalMode: 'С подсказка',
+        alreadyModernToast: 'Тази дума е непроменена в съвременния правопис!',
+        modCompleteTitle: 'Реформата е завършена!',
+        eraExact: 'Отлична датировка!',
+        eraClose: 'Много близо!',
+        eraMiss: 'Правописната епоха е различна',
+        selectEraFirst: 'Избери правописна епоха преди да потвърдиш.',
+        sprintOver: 'Времето изтече! Финален резултат за рунда:',
+        sealUnlocked: 'Отключен печат в Кодекса:',
+        syncing: 'Синхронизиране с github.com/blsc-org/blsc-core…',
+        syncNone: 'Всички 12 исторически текста от BLSC v1 вече са заредени локално.',
+        syncAdded: 'Добавени нови BLSC документи от GitHub:',
+        syncFail: 'Няма връзка с GitHub — играта продължава с вградения BLSC корпус.',
+        ranks: ['Писар', 'Книжовник', 'Даскал', 'Будител', 'Академик'],
+        retired: 'Отменена:',
+        unlockedSeal: 'Печат отключен',
+        lockedSeal: 'Реши 2 пъзела за печат',
+        facsimileLink: 'Факсимиле в GitHub ↗',
+        githubLink: 'Източник в GitHub ↗',
+        mistakesWord: 'грешки'
+      },
+      en: {
+        appTitle: 'YAT · Bulgarian Orthography Puzzle',
+        appSubtitle: 'Interactive linguistic puzzle powered by',
+        hudScore: 'Score',
+        tabGlyph: 'Yat Detective',
+        tabModernize: '1945 Reform',
+        tabEra: 'Era & Year Sleuth',
+        tabMatch: 'Word Match',
+        tabCodex: 'Codex & BLSC',
+        fltAll: 'All Letters',
+        fltYat: 'Yat (ѣ)',
+        fltYus: 'Big Yus (ѫ)',
+        fltEr: 'Silent Ers (ъ / ь)',
+        fltRevival: 'Early (ѡ, ѹ, ѧ, і, ы)',
+        toggleModernHint: 'Modern Word Hint',
+        modernFormLabel: 'Modern normalized word:',
+        glyphInstruction: 'Pick the historical Cyrillic letter (keys 1–9)',
+        btnReveal: 'Reveal Answer',
+        btnOpenInCodex: 'Inspect Text in BLSC',
+        btnNext: 'Next Puzzle →',
+        modGuided: 'Guided (highlighted)',
+        modExpert: 'Expert (spot them)',
+        modTypeToggle: 'Typing Mode',
+        modHint: 'Click an archaic word to modernize its spelling',
+        modChooseFor: 'Choose modern spelling for:',
+        btnCheck: 'Check',
+        btnSolveAll: 'Auto-complete',
+        btnNextPassage: 'Next Passage →',
+        btnXray: 'Orthography X-Ray',
+        eraPrompt: 'Identify the orthographic period & publication year of this authentic BLSC excerpt',
+        eraTimelineLabel: 'Estimated year of composition / print:',
+        btnSubmitGuess: 'Submit Diagnosis',
+        btnNextExcerpt: 'Next Manuscript →',
+        matchZen: 'Zen Mode',
+        matchSprint: '60s Sprint',
+        matchInstruction: 'Pair each historical BLSC word with its modern normalized counterpart',
+        colHistorical: 'Historical Spelling (Raw)',
+        colModern: 'Modern Spelling (Normalized)',
+        btnNewBoard: 'New Board ↻',
+        codexLetters: 'Archaic Script Codex (9)',
+        codexReader: 'Parallel BLSC Corpus',
+        btnSyncGithub: 'Sync Live from GitHub (blsc-core)',
+        btnHighlightDiff: 'Highlight Diffs',
+        btnPracticeDoc: 'Practice This Document',
+        paneRaw: 'Original Orthography (BLSC raw)',
+        paneNorm: 'Normalized Modern Text (BLSC)',
+        paneModernTag: 'Modern Standard',
+        footerCorpus: 'Corpus:',
+        correctMsg: 'Spot on!',
+        wrongMsg: 'Not quite — check the orthographic clue:',
+        revealedMsg: 'Answer revealed',
+        hardcoreBonus: 'No Hint (+50%)',
+        normalMode: 'Hint On',
+        alreadyModernToast: 'That word did not change in modern Bulgarian!',
+        modCompleteTitle: 'Passage Modernized!',
+        eraExact: 'Master Archivist!',
+        eraClose: 'Very Close!',
+        eraMiss: 'Different Orthographic Era',
+        selectEraFirst: 'Select an orthographic period before submitting.',
+        sprintOver: 'Time is up! Sprint score:',
+        sealUnlocked: 'Codex Seal Unlocked:',
+        syncing: 'Syncing with github.com/blsc-org/blsc-core…',
+        syncNone: 'All 12 historical BLSC v1 texts are already up to date.',
+        syncAdded: 'New BLSC documents loaded from GitHub:',
+        syncFail: 'Offline / GitHub unreachable — continuing with bundled BLSC corpus.',
+        ranks: ['Scribe', 'Scholar', 'Chronicler', 'Revivalist', 'Academician'],
+        retired: 'Retired:',
+        unlockedSeal: 'Seal Unlocked',
+        lockedSeal: 'Solve 2 puzzles to unlock',
+        facsimileLink: 'View Facsimile on GitHub ↗',
+        githubLink: 'Source on GitHub ↗',
+        mistakesWord: 'mistakes'
+      }
+    };
+
+    // ==================== 2. ARCHAIC GLYPH CODEX ====================
+    const GLYPHS = [
+      {
+        char: 'ѣ', upper: 'Ѣ', unicode: 'U+0463', group: 'yat',
+        nameBg: 'Ят (Е-двойно)', nameEn: 'Yat',
+        sound: 'я / е', retired: '1945',
+        ruleBg: '„Ят“ (ѣ) е емблематичната буква на българския правопис до 1945 г. По Ятовото правило днес се пише „я“ под ударение пред твърда сричка (сѣнка → сянка, свѣтъ → свят) и „е“ пред мека сричка или без ударение (свѣтлината → светлината, цѣлия → целия).',
+        ruleEn: 'Yat (ѣ) was the hallmark letter of Bulgarian until the 1945 reform. Under the Yat Rule, it became "я" when stressed before a hard syllable (сѣнка → сянка) and "е" before a soft syllable or unstressed (цѣлия → целия).'
+      },
+      {
+        char: 'ѫ', upper: 'Ѫ', unicode: 'U+046B', group: 'yus',
+        nameBg: 'Голям юс', nameEn: 'Big Yus',
+        sound: 'ъ / а', retired: '1945',
+        ruleBg: '„Голям юс“ (ѫ) произлиза от старобългарската носовка. В предреформения правопис стои в корени като „кѫща“, „мѫжъ“, „сѫдъ“, „орѫжие“ (днес „ъ“), както и в глаголни окончания като „бѣхѫ“ (днес „бяха“).',
+        ruleEn: 'Big Yus (ѫ) descends from the Old Bulgarian back nasal vowel. Before 1945 it marked roots like кѫща → къща and орѫжие → оръжие (modern "ъ"), plus verb endings like бѣхѫ → бяха.'
+      },
+      {
+        char: 'ъ', upper: 'Ъ', unicode: 'U+044A', group: 'er',
+        nameBg: 'Краесловен ер голям', nameEn: 'Final Hard Er',
+        sound: '∅ (ням)', retired: '1945',
+        ruleBg: 'До 1945 г. всяка дума, завършваща на твърда съгласна, е носила ням краесловен „ъ“ (народъ, свѣтъ, въ, съ, отъ, подъ). Реформата от 1945 г. премахва немите краесловни ерове.',
+        ruleEn: 'Until 1945, every word ending in a hard consonant carried a silent final hard sign "ъ" (народъ, свѣтъ, въ, съ, отъ). The 1945 reform abolished silent word-final ers.'
+      },
+      {
+        char: 'ь', upper: 'Ь', unicode: 'U+044C', group: 'er',
+        nameBg: 'Краесловен ер малък', nameEn: 'Final Soft Er',
+        sound: '∅ / мекост', retired: '1945',
+        ruleBg: 'Преди 1945 г. „ь“ стои в края на съществителни от женски род на съгласна (власть, пролѣть, челядь) и меки мъжки основи (день, огънь, жарь, господарь), както и в числителни (двадесеть, седемь).',
+        ruleEn: 'Before 1945, final "ь" marked feminine consonant-stem nouns (власть, челядь), historically soft masculine stems (день, огънь, жарь), and numerals (двадесеть, седемь).'
+      },
+      {
+        char: 'ѧ', upper: 'Ѧ', unicode: 'U+0467', group: 'revival',
+        nameBg: 'Малък юс', nameEn: 'Small Yus',
+        sound: 'е / я', retired: 'XIX в.',
+        ruleBg: '„Малък юс“ (ѧ) е старобългарската предна носовка, запазена в църковнославянската традиция и у Паисий Хилендарски (1762), напр. „ѧзикъ“ → „език“.',
+        ruleEn: 'Small Yus (ѧ) was the Old Bulgarian front nasal vowel, preserved in Church Slavonic and Paisius of Hilendar (1762), e.g., ѧзикъ → език (language).'
+      },
+      {
+        char: 'ѡ', upper: 'Ѡ', unicode: 'U+0461', group: 'revival',
+        nameBg: 'Омега', nameEn: 'Cyrillic Omega',
+        sound: 'о', retired: 'XIX в.',
+        ruleBg: 'Църковнославянската „омега“ (ѡ) се използва в ранното Възраждане (напр. Паисий, 1762) в междуметието „Ѡ!“ и представки като „ѡвращаютъ“ → „обръщат“.',
+        ruleEn: 'Church Slavonic Omega (ѡ) appears in Early Revival manuscripts like Paisius (1762) for exclamations (Ѡ, неразумне!) and prefixes (ѡвращаютъ → обръщат).'
+      },
+      {
+        char: 'ѹ', upper: 'Ѹ', unicode: 'U+0479', group: 'revival',
+        nameBg: 'Ук (Оу)', nameEn: 'Uk (Monograph)',
+        sound: 'у', retired: 'XIX в.',
+        ruleBg: 'Монографът „ук“ (ѹ) предава звука „у“ в старобългарски и църковнославянски текстове — при Паисий (1762) срещаме „чѹжда“ (чужда), „ѹчатъ“ (учат), „неразѹмне“.',
+        ruleEn: 'Monograph Uk (ѹ) represented the vowel "у" in Slavonic manuscripts — in Paisius (1762) we see чѹжда (чужда), ѹчатъ (учат), and неразѹмне.'
+      },
+      {
+        char: 'і', upper: 'І', unicode: 'U+0456', group: 'revival',
+        nameBg: 'Десетично И', nameEn: 'Decimal I',
+        sound: 'и', retired: '1878/1899',
+        ruleBg: '„Десетичното и“ (і, а при Паисий и ї) се пише пред гласни и „й“ във възрожденската преса — например в. „БЪЛГАРСКІЙ ГЛАСЪ“ (Болград, 1876), „КНИЖЕВНІЙ“.',
+        ruleEn: 'Decimal I (і, or ї in Paisius) was written before vowels and "й" in Revival-era print — e.g. the 1876 newspaper БЪЛГАРСКІЙ ГЛАСЪ and КНИЖЕВНІЙ.'
+      },
+      {
+        char: 'ы', upper: 'Ы', unicode: 'U+044B', group: 'revival',
+        nameBg: 'Ери (ы)', nameEn: 'Yery (ы)',
+        sound: 'и', retired: '1899',
+        ruleBg: 'Буквата „ы“ се среща в църковнославянската традиция (Софроний, 1806: „простый“, „человецы“) и в ранния Дриновски правопис (Търновска конституция, 1879: „всичкытѣ“ → „всичките“).',
+        ruleEn: 'Yery (ы) persisted in Church Slavonic-influenced texts (Sophronius 1806: простый) and early Drinov orthography (Tarnovo Constitution 1879: всичкытѣ → всичките).'
+      }
+    ];
+
+    const GLYPH_MAP = Object.fromEntries(GLYPHS.map(g => [g.char, g]));
+
+    const ERAS = [
+      {
+        id: 'early_revival', span: '1762–1820', min: 1762, max: 1820,
+        nameBg: 'Църковнославянски и ранен възрожденски',
+        nameEn: 'Church Slavonic Hybrid & Early Revival',
+        clueBg: 'Омега (ѡ), ук (ѹ), малък юс (ѧ), ери (ы), старинни падежи (Паисий, Софроний).',
+        clueEn: 'Omega (ѡ), uk (ѹ), small yus (ѧ), yery (ы), archaic inflections (Paisius, Sophronius).'
+      },
+      {
+        id: 'revival_pre1878', span: '1860–1878', min: 1860, max: 1878,
+        nameBg: 'Късновъзрожденски предреформен',
+        nameEn: 'Pre-Liberation Revival Orthography',
+        clueBg: 'Десетично і (БЪЛГАРСКІЙ), ят (ѣ), голям юс (ѫ), -хѫ, краесловни ерове (Каравелов, Ботев, преса).',
+        clueEn: 'Decimal і, yat (ѣ), big yus (ѫ), final ers, varied school norms (Karavelov, Botev, Revival press).'
+      },
+      {
+        id: 'drinov_1878_1899', span: '1878–1899', min: 1878, max: 1899,
+        nameBg: 'Дриновски / следосвобожденски',
+        nameEn: 'Drinov / Post-Liberation Transitional',
+        clueBg: 'Ят (ѣ), ери в -кы (всичкытѣ), -ий при прилагателни, краесловни ъ/ь (Търновска конституция, Вазов, Алеко).',
+        clueEn: 'Yat (ѣ), occasional ы, -ий adjective endings, final ъ/ь (Tarnovo Constitution, Vazov, Aleko).'
+      },
+      {
+        id: 'ivanchev_1899_1945', span: '1899–1945', min: 1899, max: 1945,
+        nameBg: 'Иванчевски официален правопис',
+        nameEn: 'Ivanchev Official Standard',
+        clueBg: 'Стандартизирани ѣ и ѫ в корени (сѣнка, Никѫдѣ, орѫжие), краесловни ъ/ь, модерен синтаксис (Елин Пелин, 1925).',
+        clueEn: 'Standardized ѣ and ѫ in stems, final ъ/ь, clean modern syntax (Elin Pelin, 1920s archival acts).'
+      }
+    ];
+
+    // ==================== 3. STATE & PERSISTENCE ====================
+    const STORAGE_KEY = 'blsc_orthography_puzzle_v1';
+    const defaultState = {
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      solvedTotal: 0,
+      glyphProgress: {}, // char -> count solved
+      lang: 'bg',
+      theme: 'dark',
+      sound: true
+    };
+
+    let state = { ...defaultState };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      state = { ...defaultState, ...saved, glyphProgress: { ...(saved.glyphProgress || {}) } };
+    } catch (_) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    // ==================== 4. SOUND ENGINE (Web Audio API) ====================
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'click') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now); osc.stop(now + 0.055);
+        } else if (type === 'good') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.35);
+        } else if (type === 'bad') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.18);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now); osc.stop(now + 0.22);
+        }
+      } catch (_) {}
+    }
+
+    // ==================== 5. CORPUS LOADING & LINGUISTIC ALIGNMENT ====================
+    let CORPUS = JSON.parse(document.getElementById('blsc-embedded-corpus').textContent);
+
+    const WORD_RE = /[А-Яа-яѣѢѫѪѧѦѡѠѹѸіІїЇыЫЀ-ӿ]+(?:-[А-Яа-яѣѢѫѪѧѦѡѠѹѸіІїЇыЫЀ-ӿ]+)*/g;
+    const ARCHAIC_NON_ER = /[ѣѢѫѪѧѦѡѠѹѸіІїЇыЫ]/;
+
+    function tokenizeKeep(text) {
+      const out = [];
+      let last = 0;
+      for (const m of text.matchAll(WORD_RE)) {
+        if (m.index > last) out.push({ type: 'sep', text: text.slice(last, m.index) });
+        out.push({ type: 'word', text: m[0] });
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) out.push({ type: 'sep', text: text.slice(last) });
+      return out;
+    }
+
+    function wordsOnly(text) {
+      return Array.from(text.matchAll(WORD_RE), m => m[0]);
+    }
+
+    // Normalized phonetic skeleton for aligning historical & modern Bulgarian words
+    function skeleton(w) {
+      return w.toLowerCase()
+        .replace(/ѣ/g, 'е')
+        .replace(/ѫ/g, 'ъ')
+        .replace(/ѧ/g, 'е')
+        .replace(/ѡ/g, 'о')
+        .replace(/ѹ/g, 'у')
+        .replace(/[ііїы]/g, 'и')
+        .replace(/[ъь]+$/g, '')
+        .replace(/ь/g, '')
+        .replace(/я/g, 'е')
+        .replace(/а$/g, 'ъ');
+    }
+
+    function charSim(a, b) {
+      const sa = skeleton(a), sb = skeleton(b);
+      if (sa === sb) return 1.0;
+      const m = sa.length, n = sb.length;
+      if (!m || !n) return 0;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = sa[i - 1] === sb[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return 1 - dp[m][n] / Math.max(m, n);
+    }
+
+    function splitSentences(text) {
+      const clean = text.replace(/\r\n/g, '\n');
+      const prot = clean
+        .replace(/\b(Чл|чл|гр|с|г|бр|т|Год|гл|пр)\./g, '$1<DOT>')
+        .replace(/(\b\d+)\./g, '$1<DOT>');
+      return prot
+        .split(/(?<=[\.\!\?])\s+|\n{2,}|\n(?=\d+<DOT>)/)
+        .map(s => s.replace(/<DOT>/g, '.').replace(/\s+/g, ' ').trim())
+        .filter(s => s.length >= 16);
+    }
+
+    function sentSim(a, b) {
+      const wa = new Set(wordsOnly(a).map(skeleton));
+      const wb = new Set(wordsOnly(b).map(skeleton));
+      if (!wa.size || !wb.size) return 0;
+      let inter = 0;
+      for (const x of wa) if (wb.has(x)) inter++;
+      return (2 * inter) / (wa.size + wb.size);
+    }
+
+    // Align raw sentences to normalized sentences
+    function alignSentences(rawText, normText) {
+      const rs = splitSentences(rawText);
+      const ns = splitSentences(normText);
+      const aligned = [];
+      let jCursor = 0;
+      for (let i = 0; i < rs.length; i++) {
+        let bestJ = -1, bestScore = 0;
+        const start = Math.max(0, jCursor - 1);
+        const end = Math.min(ns.length - 1, jCursor + 3);
+        for (let j = start; j <= end; j++) {
+          const sc = sentSim(rs[i], ns[j]);
+          if (sc > bestScore) { bestScore = sc; bestJ = j; }
+        }
+        if (bestJ !== -1 && bestScore >= 0.35) {
+          aligned.push({ raw: rs[i], norm: ns[bestJ], score: bestScore });
+          jCursor = bestJ + 1;
+        }
+      }
+      return aligned;
+    }
+
+    // Align raw words to normalized words inside a sentence using DP
+    function alignWordList(rawWords, normWords) {
+      const m = rawWords.length, n = normWords.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(-1e9));
+      const bt = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      dp[0][0] = 0;
+      for (let i = 1; i <= m; i++) { dp[i][0] = -0.35 * i; bt[i][0] = 1; }
+      for (let j = 1; j <= n; j++) { dp[0][j] = -0.35 * j; bt[0][j] = 2; }
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const sim = charSim(rawWords[i - 1], normWords[j - 1]);
+          const matchScore = dp[i - 1][j - 1] + (sim >= 0.45 ? sim * 1.4 : -0.6);
+          const delScore = dp[i - 1][j] - 0.35;
+          const insScore = dp[i][j - 1] - 0.35;
+          if (matchScore >= delScore && matchScore >= insScore) {
+            dp[i][j] = matchScore; bt[i][j] = 3;
+          } else if (delScore >= insScore) {
+            dp[i][j] = delScore; bt[i][j] = 1;
+          } else {
+            dp[i][j] = insScore; bt[i][j] = 2;
+          }
+        }
+      }
+      const pairs = [];
+      let i = m, j = n;
+      while (i > 0 || j > 0) {
+        if (bt[i][j] === 3) {
+          pairs.push({ raw: rawWords[i - 1], norm: normWords[j - 1], sim: charSim(rawWords[i - 1], normWords[j - 1]) });
+          i--; j--;
+        } else if (bt[i][j] === 1) {
+          pairs.push({ raw: rawWords[i - 1], norm: null, sim: 0 });
+          i--;
+        } else {
+          j--;
+        }
+      }
+      return pairs.reverse();
+    }
+
+    // ==================== 6. PUZZLE POOLS ====================
+    let GLYPH_PUZZLES = [];
+    let MODERNIZE_PUZZLES = [];
+    let MATCH_PAIRS = [];
+    let ERA_EXCERPTS = [];
+    let GLYPH_EXAMPLES = {};
+
+    function classifyShift(raw, norm) {
+      const rl = raw.toLowerCase(), nl = norm.toLowerCase();
+      if (rl.includes('ѣ')) return nl.includes('я') && !rl.includes('я') ? 'ѣ → я' : 'ѣ → е';
+      if (rl.includes('ѫ')) return nl.endsWith('а') && rl.endsWith('ѫ') ? 'ѫ → а' : 'ѫ → ъ';
+      if (rl.includes('ѧ')) return 'ѧ → е';
+      if (rl.includes('ѡ')) return 'ѡ → о';
+      if (rl.includes('ѹ')) return 'ѹ → у';
+      if (rl.includes('і') || rl.includes('ї')) return 'і → и';
+      if (rl.includes('ы')) return 'ы → и';
+      if (/[ъь]$/.test(rl) && !/[ъь]$/.test(nl)) return rl.endsWith('ь') ? '-ь → ∅' : '-ъ → ∅';
+      return 'XIX → XX';
+    }
+
+    function buildAllPools() {
+      GLYPH_PUZZLES = [];
+      MODERNIZE_PUZZLES = [];
+      MATCH_PAIRS = [];
+      ERA_EXCERPTS = [];
+      GLYPH_EXAMPLES = Object.fromEntries(GLYPHS.map(g => [g.char, []]));
+
+      const seenGlyphKeys = new Set();
+      const seenMatchKeys = new Set();
+
+      for (const doc of CORPUS) {
+        const sents = alignSentences(doc.raw, doc.normalized);
+
+        // Build Era Excerpts (pick 1-2 rich excerpts per document)
+        const goodExcerpts = [];
+        let buf = '';
+        for (const s of sents) {
+          if (s.raw.length < 30) continue;
+          if (!buf) buf = s.raw;
+          else if ((buf + ' ' + s.raw).length <= 290) buf += ' ' + s.raw;
+          else {
+            goodExcerpts.push(buf);
+            buf = s.raw;
+          }
+        }
+        if (buf.length >= 45) goodExcerpts.push(buf);
+        // Take up to 2 excerpts per document so all 12 docs are represented evenly
+        goodExcerpts.slice(0, 2).forEach((ex, idx) => {
+          ERA_EXCERPTS.push({
+            id: `${doc.id}_ex${idx}`,
+            doc,
+            text: ex
+          });
+        });
+
+        for (const s of sents) {
+          const rw = wordsOnly(s.raw);
+          const nw = wordsOnly(s.norm);
+          const aligned = alignWordList(rw, nw);
+
+          // Collect Mode 2 (Modernize) passages: 7-26 words, 2-8 changed words
+          const changedIndices = [];
+          const wordMap = new Map(); // raw index -> norm word
+          aligned.forEach((p, idx) => {
+            if (p.norm && p.sim >= 0.62 && p.raw.toLowerCase() !== p.norm.toLowerCase()) {
+              changedIndices.push(idx);
+              wordMap.set(idx, p.norm);
+            }
+          });
+          if (rw.length >= 7 && rw.length <= 28 && changedIndices.length >= 2 && changedIndices.length <= 9) {
+            MODERNIZE_PUZZLES.push({
+              doc,
+              rawSentence: s.raw,
+              normSentence: s.norm,
+              wordMap,
+              changedCount: changedIndices.length
+            });
+          }
+
+          // Collect Mode 1 (Glyph Restoration) & Mode 4 (Word Match) & Codex Examples
+          aligned.forEach((p, wIdx) => {
+            if (!p.norm || p.sim < 0.62 || p.raw.length < 3) return;
+            const rl = p.raw.toLowerCase();
+            const nl = p.norm.toLowerCase();
+
+            // Match pairs (interesting words with >= 4 chars, clear orthographic change)
+            if (rl !== nl && p.raw.length >= 4 && !/^\d/.test(p.raw)) {
+              const mk = `${rl}=>${nl}`;
+              if (!seenMatchKeys.has(mk)) {
+                seenMatchKeys.add(mk);
+                MATCH_PAIRS.push({
+                  raw: p.raw,
+                  norm: p.norm,
+                  shift: classifyShift(p.raw, p.norm),
+                  docId: doc.id,
+                  year: doc.year,
+                  author: doc.author
+                });
+              }
+            }
+
+            // Find archaic glyph positions in p.raw
+            const slots = [];
+            for (let ci = 0; ci < p.raw.length; ci++) {
+              const ch = p.raw[ci];
+              const chl = ch.toLowerCase();
+              if ('ѣѫѧѡѹіы'.includes(chl)) {
+                slots.push({ index: ci, expected: chl, displayChar: ch, group: GLYPH_MAP[chl].group });
+              } else if (chl === 'ї') {
+                slots.push({ index: ci, expected: 'і', displayChar: ch, group: 'revival' });
+              }
+            }
+            // Also allow final silent ь/ъ puzzles for expressive nouns/words (length >= 4)
+            if (slots.length === 0 && p.raw.length >= 4 && /[ъьЪЬ]$/.test(p.raw) && !/[ъьЪЬ]$/.test(p.norm)) {
+              const lastCh = p.raw[p.raw.length - 1];
+              const lastLow = lastCh.toLowerCase();
+              slots.push({ index: p.raw.length - 1, expected: lastLow, displayChar: lastCh, group: 'er' });
+            }
+
+            if (slots.length >= 1 && slots.length <= 2) {
+              // Record codex examples
+              for (const sl of slots) {
+                const exArr = GLYPH_EXAMPLES[sl.expected];
+                if (exArr && exArr.length < 5 && !exArr.some(e => e.raw.toLowerCase() === rl)) {
+                  exArr.push({ raw: p.raw, norm: p.norm, year: doc.year });
+                }
+              }
+
+              const gKey = `${doc.id}:${rl}:${slots.map(x => x.expected).join(',')}`;
+              if (!seenGlyphKeys.has(gKey)) {
+                seenGlyphKeys.add(gKey);
+                // Trim overly long sentences around the target word for clean display
+                let excerpt = s.raw;
+                if (excerpt.length > 220) {
+                  const pos = excerpt.indexOf(p.raw);
+                  if (pos !== -1) {
+                    const start = Math.max(0, excerpt.lastIndexOf(' ', Math.max(0, pos - 75)));
+                    const end = Math.min(excerpt.length, excerpt.indexOf(' ', Math.min(excerpt.length, pos + 95)) || excerpt.length);
+                    excerpt = (start > 0 ? '…' : '') + excerpt.slice(start, end).trim() + (end < excerpt.length ? '…' : '');
+                  }
+                }
+                GLYPH_PUZZLES.push({
+                  doc,
+                  sentence: excerpt,
+                  wordIndex: wIdx,
+                  rawWord: p.raw,
+                  normWord: p.norm,
+                  slots,
+                  groups: [...new Set(slots.map(x => x.group))]
+                });
+              }
+            }
+          });
+        }
+      }
+
+      // Shuffle pools while prioritizing iconic archaic letters (ѣ, ѫ, ѧ, ѡ, ѹ, і, ы) early in the deck
+      shuffle(GLYPH_PUZZLES);
+      const richGlyphs = GLYPH_PUZZLES.filter(p => !p.groups.every(g => g === 'er'));
+      const erOnly = GLYPH_PUZZLES.filter(p => p.groups.every(g => g === 'er'));
+      // Interleave so iconic archaic glyphs lead (2 rich : 1 er)
+      const mixed = [];
+      let ri = 0, ei = 0;
+      while (ri < richGlyphs.length || ei < erOnly.length) {
+        if (ri < richGlyphs.length) mixed.push(richGlyphs[ri++]);
+        if (ri < richGlyphs.length) mixed.push(richGlyphs[ri++]);
+        if (ei < erOnly.length) mixed.push(erOnly[ei++]);
+      }
+      GLYPH_PUZZLES = mixed;
+      shuffle(MODERNIZE_PUZZLES);
+      shuffle(ERA_EXCERPTS);
+      updateFooterStats();
+    }
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // ==================== 7. DISTRACTOR GENERATOR FOR MODE 2 ====================
+    function generateDistractors(rawWord, normWord) {
+      const candidates = new Set();
+      const add = (w) => {
+        if (!w || w.toLowerCase() === normWord.toLowerCase()) return;
+        if (w.length < 2) return;
+        candidates.add(matchCase(normWord, w));
+      };
+      const rl = rawWord.toLowerCase();
+      const nl = normWord.toLowerCase();
+
+      // 1. Yat alternation trap: swap я <-> е where ѣ appeared!
+      if (rl.includes('ѣ')) {
+        add(rl.replace(/ѣ/g, 'е').replace(/[ъь]+$/, ''));
+        add(rl.replace(/ѣ/g, 'я').replace(/[ъь]+$/, ''));
+        if (nl.includes('я')) add(nl.replace('я', 'е'));
+        if (nl.includes('е')) add(nl.replace('е', 'я'));
+      }
+      // 2. Yus trap: swap ъ <-> а / у
+      if (rl.includes('ѫ')) {
+        add(rl.replace(/ѫ/g, 'а').replace(/[ъь]+$/, ''));
+        add(rl.replace(/ѫ/g, 'ъ').replace(/[ъь]+$/, ''));
+        add(rl.replace(/ѫ/g, 'у').replace(/[ъь]+$/, ''));
+      }
+      // 3. Final er trap: keep silent ъ or ь, or swap
+      if (/[ъь]$/.test(rl)) {
+        add(nl + 'ъ');
+        add(nl + 'ь');
+      }
+      // 4. Double consonant or consonant cluster traps (сърдце, подданници, челядьта)
+      if (rl.includes('рдц')) { add('сърдце'); add('съртце'); add('сарце'); }
+      if (rl.includes('дьт')) { add('челядьта'); add('челятта'); add('челедта'); }
+      if (rl.includes('нн')) { add(nl.replace(/н/, 'нн')); }
+      if (nl.includes('ят')) add(nl.replace(/ят$/, 'я'));
+      if (nl.endsWith('я') && !nl.endsWith('ия')) add(nl + 'т');
+      if (nl.endsWith('ия')) add(nl + 'т');
+      if (nl.includes('ъ')) add(nl.replace('ъ', 'а'));
+      if (nl.includes('е')) add(nl.replace('е', 'и'));
+      if (nl.includes('о')) add(nl.replace('о', 'у'));
+      if (nl.includes('в')) add(nl.replace('в', 'ф'));
+      if (nl.includes('д')) add(nl.replace('д', 'т'));
+      if (nl.includes('т')) add(nl.replace('т', 'д'));
+      // Fallback subtle endings
+      add(nl + 'ъ');
+      add(nl + 'е');
+      add(nl + 'а');
+      add(nl.slice(0, -1) + (nl.endsWith('и') ? 'е' : 'и'));
+
+      const arr = Array.from(candidates).slice(0, 3);
+      return shuffle([normWord, ...arr]);
+    }
+
+    function matchCase(template, word) {
+      if (!template) return word;
+      if (template === template.toUpperCase() && template !== template.toLowerCase()) return word.toUpperCase();
+      if (template[0] === template[0].toUpperCase()) return word[0].toUpperCase() + word.slice(1).toLowerCase();
+      return word.toLowerCase();
+    }
+
+    // ==================== 8. HUD, SCORING & TOASTS ====================
+    function t(key) { return I18N[state.lang][key] || key; }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function unlockedSealCount() {
+      return GLYPHS.filter(g => (state.glyphProgress[g.char] || 0) >= 2).length;
+    }
+
+    function awardPoints(pts, glyphsSolved = []) {
+      state.score += pts;
+      state.streak += 1;
+      state.solvedTotal += 1;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+
+      for (const ch of glyphsSolved) {
+        const prev = state.glyphProgress[ch] || 0;
+        state.glyphProgress[ch] = prev + 1;
+        if (prev < 2 && state.glyphProgress[ch] >= 2) {
+          const g = GLYPH_MAP[ch];
+          if (g) showToast(`⚜ ${t('sealUnlocked')} ${g.char.toUpperCase()} (${state.lang === 'bg' ? g.nameBg : g.nameEn})`);
+        }
+      }
+      saveState();
+      updateHUD();
+    }
+
+    function breakStreak() {
+      state.streak = 0;
+      saveState();
+      updateHUD();
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = state.score;
+      document.getElementById('hud-streak').textContent = state.streak;
+      const seals = unlockedSealCount();
+      document.getElementById('hud-seals').textContent = `${seals}/${GLYPHS.length}`;
+      const ranks = I18N[state.lang].ranks;
+      const rIdx = state.score >= 2500 ? 4 : state.score >= 1200 ? 3 : state.score >= 500 ? 2 : state.score >= 150 ? 1 : 0;
+      document.getElementById('hud-rank').textContent = ranks[rIdx];
+    }
+
+    function updateFooterStats() {
+      const el = document.getElementById('footer-stats-summary');
+      el.textContent = state.lang === 'bg'
+        ? `${CORPUS.length} документа · ${GLYPH_PUZZLES.length} пъзела · ${MATCH_PAIRS.length} словни двойки`
+        : `${CORPUS.length} documents · ${GLYPH_PUZZLES.length} glyph puzzles · ${MATCH_PAIRS.length} word pairs`;
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+      });
+      document.getElementById('btn-lang').textContent = state.lang === 'bg' ? 'БГ / EN' : 'EN / БГ';
+      document.getElementById('btn-sound').textContent = state.sound ? '🔊' : '🔇';
+      document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      updateHUD();
+      updateFooterStats();
+      renderGlyphPuzzle(false);
+      renderModernizeMeta();
+      renderEraOptions();
+      renderCodexLetters();
+      renderCorpusSelect();
+    }
+
+    // ==================== 9. MODE 1: GLYPH RESTORATION ====================
+    let glyphFilter = 'all';
+    let glyphDocFilter = null;
+    let glyphShowHint = true;
+    let glyphList = [];
+    let glyphIdx = 0;
+    let glyphState = null; // { puzzle, fills: [], activeSlot: 0, resolved: false, mistakes: 0 }
+
+    function refreshGlyphList(resetIndex = true) {
+      glyphList = GLYPH_PUZZLES.filter(p => {
+        if (glyphDocFilter && p.doc.id !== glyphDocFilter) return false;
+        if (glyphFilter === 'all') return true;
+        return p.groups.includes(glyphFilter);
+      });
+      if (!glyphList.length) {
+        glyphDocFilter = null;
+        glyphList = GLYPH_PUZZLES.slice();
+      }
+      if (resetIndex) glyphIdx = 0;
+      else glyphIdx = glyphIdx % glyphList.length;
+      loadGlyphPuzzle();
+    }
+
+    function loadGlyphPuzzle() {
+      const puzzle = glyphList[glyphIdx];
+      if (!puzzle) return;
+      glyphState = {
+        puzzle,
+        fills: puzzle.slots.map(() => null),
+        activeSlot: 0,
+        resolved: false,
+        mistakes: 0
+      };
+      renderGlyphPuzzle(true);
+    }
+
+    function renderGlyphPuzzle(resetFeedback = false) {
+      if (!glyphState) return;
+      const { puzzle, fills, activeSlot, resolved } = glyphState;
+
+      document.getElementById('glyph-counter').textContent = `${glyphIdx + 1} / ${glyphList.length}`;
+      document.getElementById('glyph-difficulty-badge').textContent = glyphShowHint ? t('normalMode') : t('hardcoreBonus');
+      document.getElementById('glyph-difficulty-badge').className = glyphShowHint ? 'chip' : 'chip gold';
+
+      const chips = document.getElementById('glyph-meta-chips');
+      chips.innerHTML = `
+        <span class="chip gold">${puzzle.doc.year}</span>
+        <span class="chip">${escapeHtml(puzzle.doc.author)}</span>
+        <span class="chip">${escapeHtml(puzzle.doc.title)}</span>
+        <span class="chip mono">${puzzle.doc.id}</span>
+        ${glyphDocFilter ? `<button class="filter-pill active" id="clear-doc-flt" style="padding:2px 8px;">✕ ${puzzle.doc.id}</button>` : ''}
+      `;
+      const clr = document.getElementById('clear-doc-flt');
+      if (clr) clr.onclick = () => { glyphDocFilter = null; refreshGlyphList(true); };
+
+      // Render sentence with masked target word
+      const sentEl = document.getElementById('glyph-sentence');
+      const escRaw = puzzle.rawWord;
+      const pos = puzzle.sentence.indexOf(escRaw);
+      let wordHtml = '<span class="target-word-wrap">';
+      const slotByCharIdx = new Map(puzzle.slots.map((s, si) => [s.index, { ...s, si }]));
+      for (let i = 0; i < escRaw.length; i++) {
+        if (slotByCharIdx.has(i)) {
+          const sl = slotByCharIdx.get(i);
+          const val = fills[sl.si];
+          const isUpper = sl.displayChar === sl.displayChar.toUpperCase() && sl.displayChar !== sl.displayChar.toLowerCase();
+          const shown = val ? (isUpper ? val.toUpperCase() : val) : '?';
+          let cls = 'glyph-slot';
+          if (!resolved && sl.si === activeSlot) cls += ' active-slot';
+          if (resolved) cls += (val === sl.expected ? ' correct' : ' wrong');
+          wordHtml += `<span class="${cls}" data-slot="${sl.si}">${shown}</span>`;
+        } else {
+          wordHtml += escapeHtml(escRaw[i]);
+        }
+      }
+      wordHtml += '</span>';
+
+      if (pos !== -1) {
+        sentEl.innerHTML = escapeHtml(puzzle.sentence.slice(0, pos)) + wordHtml + escapeHtml(puzzle.sentence.slice(pos + escRaw.length));
+      } else {
+        sentEl.innerHTML = `${escapeHtml(puzzle.sentence)}<div style="margin-top:10px;">${wordHtml}</div>`;
+      }
+
+      sentEl.querySelectorAll('.glyph-slot').forEach(el => {
+        el.onclick = () => {
+          if (glyphState.resolved) return;
+          glyphState.activeSlot = Number(el.dataset.slot);
+          renderGlyphPuzzle(false);
+        };
+      });
+
+      // Hint bar
+      const hintBar = document.getElementById('glyph-hint-bar');
+      document.getElementById('glyph-modern-word').textContent = glyphShowHint ? puzzle.normWord : '• • • • •';
+      hintBar.style.opacity = glyphShowHint ? '1' : '0.82';
+
+      // Render 9 archaic glyph palette
+      const pal = document.getElementById('glyph-palette');
+      pal.innerHTML = GLYPHS.map((g, i) => `
+        <button class="glyph-tile" data-char="${g.char}" ${resolved ? 'disabled' : ''}>
+          <span class="key-hint">${i + 1}</span>
+          <span class="big-char">${g.char}</span>
+          <span class="char-name">${state.lang === 'bg' ? g.nameBg : g.nameEn}</span>
+          <span class="char-val">${g.sound}</span>
+        </button>
+      `).join('');
+
+      pal.querySelectorAll('.glyph-tile').forEach(btn => {
+        btn.onclick = () => chooseGlyph(btn.dataset.char);
+      });
+
+      if (resetFeedback) {
+        const fb = document.getElementById('glyph-feedback');
+        fb.className = 'feedback-box';
+      }
+    }
+
+    function chooseGlyph(ch) {
+      if (!glyphState || glyphState.resolved) return;
+      playTone('click');
+      const { puzzle, fills, activeSlot } = glyphState;
+      fills[activeSlot] = ch;
+
+      // Advance to next empty slot if any
+      const nextEmpty = fills.findIndex(v => v === null);
+      if (nextEmpty !== -1) {
+        glyphState.activeSlot = nextEmpty;
+        renderGlyphPuzzle(false);
+        return;
+      }
+
+      // Check all slots
+      const allCorrect = puzzle.slots.every((s, idx) => fills[idx] === s.expected);
+      const fb = document.getElementById('glyph-feedback');
+      const mainGlyph = GLYPH_MAP[puzzle.slots[0].expected];
+      const ruleText = state.lang === 'bg' ? mainGlyph.ruleBg : mainGlyph.ruleEn;
+
+      document.getElementById('glyph-fb-pair').innerHTML = `
+        <span class="old">${escapeHtml(puzzle.rawWord)}</span>
+        <span>→</span>
+        <span class="new">${escapeHtml(puzzle.normWord)}</span>
+      `;
+      document.getElementById('glyph-fb-rule').textContent = ruleText;
+
+      if (allCorrect) {
+        glyphState.resolved = true;
+        const basePts = glyphState.mistakes === 0 ? 30 : 15;
+        const pts = Math.round(basePts * (glyphShowHint ? 1 : 1.5));
+        awardPoints(pts, puzzle.slots.map(s => s.expected));
+        playTone('good');
+        fb.className = 'feedback-box show good';
+        document.getElementById('glyph-fb-title').textContent = `✓ ${t('correctMsg')} (+${pts})`;
+        renderGlyphPuzzle(false);
+      } else {
+        glyphState.mistakes += 1;
+        breakStreak();
+        playTone('bad');
+        fb.className = 'feedback-box show bad';
+        document.getElementById('glyph-fb-title').textContent = `✗ ${t('wrongMsg')}`;
+        // Highlight wrong slot briefly and clear wrong slots so user can retry immediately
+        const firstWrong = puzzle.slots.findIndex((s, idx) => fills[idx] !== s.expected);
+        renderGlyphPuzzle(false);
+        const wrongEl = document.querySelector(`.glyph-slot[data-slot="${firstWrong}"]`);
+        if (wrongEl) wrongEl.classList.add('wrong');
+        setTimeout(() => {
+          if (!glyphState || glyphState.resolved) return;
+          puzzle.slots.forEach((s, idx) => { if (fills[idx] !== s.expected) fills[idx] = null; });
+          glyphState.activeSlot = firstWrong;
+          renderGlyphPuzzle(false);
+        }, 520);
+      }
+    }
+
+    function revealGlyphAnswer() {
+      if (!glyphState || glyphState.resolved) return;
+      const { puzzle } = glyphState;
+      glyphState.fills = puzzle.slots.map(s => s.expected);
+      glyphState.resolved = true;
+      breakStreak();
+      const fb = document.getElementById('glyph-feedback');
+      const mainGlyph = GLYPH_MAP[puzzle.slots[0].expected];
+      fb.className = 'feedback-box show';
+      document.getElementById('glyph-fb-title').textContent = t('revealedMsg');
+      document.getElementById('glyph-fb-pair').innerHTML = `
+        <span class="old">${escapeHtml(puzzle.rawWord)}</span>
+        <span>→</span>
+        <span class="new">${escapeHtml(puzzle.normWord)}</span>
+      `;
+      document.getElementById('glyph-fb-rule').textContent = state.lang === 'bg' ? mainGlyph.ruleBg : mainGlyph.ruleEn;
+      renderGlyphPuzzle(false);
+    }
+
+    // ==================== 10. MODE 2: REFORM 1945 MODERNIZER ====================
+    let modIdx = 0;
+    let modGuided = true;
+    let modTyping = false;
+    let modState = null;
+
+    function loadModernizePuzzle() {
+      if (!MODERNIZE_PUZZLES.length) return;
+      const p = MODERNIZE_PUZZLES[modIdx % MODERNIZE_PUZZLES.length];
+      modState = {
+        puzzle: p,
+        tokens: tokenizeKeep(p.rawSentence),
+        fixedWords: new Set(),
+        selectedWordIdx: null,
+        mistakes: 0,
+        completed: false
+      };
+      document.getElementById('mod-dock').style.display = 'none';
+      document.getElementById('mod-feedback').className = 'feedback-box';
+      renderModernizeMeta();
+      renderModernizePassage();
+    }
+
+    function renderModernizeMeta() {
+      if (!modState) return;
+      const p = modState.puzzle;
+      document.getElementById('mod-meta-chips').innerHTML = `
+        <span class="chip gold">${p.doc.year}</span>
+        <span class="chip">${escapeHtml(p.doc.author)}</span>
+        <span class="chip">${escapeHtml(p.doc.title)}</span>
+        <span class="chip mono">${p.doc.id}</span>
+      `;
+      const done = modState.fixedWords.size;
+      const total = p.changedCount;
+      document.getElementById('mod-progress-label').textContent = `${done} / ${total}`;
+      document.getElementById('mod-mistakes-label').textContent = `${modState.mistakes} ${t('mistakesWord')}`;
+      document.getElementById('mod-progress-bar').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+    }
+
+    function renderModernizePassage() {
+      if (!modState) return;
+      const { puzzle, tokens, fixedWords, selectedWordIdx } = modState;
+      const el = document.getElementById('mod-passage');
+      let wIdx = 0;
+      el.innerHTML = tokens.map(tok => {
+        if (tok.type === 'sep') return escapeHtml(tok.text);
+        const curIdx = wIdx++;
+        const targetNorm = puzzle.wordMap.get(curIdx);
+        const isChanged = Boolean(targetNorm);
+        const isFixed = fixedWords.has(curIdx);
+        let cls = 'word-tok';
+        if (isFixed) cls += ' fixed';
+        else if (isChanged) cls += ' needs-fix' + (modGuided ? ' guided' : '');
+        if (curIdx === selectedWordIdx && !isFixed) cls += ' selected';
+        const display = isFixed ? targetNorm : tok.text;
+        return `<span class="${cls}" data-widx="${curIdx}">${escapeHtml(display)}</span>`;
+      }).join('');
+
+      el.querySelectorAll('.word-tok').forEach(span => {
+        span.onclick = () => onClickModernizeWord(Number(span.dataset.widx), span);
+      });
+    }
+
+    function onClickModernizeWord(wIdx, spanEl) {
+      if (!modState || modState.completed) return;
+      if (modState.fixedWords.has(wIdx)) return;
+      const targetNorm = modState.puzzle.wordMap.get(wIdx);
+      if (!targetNorm) {
+        playTone('click');
+        spanEl.classList.add('flash-modern');
+        setTimeout(() => spanEl.classList.remove('flash-modern'), 350);
+        showToast(t('alreadyModernToast'));
+        return;
+      }
+
+      playTone('click');
+      modState.selectedWordIdx = wIdx;
+      renderModernizePassage();
+      openModernizeDock(wIdx, targetNorm);
+    }
+
+    function openModernizeDock(wIdx, targetNorm) {
+      const rawWord = wordsOnly(modState.puzzle.rawSentence)[wIdx];
+      const dock = document.getElementById('mod-dock');
+      dock.style.display = 'block';
+      document.getElementById('mod-selected-raw').textContent = rawWord;
+      document.getElementById('mod-rule-tag').textContent = classifyShift(rawWord, targetNorm);
+
+      const choicesEl = document.getElementById('mod-choices');
+      const typeWrap = document.getElementById('mod-type-wrap');
+      const typeInput = document.getElementById('mod-type-input');
+
+      if (modTyping) {
+        choicesEl.style.display = 'none';
+        typeWrap.style.display = 'flex';
+        typeInput.value = '';
+        typeInput.focus();
+      } else {
+        typeWrap.style.display = 'none';
+        choicesEl.style.display = 'grid';
+        const options = generateDistractors(rawWord, targetNorm);
+        choicesEl.innerHTML = options.map(opt => `
+          <button class="choice-btn" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>
+        `).join('');
+        choicesEl.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.onclick = () => verifyModernizeChoice(wIdx, rawWord, targetNorm, btn.dataset.opt, btn);
+        });
+      }
+    }
+
+    function verifyModernizeChoice(wIdx, rawWord, targetNorm, chosen, btnEl) {
+      if (chosen.trim().toLowerCase() === targetNorm.toLowerCase()) {
+        playTone('good');
+        if (btnEl) btnEl.classList.add('correct');
+        modState.fixedWords.add(wIdx);
+        modState.selectedWordIdx = null;
+        const archaicUsed = [...new Set(rawWord.toLowerCase().split('').filter(c => GLYPH_MAP[c]))];
+        awardPoints(modGuided ? 15 : 25, archaicUsed);
+        renderModernizeMeta();
+        renderModernizePassage();
+
+        if (modState.fixedWords.size >= modState.puzzle.changedCount) {
+          finishModernizePassage(false);
+        } else {
+          setTimeout(() => {
+            if (!modState.completed) {
+              // Auto-select next unfixed word in guided mode for snappy flow
+              if (modGuided) {
+                for (const [k, v] of modState.puzzle.wordMap.entries()) {
+                  if (!modState.fixedWords.has(k)) {
+                    modState.selectedWordIdx = k;
+                    renderModernizePassage();
+                    openModernizeDock(k, v);
+                    return;
+                  }
+                }
+              }
+              document.getElementById('mod-dock').style.display = 'none';
+            }
+          }, 180);
+        }
+      } else {
+        playTone('bad');
+        modState.mistakes += 1;
+        breakStreak();
+        if (btnEl) { btnEl.classList.add('wrong'); btnEl.disabled = true; }
+        renderModernizeMeta();
+      }
+    }
+
+    function finishModernizePassage(autoSolved) {
+      modState.completed = true;
+      for (const k of modState.puzzle.wordMap.keys()) modState.fixedWords.add(k);
+      document.getElementById('mod-dock').style.display = 'none';
+      renderModernizeMeta();
+      renderModernizePassage();
+
+      const fb = document.getElementById('mod-feedback');
+      fb.className = 'feedback-box show good';
+      const bonus = (!autoSolved && modState.mistakes === 0) ? 40 : 0;
+      if (bonus) awardPoints(bonus);
+      document.getElementById('mod-fb-title').textContent = `✓ ${t('modCompleteTitle')}`;
+      document.getElementById('mod-fb-xp').textContent = bonus ? `+${bonus} Perfect Bonus!` : `${modState.puzzle.doc.year}`;
+      document.getElementById('mod-fb-summary').innerHTML = `
+        <strong>BLSC Normalized:</strong> ${escapeHtml(modState.puzzle.normSentence)}
+      `;
+    }
+
+    // ==================== 11. MODE 3: ERA & ORTHOGRAPHY SLEUTH ====================
+    let eraIdx = 0;
+    let eraXray = false;
+    let eraSelectedId = null;
+    let eraSubmitted = false;
+
+    function loadEraPuzzle() {
+      const ex = ERA_EXCERPTS[eraIdx % ERA_EXCERPTS.length];
+      if (!ex) return;
+      eraSelectedId = null;
+      eraSubmitted = false;
+      eraXray = false;
+      document.getElementById('btn-era-xray').classList.remove('active');
+      document.getElementById('era-counter').textContent = `${(eraIdx % ERA_EXCERPTS.length) + 1} / ${ERA_EXCERPTS.length}`;
+      document.getElementById('era-hidden-id').textContent = 'BLSC · ???';
+      document.getElementById('era-year-slider').value = 1879;
+      document.getElementById('era-year-slider').disabled = false;
+      document.getElementById('era-year-val').textContent = '1879';
+      document.getElementById('era-feedback').className = 'feedback-box';
+      document.getElementById('btn-era-submit').style.display = 'inline-flex';
+      document.getElementById('btn-era-next').style.display = 'none';
+      renderEraExcerpt();
+      renderEraOptions();
+    }
+
+    function applyXrayHtml(text) {
+      let html = '';
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const l = ch.toLowerCase();
+        const next = text[i + 1] || '';
+        const isEnd = !next || /[\s\.,;:!?\-\—\"„“\)\(]/.test(next);
+        if (l === 'ѣ') html += `<span class="xray-yat">${ch}</span>`;
+        else if (l === 'ѫ') html += `<span class="xray-yus">${ch}</span>`;
+        else if ('ѧѡѹ'.includes(l)) html += `<span class="xray-cs">${ch}</span>`;
+        else if ('ііїы'.includes(l)) html += `<span class="xray-iy">${ch}</span>`;
+        else if ((l === 'ъ' || l === 'ь') && isEnd) html += `<span class="xray-er">${ch}</span>`;
+        else html += escapeHtml(ch);
+      }
+      return html;
+    }
+
+    function renderEraExcerpt() {
+      const ex = ERA_EXCERPTS[eraIdx % ERA_EXCERPTS.length];
+      if (!ex) return;
+      const el = document.getElementById('era-excerpt');
+      el.innerHTML = eraXray ? applyXrayHtml(ex.text) : escapeHtml(ex.text);
+
+      const census = document.getElementById('era-census-chips');
+      if (!eraXray) {
+        census.innerHTML = '';
+        return;
+      }
+      const counts = {
+        'ѣ': (ex.text.match(/[ѣѢ]/g) || []).length,
+        'ѫ': (ex.text.match(/[ѫѪ]/g) || []).length,
+        'ѡ/ѹ/ѧ': (ex.text.match(/[ѡѠѹѸѧѦ]/g) || []).length,
+        'і/ы': (ex.text.match(/[іІїЇыЫ]/g) || []).length,
+        '-ъ/ь': (ex.text.match(/[ъьЪЬ](?=[\s\.,;:!?\-\—\"„“\)]|$)/g) || []).length
+      };
+      const clsMap = { 'ѣ': 'gold', 'ѫ': 'violet', 'ѡ/ѹ/ѧ': 'crimson', 'і/ы': 'cyan', '-ъ/ь': 'gold' };
+      census.innerHTML = Object.entries(counts)
+        .filter(([, c]) => c > 0)
+        .map(([k, c]) => `<span class="chip ${clsMap[k]} mono">${k} ×${c}</span>`)
+        .join('');
+    }
+
+    function renderEraOptions() {
+      const ex = ERA_EXCERPTS[eraIdx % ERA_EXCERPTS.length];
+      const grid = document.getElementById('era-options');
+      grid.innerHTML = ERAS.map(era => {
+        let cls = 'era-card';
+        if (eraSelectedId === era.id) cls += ' selected';
+        if (eraSubmitted && ex) {
+          if (era.id === ex.doc.era) cls += ' correct';
+          else if (eraSelectedId === era.id) cls += ' wrong';
+        }
+        return `
+          <button class="${cls}" data-era="${era.id}" ${eraSubmitted ? 'disabled' : ''}>
+            <div class="era-span">${era.span}</div>
+            <div class="era-name">${state.lang === 'bg' ? era.nameBg : era.nameEn}</div>
+            <div class="era-clue">${state.lang === 'bg' ? era.clueBg : era.clueEn}</div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.era-card').forEach(btn => {
+        btn.onclick = () => {
+          if (eraSubmitted) return;
+          playTone('click');
+          eraSelectedId = btn.dataset.era;
+          // Gently snap slider midpoint if user hasn't touched it yet
+          const eObj = ERAS.find(e => e.id === eraSelectedId);
+          if (eObj) {
+            const mid = Math.round((eObj.min + eObj.max) / 2);
+            document.getElementById('era-year-slider').value = mid;
+            document.getElementById('era-year-val').textContent = String(mid);
+          }
+          renderEraOptions();
+        };
+      });
+    }
+
+    function submitEraGuess() {
+      if (!eraSelectedId) { showToast(t('selectEraFirst')); return; }
+      const ex = ERA_EXCERPTS[eraIdx % ERA_EXCERPTS.length];
+      const guessYear = Number(document.getElementById('era-year-slider').value);
+      const actualYear = ex.doc.year;
+      const diff = Math.abs(guessYear - actualYear);
+      const eraRight = eraSelectedId === ex.doc.era;
+
+      eraSubmitted = true;
+      eraXray = true;
+      document.getElementById('btn-era-xray').classList.add('active');
+      document.getElementById('era-year-slider').disabled = true;
+      document.getElementById('era-hidden-id').textContent = `${ex.doc.id} · ${actualYear}`;
+      document.getElementById('btn-era-submit').style.display = 'none';
+      document.getElementById('btn-era-next').style.display = 'inline-flex';
+
+      const yearPts = Math.max(0, Math.round(60 - diff * 1.5));
+      const eraPts = eraRight ? 60 : 0;
+      const totalPts = eraPts + yearPts;
+
+      if (eraRight) {
+        playTone('good');
+        awardPoints(totalPts);
+      } else {
+        playTone('bad');
+        breakStreak();
+        if (yearPts > 0) { state.score += yearPts; saveState(); updateHUD(); }
+      }
+
+      const fb = document.getElementById('era-feedback');
+      fb.className = `feedback-box show ${eraRight ? 'good' : 'bad'}`;
+      document.getElementById('era-fb-title').textContent = eraRight
+        ? (diff <= 5 ? `★ ${t('eraExact')}` : `✓ ${t('eraClose')}`)
+        : `✗ ${t('eraMiss')}`;
+      document.getElementById('era-fb-points').textContent = `+${totalPts} XP (${diff === 0 ? 'Exact!' : `±${diff} yr`})`;
+      const orthLbl = state.lang === 'bg' ? ex.doc.orthLabelBg : ex.doc.orthLabelEn;
+      document.getElementById('era-fb-details').innerHTML = `
+        <strong>${escapeHtml(ex.doc.author)}</strong> — <em>${escapeHtml(ex.doc.title)}</em> (${actualYear})<br>
+        <span class="chip mono" style="margin-top:6px;">${ex.doc.id}</span>
+        <span class="chip gold" style="margin-top:6px;">${escapeHtml(orthLbl)}</span><br>
+        <span style="display:inline-block; margin-top:6px;">${escapeHtml(ex.doc.notes || ex.doc.source)}</span>
+      `;
+      renderEraExcerpt();
+      renderEraOptions();
+    }
+
+    // ==================== 12. MODE 4: CENTURY WORD MATCH ====================
+    let matchSprintMode = false;
+    let matchTimerId = null;
+    let matchTimeLeft = 60;
+    let matchSprintScore = 0;
+    let matchCombo = 1;
+    let matchBoardPairs = [];
+    let matchLeftOrder = [];
+    let matchRightOrder = [];
+    let matchSelectedLeft = null;
+    let matchSelectedRight = null;
+    let matchSolvedSet = new Set();
+
+    function startMatchBoard(resetSprint = false) {
+      clearInterval(matchTimerId);
+      if (matchSprintMode && resetSprint) {
+        matchTimeLeft = 60;
+        matchSprintScore = 0;
+        matchCombo = 1;
+      }
+      if (matchSprintMode) {
+        document.getElementById('match-timer').style.display = 'inline-flex';
+        document.getElementById('match-timer').textContent = `${matchTimeLeft}s`;
+        matchTimerId = setInterval(() => {
+          matchTimeLeft -= 1;
+          document.getElementById('match-timer').textContent = `${matchTimeLeft}s`;
+          if (matchTimeLeft <= 0) {
+            clearInterval(matchTimerId);
+            playTone('good');
+            showToast(`⏱ ${t('sprintOver')} ${matchSprintScore} XP`);
+            document.getElementById('match-status-msg').textContent = `${t('sprintOver')} ${matchSprintScore} XP`;
+            document.querySelectorAll('.match-tile').forEach(b => b.disabled = true);
+          }
+        }, 1000);
+      } else {
+        document.getElementById('match-timer').style.display = 'none';
+      }
+
+      // Pick 6 distinct pairs with distinct normalized forms
+      const pool = shuffle(MATCH_PAIRS.slice());
+      const chosen = [];
+      const usedNorm = new Set();
+      const usedRaw = new Set();
+      for (const p of pool) {
+        if (usedNorm.has(p.norm.toLowerCase()) || usedRaw.has(p.raw.toLowerCase())) continue;
+        usedNorm.add(p.norm.toLowerCase());
+        usedRaw.add(p.raw.toLowerCase());
+        chosen.push(p);
+        if (chosen.length === 6) break;
+      }
+
+      matchBoardPairs = chosen;
+      matchLeftOrder = chosen.map((p, i) => ({ ...p, pid: i }));
+      matchRightOrder = shuffle(chosen.map((p, i) => ({ ...p, pid: i })));
+      matchSelectedLeft = null;
+      matchSelectedRight = null;
+      matchSolvedSet = new Set();
+      document.getElementById('match-status-msg').textContent = '';
+      renderMatchBoard();
+    }
+
+    function renderMatchBoard() {
+      document.getElementById('match-combo').textContent = `Combo ×${matchCombo}`;
+      document.getElementById('match-cleared').textContent = `${matchSolvedSet.size} / ${matchBoardPairs.length}`;
+
+      const leftEl = document.getElementById('match-left');
+      leftEl.innerHTML = matchLeftOrder.map(item => {
+        const done = matchSolvedSet.has(item.pid);
+        const sel = matchSelectedLeft === item.pid;
+        return `
+          <button class="match-tile ${done ? 'matched' : ''} ${sel ? 'selected' : ''}" data-lpid="${item.pid}" ${done ? 'disabled' : ''}>
+            <span>${escapeHtml(item.raw)}</span>
+            <span class="chip mono" style="font-size:0.7rem; padding:1px 6px;">${item.year}</span>
+          </button>
+        `;
+      }).join('');
+
+      const rightEl = document.getElementById('match-right');
+      rightEl.innerHTML = matchRightOrder.map(item => {
+        const done = matchSolvedSet.has(item.pid);
+        const sel = matchSelectedRight === item.pid;
+        return `
+          <button class="match-tile ${done ? 'matched' : ''} ${sel ? 'selected' : ''}" data-rpid="${item.pid}" ${done ? 'disabled' : ''}>
+            <span>${escapeHtml(item.norm)}</span>
+            ${done ? `<span class="shift-badge">${item.shift}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      leftEl.querySelectorAll('.match-tile').forEach(btn => {
+        btn.onclick = () => selectMatchTile('left', Number(btn.dataset.lpid));
+      });
+      rightEl.querySelectorAll('.match-tile').forEach(btn => {
+        btn.onclick = () => selectMatchTile('right', Number(btn.dataset.rpid));
+      });
+    }
+
+    function selectMatchTile(side, pid) {
+      if (matchSprintMode && matchTimeLeft <= 0) return;
+      if (matchSolvedSet.has(pid)) return;
+      playTone('click');
+      if (side === 'left') matchSelectedLeft = pid;
+      else matchSelectedRight = pid;
+
+      if (matchSelectedLeft !== null && matchSelectedRight !== null) {
+        if (matchSelectedLeft === matchSelectedRight) {
+          const item = matchBoardPairs[pid];
+          matchSolvedSet.add(pid);
+          const pts = 10 * matchCombo;
+          matchSprintScore += pts;
+          const archaicUsed = [...new Set(item.raw.toLowerCase().split('').filter(c => GLYPH_MAP[c]))];
+          awardPoints(pts, archaicUsed);
+          matchCombo = Math.min(8, matchCombo + 1);
+          playTone('good');
+          const lr = document.getElementById('match-last-rule');
+          lr.style.display = 'inline-flex';
+          lr.textContent = `${item.raw} → ${item.norm} (${item.shift}) +${pts}`;
+          matchSelectedLeft = null;
+          matchSelectedRight = null;
+          renderMatchBoard();
+
+          if (matchSolvedSet.size === matchBoardPairs.length) {
+            setTimeout(() => {
+              if (!matchSprintMode || matchTimeLeft > 0) startMatchBoard(false);
+            }, 520);
+          }
+        } else {
+          playTone('bad');
+          matchCombo = 1;
+          breakStreak();
+          const lBtn = document.querySelector(`[data-lpid="${matchSelectedLeft}"]`);
+          const rBtn = document.querySelector(`[data-rpid="${matchSelectedRight}"]`);
+          if (lBtn) lBtn.classList.add('wrong');
+          if (rBtn) rBtn.classList.add('wrong');
+          matchSelectedLeft = null;
+          matchSelectedRight = null;
+          setTimeout(() => renderMatchBoard(), 340);
+        }
+      } else {
+        renderMatchBoard();
+      }
+    }
+
+    // ==================== 13. MODE 5: CODEX & BLSC PARALLEL READER ====================
+    let readerDiffOn = true;
+
+    function renderCodexLetters() {
+      const grid = document.getElementById('codex-grid');
+      grid.innerHTML = GLYPHS.map(g => {
+        const count = state.glyphProgress[g.char] || 0;
+        const unlocked = count >= 2;
+        const examples = (GLYPH_EXAMPLES[g.char] || []).slice(0, 4);
+        return `
+          <div class="codex-card ${unlocked ? 'unlocked' : ''}">
+            <div class="codex-top">
+              <div class="codex-char">${g.char}</div>
+              <div>
+                <div class="codex-name">${state.lang === 'bg' ? g.nameBg : g.nameEn}</div>
+                <div class="codex-sub">${g.unicode} · ${g.sound} · ${t('retired')} ${g.retired}</div>
+                <div style="margin-top:4px;">
+                  <span class="chip ${unlocked ? 'emerald' : ''}" style="font-size:0.72rem; padding:2px 7px;">
+                    ${unlocked ? `⚜ ${t('unlockedSeal')} (${count})` : `${t('lockedSeal')} (${count}/2)`}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <p class="codex-desc">${state.lang === 'bg' ? g.ruleBg : g.ruleEn}</p>
+            <div class="codex-examples">
+              ${examples.map(ex => `<span class="chip" style="font-family:var(--font-serif);">${escapeHtml(ex.raw)} → ${escapeHtml(ex.norm)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCorpusSelect() {
+      const sel = document.getElementById('corpus-select');
+      const prev = sel.value;
+      sel.innerHTML = CORPUS.map(d => `
+        <option value="${d.id}">${d.year} · ${escapeHtml(d.author)} — ${escapeHtml(d.title)} (${d.id})</option>
+      `).join('');
+      if (prev && CORPUS.some(d => d.id === prev)) sel.value = prev;
+      renderReaderDoc();
+    }
+
+    function renderReaderDoc() {
+      const sel = document.getElementById('corpus-select');
+      const doc = CORPUS.find(d => d.id === sel.value) || CORPUS[0];
+      if (!doc) return;
+
+      const orthLbl = state.lang === 'bg' ? doc.orthLabelBg : doc.orthLabelEn;
+      const ghBase = 'https://github.com/blsc-org/blsc-core/blob/main/data/v1';
+      document.getElementById('reader-meta-chips').innerHTML = `
+        <span class="chip gold">${doc.year}</span>
+        <span class="chip mono">${doc.id}</span>
+        <span class="chip">${escapeHtml(doc.author)}</span>
+        <span class="chip">${escapeHtml(doc.genre || 'historical')}</span>
+        <span class="chip emerald">${escapeHtml(doc.rights || 'public_domain')}</span>
+        <a class="chip gold" style="text-decoration:none;" href="${ghBase}/raw/${doc.id}.txt" target="_blank" rel="noopener">${t('githubLink')}</a>
+        ${doc.facsimile ? `<a class="chip cyan" style="text-decoration:none;" href="${ghBase}/facsimiles/${doc.facsimile}" target="_blank" rel="noopener">${t('facsimileLink')}</a>` : ''}
+      `;
+      document.getElementById('reader-notes').textContent = `${doc.source}${doc.notes ? ' — ' + doc.notes : ''}`;
+      document.getElementById('pane-raw-orth').textContent = orthLbl;
+
+      const rawEl = document.getElementById('pane-raw-body');
+      const normEl = document.getElementById('pane-norm-body');
+
+      if (!readerDiffOn) {
+        rawEl.textContent = doc.raw;
+        normEl.textContent = doc.normalized;
+        return;
+      }
+
+      // Word-level diff highlight using fast set + alignment
+      const rw = wordsOnly(doc.raw);
+      const nw = wordsOnly(doc.normalized);
+      const nwSet = new Set(nw.map(w => w.toLowerCase()));
+      const rwSet = new Set(rw.map(w => w.toLowerCase()));
+
+      rawEl.innerHTML = tokenizeKeep(doc.raw).map(tok => {
+        if (tok.type === 'sep') return escapeHtml(tok.text);
+        const changed = !nwSet.has(tok.text.toLowerCase());
+        return changed ? `<span class="diff-old">${escapeHtml(tok.text)}</span>` : escapeHtml(tok.text);
+      }).join('');
+
+      normEl.innerHTML = tokenizeKeep(doc.normalized).map(tok => {
+        if (tok.type === 'sep') return escapeHtml(tok.text);
+        const changed = !rwSet.has(tok.text.toLowerCase());
+        return changed ? `<span class="diff-new">${escapeHtml(tok.text)}</span>` : escapeHtml(tok.text);
+      }).join('');
+    }
+
+    async function syncFromGithub() {
+      showToast(t('syncing'));
+      const rawBase = 'https://raw.githubusercontent.com/blsc-org/blsc-core/main/data/v1';
+      let added = 0;
+      const existing = new Set(CORPUS.map(d => d.id));
+      try {
+        for (let n = 15; n <= 24; n++) {
+          const sid = `sample${String(n).padStart(3, '0')}`;
+          if (existing.has(sid)) continue;
+          const mRes = await fetch(`${rawBase}/metadata/${sid}.json`);
+          if (!mRes.ok) break;
+          const meta = await mRes.json();
+          const [rRes, nRes] = await Promise.all([
+            fetch(`${rawBase}/raw/${sid}.txt`),
+            fetch(`${rawBase}/normalized/${sid}.txt`)
+          ]);
+          if (!rRes.ok || !nRes.ok) continue;
+          const raw = (await rRes.text()).trim();
+          const normalized = (await nRes.text()).trim();
+          const yr = parseInt(meta.year, 10) || 1890;
+          const era = yr <= 1825 ? 'early_revival' : yr < 1878 ? 'revival_pre1878' : yr < 1899 ? 'drinov_1878_1899' : 'ivanchev_1899_1945';
+          CORPUS.push({
+            id: sid,
+            title: meta.title || sid,
+            author: meta.author || 'BLSC',
+            year: yr,
+            era,
+            orthography: meta.orthography || era,
+            orthLabelBg: meta.orthography || era,
+            orthLabelEn: meta.orthography || era,
+            genre: meta.genre || 'historical',
+            rights: meta.rights || meta.license || 'public_domain',
+            source: meta.source || '',
+            notes: meta.notes || '',
+            facsimile: meta.facsimile || null,
+            raw,
+            normalized
+          });
+          added++;
+        }
+        if (added > 0) {
+          CORPUS.sort((a, b) => a.year - b.year);
+          buildAllPools();
+          renderCorpusSelect();
+          renderCodexLetters();
+          refreshGlyphList(false);
+          showToast(`✓ ${t('syncAdded')} ${added}`);
+        } else {
+          showToast(`✓ ${t('syncNone')}`);
+        }
+      } catch (_) {
+        showToast(t('syncFail'));
+      }
+    }
+
+    // ==================== 14. NAVIGATION & EVENTS ====================
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let currentMode = 'glyph';
+    function switchMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.querySelectorAll('.mode-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${mode}`));
+      if (mode === 'codex') {
+        renderCodexLetters();
+        renderReaderDoc();
+      }
+      if (mode === 'match' && !matchBoardPairs.length) {
+        startMatchBoard(true);
+      }
+    }
+
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.onclick = () => { playTone('click'); switchMode(btn.dataset.mode); };
+    });
+
+    // Header toggles
+    document.getElementById('btn-lang').onclick = () => {
+      state.lang = state.lang === 'bg' ? 'en' : 'bg';
+      saveState();
+      applyI18n();
+    };
+    document.getElementById('btn-sound').onclick = () => {
+      state.sound = !state.sound;
+      saveState();
+      document.getElementById('btn-sound').textContent = state.sound ? '🔊' : '🔇';
+      if (state.sound) playTone('click');
+    };
+    document.getElementById('btn-theme').onclick = () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = state.theme;
+      saveState();
+      document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    };
+
+    // Mode 1 controls
+    document.querySelectorAll('#glyph-filters .filter-pill').forEach(btn => {
+      btn.onclick = () => {
+        playTone('click');
+        document.querySelectorAll('#glyph-filters .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        glyphFilter = btn.dataset.filter;
+        refreshGlyphList(true);
+      };
+    });
+    document.getElementById('btn-glyph-clue').onclick = () => {
+      glyphShowHint = !glyphShowHint;
+      document.getElementById('btn-glyph-clue').classList.toggle('active', glyphShowHint);
+      renderGlyphPuzzle(false);
+    };
+    document.getElementById('btn-glyph-reveal').onclick = revealGlyphAnswer;
+    document.getElementById('btn-glyph-next').onclick = () => {
+      playTone('click');
+      glyphIdx = (glyphIdx + 1) % glyphList.length;
+      loadGlyphPuzzle();
+    };
+    document.getElementById('btn-glyph-open-doc').onclick = () => {
+      if (!glyphState) return;
+      switchMode('codex');
+      document.querySelector('[data-codex-tab="reader"]').click();
+      document.getElementById('corpus-select').value = glyphState.puzzle.doc.id;
+      renderReaderDoc();
+    };
+
+    // Mode 2 controls
+    document.getElementById('btn-mod-guided').onclick = () => {
+      modGuided = true;
+      document.getElementById('btn-mod-guided').classList.add('active');
+      document.getElementById('btn-mod-expert').classList.remove('active');
+      renderModernizePassage();
+    };
+    document.getElementById('btn-mod-expert').onclick = () => {
+      modGuided = false;
+      document.getElementById('btn-mod-expert').classList.add('active');
+      document.getElementById('btn-mod-guided').classList.remove('active');
+      renderModernizePassage();
+    };
+    document.getElementById('btn-mod-type').onclick = () => {
+      modTyping = !modTyping;
+      document.getElementById('btn-mod-type').classList.toggle('active', modTyping);
+      if (modState && modState.selectedWordIdx !== null) {
+        openModernizeDock(modState.selectedWordIdx, modState.puzzle.wordMap.get(modState.selectedWordIdx));
+      }
+    };
+    document.getElementById('btn-mod-type-submit').onclick = () => {
+      if (!modState || modState.selectedWordIdx === null) return;
+      const wIdx = modState.selectedWordIdx;
+      const rawWord = wordsOnly(modState.puzzle.rawSentence)[wIdx];
+      const targetNorm = modState.puzzle.wordMap.get(wIdx);
+      const typed = document.getElementById('mod-type-input').value;
+      verifyModernizeChoice(wIdx, rawWord, targetNorm, typed, null);
+    };
+    document.getElementById('mod-type-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('btn-mod-type-submit').click();
+    });
+    document.getElementById('btn-mod-solve-all').onclick = () => finishModernizePassage(true);
+    document.getElementById('btn-mod-next').onclick = () => {
+      playTone('click');
+      modIdx = (modIdx + 1) % MODERNIZE_PUZZLES.length;
+      loadModernizePuzzle();
+    };
+
+    // Mode 3 controls
+    document.getElementById('btn-era-xray').onclick = () => {
+      eraXray = !eraXray;
+      document.getElementById('btn-era-xray').classList.toggle('active', eraXray);
+      renderEraExcerpt();
+    };
+    document.getElementById('era-year-slider').oninput = (e) => {
+      document.getElementById('era-year-val').textContent = e.target.value;
+    };
+    document.getElementById('btn-era-submit').onclick = submitEraGuess;
+    document.getElementById('btn-era-next').onclick = () => {
+      playTone('click');
+      eraIdx = (eraIdx + 1) % ERA_EXCERPTS.length;
+      loadEraPuzzle();
+    };
+
+    // Mode 4 controls
+    document.getElementById('btn-match-zen').onclick = () => {
+      matchSprintMode = false;
+      document.getElementById('btn-match-zen').classList.add('active');
+      document.getElementById('btn-match-sprint').classList.remove('active');
+      startMatchBoard(true);
+    };
+    document.getElementById('btn-match-sprint').onclick = () => {
+      matchSprintMode = true;
+      document.getElementById('btn-match-sprint').classList.add('active');
+      document.getElementById('btn-match-zen').classList.remove('active');
+      startMatchBoard(true);
+    };
+    document.getElementById('btn-match-new').onclick = () => startMatchBoard(true);
+
+    // Mode 5 controls
+    document.querySelectorAll('[data-codex-tab]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-codex-tab]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.codexTab;
+        document.getElementById('codex-letters-view').style.display = tab === 'letters' ? 'block' : 'none';
+        document.getElementById('codex-reader-view').style.display = tab === 'reader' ? 'block' : 'none';
+        if (tab === 'reader') renderReaderDoc();
+      };
+    });
+    document.getElementById('corpus-select').onchange = renderReaderDoc;
+    document.getElementById('btn-reader-diff').onclick = () => {
+      readerDiffOn = !readerDiffOn;
+      document.getElementById('btn-reader-diff').classList.toggle('active', readerDiffOn);
+      renderReaderDoc();
+    };
+    document.getElementById('btn-practice-doc').onclick = () => {
+      const docId = document.getElementById('corpus-select').value;
+      glyphDocFilter = docId;
+      glyphFilter = 'all';
+      document.querySelectorAll('#glyph-filters .filter-pill').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      switchMode('glyph');
+      refreshGlyphList(true);
+    };
+    document.getElementById('btn-sync-github').onclick = syncFromGithub;
+
+    // Keyboard shortcuts for Mode 1
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (currentMode === 'glyph') {
+        const num = Number(e.key);
+        if (num >= 1 && num <= GLYPHS.length && glyphState && !glyphState.resolved) {
+          chooseGlyph(GLYPHS[num - 1].char);
+        } else if (e.key === 'Enter' && glyphState && glyphState.resolved) {
+          document.getElementById('btn-glyph-next').click();
+        }
+      }
+    });
+
+    // ==================== 15. INITIALIZE ====================
+    document.documentElement.dataset.theme = state.theme;
+    buildAllPools();
+    applyI18n();
+    refreshGlyphList(true);
+    loadModernizePuzzle();
+    loadEraPuzzle();
+  })();
+  </script>
+</body>
+</html>
