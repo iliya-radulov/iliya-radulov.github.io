@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЯТЪ Студио · Създай правописен пъзел от свой текст (BLSC)</title>
+  <style>
+    :root {
+      --bg: #12100d;
+      --bg-grad: radial-gradient(circle at 18% 12%, rgba(217, 164, 65, 0.09), transparent 44%),
+                 radial-gradient(circle at 86% 18%, rgba(200, 75, 49, 0.08), transparent 40%),
+                 #12100d;
+      --surface: #1b1713;
+      --surface-2: #241e18;
+      --surface-3: #2e261f;
+      --border: #3a3026;
+      --border-soft: #2c241c;
+      --text: #f3ecdf;
+      --muted: #ada08b;
+      --faint: #7d715f;
+      --gold: #dca848;
+      --gold-soft: rgba(220, 168, 72, 0.16);
+      --gold-border: rgba(220, 168, 72, 0.44);
+      --crimson: #d6573b;
+      --crimson-soft: rgba(214, 87, 59, 0.16);
+      --emerald: #3db37c;
+      --emerald-soft: rgba(61, 179, 124, 0.16);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.16);
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      --radius: 20px;
+      --font-serif: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Noto Serif', 'Times New Roman', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4eee1;
+      --bg-grad: radial-gradient(circle at 14% 10%, rgba(176, 122, 32, 0.10), transparent 44%),
+                 radial-gradient(circle at 88% 15%, rgba(158, 42, 43, 0.07), transparent 42%),
+                 #f4eee1;
+      --surface: #fcf9f2;
+      --surface-2: #f4ede0;
+      --surface-3: #ebe1cf;
+      --border: #d9cbb3;
+      --border-soft: #e6dac5;
+      --text: #221b14;
+      --muted: #665847;
+      --faint: #8e7f6b;
+      --gold: #9e6b15;
+      --gold-soft: rgba(158, 107, 21, 0.12);
+      --gold-border: rgba(158, 107, 21, 0.36);
+      --crimson: #a83226;
+      --crimson-soft: rgba(168, 50, 38, 0.12);
+      --emerald: #1c7c54;
+      --emerald-soft: rgba(28, 124, 84, 0.13);
+      --violet: #6d47c8;
+      --violet-soft: rgba(109, 71, 200, 0.12);
+      --cyan: #0369a1;
+      --cyan-soft: rgba(3, 105, 161, 0.12);
+      --shadow: 0 18px 44px rgba(58, 42, 24, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding: 18px 14px 52px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      padding: 18px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(180deg, rgba(220, 168, 72, 0.06), transparent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .seal-emblem {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 15px;
+      background: linear-gradient(145deg, var(--gold-soft), var(--crimson-soft));
+      border: 1.5px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+      user-select: none;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .brand-sub a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--gold-border);
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .hud-pill .val { font-family: var(--font-mono); color: var(--gold); }
+    .hud-pill.acc .val { color: var(--emerald); }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--gold-border); background: var(--surface-3); }
+    .icon-btn.active { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
+
+    /* Composer Section */
+    .composer {
+      padding: 20px 24px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .preset-btn:hover { color: var(--text); border-color: var(--gold-border); background: var(--surface-3); }
+
+    .input-textarea {
+      width: 100%;
+      min-height: 112px;
+      resize: vertical;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      line-height: 1.62;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .period-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 860px) {
+      .period-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .period-grid { grid-template-columns: 1fr; }
+    }
+
+    .period-card {
+      appearance: none;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .period-card:hover { border-color: var(--gold-border); background: var(--surface-3); }
+    .period-card.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .period-span { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--gold); }
+    .period-name { font-weight: 700; font-size: 0.93rem; margin: 2px 0; }
+    .period-glyphs { font-family: var(--font-serif); font-size: 0.84rem; color: var(--muted); }
+
+    .composer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover { color: var(--text); border-color: var(--gold-border); }
+    .filter-pill.active { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .check-label input { accent-color: var(--gold); cursor: pointer; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { border-color: var(--gold-border); transform: translateY(-1px); }
+    .btn.primary { background: var(--gold); border-color: var(--gold); color: #16110a; }
+    .btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Mode Tabs */
+    .mode-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-tabs-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:hover { background: var(--surface-2); color: var(--text); }
+    .mode-tab.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--gold-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .tab-glyph {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .mode-tab.active .tab-glyph { background: var(--gold); color: #16120c; }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .chip.mono { font-family: var(--font-mono); }
+    .chip.gold { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); font-weight: 600; }
+    .chip.emerald { background: var(--emerald-soft); border-color: rgba(61,179,124,0.36); color: var(--emerald); font-weight: 600; }
+    .chip.crimson { background: var(--crimson-soft); border-color: rgba(214,87,59,0.36); color: var(--crimson); font-weight: 600; }
+
+    /* Stage */
+    .stage { padding: 20px 24px 28px; }
+    .view-panel { display: none; animation: fadeUp 0.2s ease; }
+    .view-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .folio {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      position: relative;
+    }
+
+    .folio::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 3px solid var(--gold-border);
+      pointer-events: none;
+      border-radius: var(--radius);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      margin: 10px 0 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .passage-box {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      line-height: 2.05;
+      white-space: pre-wrap;
+      margin: 8px 0 18px;
+    }
+
+    /* Interactive Letter Gaps */
+    .gap-word {
+      display: inline;
+      padding: 1px 3px;
+      border-radius: 6px;
+    }
+
+    .gap-word.active-word {
+      background: rgba(220, 168, 72, 0.10);
+    }
+
+    .letter-gap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 33px;
+      margin: 0 2px;
+      padding: 0 4px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 2px dashed var(--gold);
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: all 0.14s ease;
+    }
+
+    .letter-gap.active {
+      border-style: solid;
+      box-shadow: 0 0 0 4px var(--gold-soft);
+      transform: translateY(-1px);
+    }
+
+    .letter-gap.solved {
+      background: var(--emerald-soft);
+      border: 1.5px solid var(--emerald);
+      color: var(--emerald);
+      cursor: default;
+    }
+
+    .letter-gap.revealed {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      cursor: default;
+    }
+
+    .letter-gap.wrong {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .clue-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    /* Palette */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .glyph-tile {
+      appearance: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 6px 8px;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      transition: all 0.14s ease;
+    }
+
+    .glyph-tile:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--surface-3);
+      transform: translateY(-2px);
+    }
+    .glyph-tile:disabled { opacity: 0.45; cursor: default; }
+    .glyph-tile .key-hint { position: absolute; top: 5px; right: 7px; font-family: var(--font-mono); font-size: 0.66rem; color: var(--faint); }
+    .glyph-tile .big-char { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--gold); }
+    .glyph-tile .char-name { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-align: center; }
+    .glyph-tile .char-val { font-family: var(--font-mono); font-size: 0.66rem; color: var(--faint); }
+
+    /* Word-Gap Cloze Mode */
+    .word-blank {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 2px 3px;
+      cursor: pointer;
+    }
+
+    .word-blank-pill {
+      display: inline-block;
+      min-width: 74px;
+      text-align: center;
+      padding: 1px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 2px dashed var(--gold);
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .word-blank.active .word-blank-pill {
+      border-style: solid;
+      box-shadow: 0 0 0 4px var(--gold-soft);
+    }
+
+    .word-blank.solved .word-blank-pill {
+      background: var(--emerald-soft);
+      border: 1.5px solid var(--emerald);
+      color: var(--emerald);
+    }
+
+    .word-blank-clue {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .word-dock {
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--gold-border);
+      margin-top: 12px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--surface-3); }
+    .choice-btn.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .choice-btn.wrong { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
+
+    /* Copy-Paste Worksheet Panel */
+    .worksheet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .worksheet-grid { grid-template-columns: 1fr; }
+      .topbar, .composer, .mode-nav, .stage { padding-left: 14px; padding-right: 14px; }
+      .passage-box { font-size: 1.18rem; }
+    }
+
+    .copy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    .copy-pre {
+      width: 100%;
+      min-height: 170px;
+      resize: vertical;
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      outline: none;
+    }
+
+    /* Diff Table */
+    .diff-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .diff-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+    }
+
+    .diff-pill .old { color: var(--muted); }
+    .diff-pill .hist { color: var(--gold); font-weight: 700; }
+    .diff-pill .tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-3);
+      color: var(--muted);
+    }
+    .diff-pill.blsc-hit { border-color: rgba(61,179,124,0.42); }
+    .diff-pill.blsc-hit .tag { background: var(--emerald-soft); color: var(--emerald); }
+
+    .done-banner {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--emerald-soft), var(--surface) 55%);
+      border: 1.5px solid rgba(61,179,124,0.48);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .done-banner.show { display: flex; }
+
+    .actions-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-note {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-note a { color: var(--gold); text-decoration: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface-3);
+      border: 1.5px solid var(--gold-border);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal-emblem" title="Ят Студио">ѣ</div>
+        <div class="brand-text">
+          <h1>
+            <span data-i18n="appTitle">ЯТЪ Студио · Твоят исторически правописен пъзел</span>
+            <span class="brand-badge">Modern → Historical · BLSC</span>
+          </h1>
+          <p class="brand-sub">
+            <span data-i18n="appSub">Постави съвременен български текст, избери епоха и решавай или копирай пъзел с празни места ·</span>
+            <a href="https://github.com/blsc-org/blsc-core" target="_blank" rel="noopener">BLSC Lexicon</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-pill">
+          <span>★</span>
+          <span data-i18n="hudScore">Точки</span>:
+          <span class="val" id="hud-score">0</span>
+        </div>
+        <div class="hud-pill acc">
+          <span>✓</span>
+          <span class="val" id="hud-acc">100%</span>
+        </div>
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Toggle Theme">☀️</button>
+        <button class="icon-btn active" id="btn-lang" title="Switch BG/EN">БГ / EN</button>
+      </div>
+    </header>
+
+    <!-- COMPOSER -->
+    <section class="composer">
+      <div class="step-label">
+        <span data-i18n="step1">1. Постави или избери съвременен български текст</span>
+        <div class="pill-group">
+          <button class="preset-btn" id="btn-paste-clip" data-i18n="btnPaste">📋 Постави от клипборда</button>
+          <button class="preset-btn" id="btn-clear-text" data-i18n="btnClear">✕ Изчисти</button>
+        </div>
+      </div>
+
+      <div class="preset-row" id="preset-row"></div>
+
+      <textarea class="input-textarea" id="source-input" spellcheck="false" placeholder="Постави тук произволен съвременен български текст..."></textarea>
+
+      <div class="step-label" style="margin-top:14px;">
+        <span data-i18n="step2">2. Избери исторически правописен период</span>
+        <div class="pill-group" id="live-stats-chips"></div>
+      </div>
+
+      <div class="period-grid" id="period-grid"></div>
+
+      <div class="composer-controls">
+        <div class="pill-group">
+          <span style="font-size:0.8rem; font-weight:700; color:var(--muted);" data-i18n="densityLabel">Плътност на празните места:</span>
+          <button class="filter-pill" data-density="0.35" data-i18n="densLight">Лек (35%)</button>
+          <button class="filter-pill active" data-density="0.65" data-i18n="densStd">Стандартен (65%)</button>
+          <button class="filter-pill" data-density="1" data-i18n="densFull">Пълен (100%)</button>
+          <label class="check-label">
+            <input type="checkbox" id="chk-include-er" checked />
+            <span data-i18n="chkSilentEr">Включи краесловни ерове (ъ/ь)</span>
+          </label>
+        </div>
+
+        <button class="btn primary" id="btn-generate" data-i18n="btnGenerate">✨ Генерирай пъзел</button>
+      </div>
+    </section>
+
+    <!-- PLAY / EXPORT NAVIGATION -->
+    <nav class="mode-nav" role="tablist">
+      <div class="mode-tabs-wrap">
+        <button class="mode-tab active" data-view="letters" role="tab">
+          <span class="tab-glyph">ѣ</span>
+          <span data-i18n="tabLetters">Попълни буквите</span>
+        </button>
+        <button class="mode-tab" data-view="words" role="tab">
+          <span class="tab-glyph">✎</span>
+          <span data-i18n="tabWords">Попълни думите</span>
+        </button>
+        <button class="mode-tab" data-view="copy" role="tab">
+          <span class="tab-glyph">📋</span>
+          <span data-i18n="tabCopy">Копирай пъзел / Текст</span>
+        </button>
+      </div>
+      <div class="pill-group">
+        <span class="chip emerald" id="active-progress-chip">0 / 0</span>
+      </div>
+    </nav>
+
+    <main class="stage">
+      <!-- VIEW A: INTERACTIVE LETTER-GAP PUZZLE -->
+      <section class="view-panel active" id="view-letters">
+        <div class="folio">
+          <div class="clue-banner">
+            <div>
+              <span style="color:var(--muted);" data-i18n="activeWordLabel">Текуща дума (съвременен оригинал):</span>
+              <strong id="letter-modern-clue" style="font-family:var(--font-serif); font-size:1.15rem; color:var(--emerald); margin-left:6px;">—</strong>
+              <span class="chip mono" id="letter-rule-badge" style="margin-left:6px; display:none;"></span>
+            </div>
+            <div class="pill-group">
+              <button class="icon-btn active" id="btn-toggle-modern-clue">💡 <span data-i18n="btnShowClue">Подсказка</span></button>
+              <button class="icon-btn" id="btn-letter-hint">🔍 <span data-i18n="btnRevealOne">Разкрий тази буква</span></button>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap"><div class="progress-fill" id="letter-progress-bar"></div></div>
+
+          <div class="passage-box" id="letter-passage"></div>
+
+          <div class="palette-grid" id="letter-palette"></div>
+
+          <div class="done-banner" id="letter-done">
+            <div>
+              <strong style="color:var(--emerald); font-size:1.02rem;" data-i18n="doneTitle">✓ Всички празни места са попълнени!</strong>
+              <div style="font-size:0.86rem; color:var(--muted);" id="letter-done-sub"></div>
+            </div>
+            <div class="pill-group">
+              <button class="btn" id="btn-letter-copy-result" data-i18n="btnCopyHist">📋 Копирай историческия текст</button>
+              <button class="btn primary" id="btn-letter-restart" data-i18n="btnPlayAgain">Играй отново ↻</button>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <span style="font-size:0.82rem; color:var(--muted);" data-i18n="letterKeysHint">Кликни празно място или избери буква с клавиши 1–9</span>
+            <div class="pill-group">
+              <button class="btn" id="btn-letter-reveal-all" data-i18n="btnRevealAll">Разкрий всички</button>
+              <button class="btn" id="btn-letter-reset" data-i18n="btnReset">Започни отначало ↻</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW B: INTERACTIVE WORD-GAP CLOZE PUZZLE -->
+      <section class="view-panel" id="view-words">
+        <div class="folio">
+          <div class="clue-banner">
+            <span style="color:var(--muted);" data-i18n="wordModeHint">Кликни върху празната линия, за да избереш правилния исторически правопис на думата</span>
+            <div class="pill-group">
+              <button class="icon-btn active" id="btn-word-clues">💡 <span data-i18n="btnModernSub">Показвай съвременната дума</span></button>
+              <button class="icon-btn" id="btn-word-type-mode">⌨ <span data-i18n="btnTypeMode">Режим писане</span></button>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap"><div class="progress-fill" id="word-progress-bar"></div></div>
+
+          <div class="passage-box" id="word-passage"></div>
+
+          <div class="word-dock" id="word-dock" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <span style="font-size:0.84rem; color:var(--muted);" data-i18n="wordChooseFor">Избери историческата форма за:</span>
+                <strong id="word-dock-modern" style="font-family:var(--font-serif); font-size:1.22rem; color:var(--emerald); margin-left:6px;"></strong>
+              </div>
+              <span class="chip mono" id="word-dock-provenance"></span>
+            </div>
+            <div class="choice-grid" id="word-choices"></div>
+            <div id="word-type-row" style="display:none; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <input type="text" id="word-type-input" style="flex:1; min-width:200px; background:var(--surface-2); border:1.5px solid var(--border); border-radius:10px; padding:9px 12px; color:var(--text); font-family:var(--font-serif); font-size:1.1rem;" autocomplete="off" spellcheck="false" />
+              <div class="pill-group" id="word-mini-keys"></div>
+              <button class="btn primary" id="btn-word-type-check" data-i18n="btnCheck">Провери</button>
+            </div>
+          </div>
+
+          <div class="done-banner" id="word-done">
+            <strong style="color:var(--emerald);" data-i18n="doneWordsTitle">✓ Текстът е възстановен напълно!</strong>
+            <button class="btn primary" id="btn-word-restart" data-i18n="btnPlayAgain">Играй отново ↻</button>
+          </div>
+
+          <div class="actions-row">
+            <button class="btn" id="btn-word-reveal-all" data-i18n="btnRevealAll">Разкрий всички</button>
+            <button class="btn" id="btn-word-reset" data-i18n="btnReset">Започни отначало ↻</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW C: COPY-PASTE WORKSHEET & DIFF -->
+      <section class="view-panel" id="view-copy">
+        <div class="folio">
+          <div class="composer-controls" style="margin-top:0; margin-bottom:12px;">
+            <div class="pill-group">
+              <span style="font-size:0.82rem; font-weight:700; color:var(--muted);" data-i18n="gapStyleLabel">Стил на празните места:</span>
+              <button class="filter-pill active" data-gapstyle="letter_bracket" data-i18n="styleLetterBracket">Букви [ _ ]</button>
+              <button class="filter-pill" data-gapstyle="letter_q" data-i18n="styleLetterQ">Букви ( ? )</button>
+              <button class="filter-pill" data-gapstyle="word_blank" data-i18n="styleWordBlank">Цели думи _____</button>
+            </div>
+            <div class="pill-group">
+              <label class="check-label">
+                <input type="checkbox" id="chk-ws-clues" checked />
+                <span data-i18n="chkWsClues">Подсказки в скоби</span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="chk-ws-answers" checked />
+                <span data-i18n="chkWsAnswers">Включи отговори</span>
+              </label>
+              <button class="btn" id="btn-download-txt" data-i18n="btnDownloadTxt">⬇ Изтегли .txt</button>
+            </div>
+          </div>
+
+          <div class="worksheet-grid">
+            <div class="copy-card">
+              <div class="copy-head">
+                <span class="copy-title" data-i18n="wsPuzzleTitle">Пъзел с празни места (готов за копиране)</span>
+                <button class="btn primary" id="btn-copy-worksheet" data-i18n="btnCopy">📋 Копирай</button>
+              </div>
+              <textarea class="copy-pre" id="out-worksheet" readonly></textarea>
+            </div>
+
+            <div class="copy-card">
+              <div class="copy-head">
+                <span class="copy-title" data-i18n="wsAnswerTitle">Пълен исторически текст (Ключ)</span>
+                <button class="btn" id="btn-copy-historic" data-i18n="btnCopy">📋 Копирай</button>
+              </div>
+              <textarea class="copy-pre" id="out-historic" readonly></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;">
+            <div class="step-label">
+              <span data-i18n="diffHeading">Преобразувани думи и правописни правила</span>
+              <span class="chip emerald" id="blsc-hit-chip">BLSC ✓ 0</span>
+            </div>
+            <div class="diff-list" id="diff-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <div>
+        <strong data-i18n="footerPowered">Лексика и правила:</strong>
+        <a href="https://github.com/blsc-org/blsc-core" target="_blank" rel="noopener">Bulgarian Language &amp; Script Corpus (blsc-org/blsc-core)</a>
+        · <span data-i18n="footerOffline">100% офлайн обработка в браузъра</span>
+      </div>
+      <div id="footer-lex-count"></div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script id="blsc-lexicon-data" type="application/json">{"byEra": {"early_revival": {"българските": {"h": "болгарскїе", "id": "sample003", "y": 1762}, "мир": {"h": "миръ", "id": "sample003", "y": 1762}, "крале": {"h": "кралеве", "id": "sample003", "y": 1762}, "царе": {"h": "царове", "id": "sample003", "y": 1762}, "гърци": {"h": "грци", "id": "sample003", "y": 1762}, "римляни": {"h": "римлѧне", "id": "sample003", "y": 1762}, "пъти": {"h": "пѹти", "id": "sample003", "y": 1762}, "земя": {"h": "землѧ", "id": "sample003", "y": 1762}, "царували": {"h": "цр҃ствували", "id": "sample003", "y": 1762}, "толкова": {"h": "толїко", "id": "sample003", "y": 1762}, "царство": {"h": "цр҃ство", "id": "sample003", "y": 1762}, "език": {"h": "ѧзикъ", "id": "sample003", "y": 1762}, "своя": {"h": "свои", "id": "sample003", "y": 1762}, "четеш": {"h": "четишъ", "id": "sample003", "y": 1762}, "българин": {"h": "болгаринъ", "id": "sample003", "y": 1762}, "наречеш": {"h": "наречешъ", "id": "sample003", "y": 1762}, "срамуваш": {"h": "срамишъ", "id": "sample003", "y": 1762}, "неразумни": {"h": "неразѹмне", "id": "sample003", "y": 1762}, "о": {"h": "ѡ", "id": "sample003", "y": 1762}, "българи": {"h": "болгаре", "id": "sample003", "y": 1762}, "гръцки": {"h": "грчки", "id": "sample003", "y": 1762}, "четат": {"h": "четати", "id": "sample003", "y": 1762}, "учат": {"h": "ѹчатъ", "id": "sample003", "y": 1762}, "чужд": {"h": "чѹжди", "id": "sample003", "y": 1762}, "чужда": {"h": "чѹжда", "id": "sample003", "y": 1762}, "род": {"h": "родъ", "id": "sample003", "y": 1762}, "български": {"h": "болгарский", "id": "sample006", "y": 1806}, "преведох": {"h": "преведохъ", "id": "sample006", "y": 1806}, "човеци": {"h": "человецы", "id": "sample006", "y": 1806}}, "revival_pre1878": {"в": {"h": "въ", "id": "sample014", "y": 1876}, "без": {"h": "безъ", "id": "sample011", "y": 1867}, "света": {"h": "свѣта", "id": "sample011", "y": 1867}, "им": {"h": "имъ", "id": "sample011", "y": 1867}, "родителите": {"h": "родителитѣ", "id": "sample011", "y": 1867}, "от": {"h": "отъ", "id": "sample014", "y": 1876}, "децата": {"h": "дѣцата", "id": "sample011", "y": 1867}, "дела": {"h": "дѣла", "id": "sample011", "y": 1867}, "своите": {"h": "своитѣ", "id": "sample014", "y": 1876}, "либен": {"h": "либенъ", "id": "sample011", "y": 1867}, "дядо": {"h": "дѣдо", "id": "sample011", "y": 1867}, "къща": {"h": "кѫща", "id": "sample011", "y": 1867}, "живеят": {"h": "живѣятъ", "id": "sample011", "y": 1867}, "те": {"h": "тѣ", "id": "sample011", "y": 1867}, "съществува": {"h": "сѫществува", "id": "sample011", "y": 1867}, "тяхното": {"h": "тѣхното", "id": "sample011", "y": 1867}, "бяха": {"h": "бѣха", "id": "sample014", "y": 1876}, "истинска": {"h": "истинна", "id": "sample007", "y": 1875}, "съюз": {"h": "съюзъ", "id": "sample007", "y": 1875}, "род": {"h": "родъ", "id": "sample007", "y": 1875}, "паразитите": {"h": "паразититѣ", "id": "sample007", "y": 1875}, "унищожат": {"h": "унищожатъ", "id": "sample007", "y": 1875}, "народите": {"h": "народитѣ", "id": "sample007", "y": 1875}, "братският": {"h": "братскиятъ", "id": "sample007", "y": 1875}, "разумният": {"h": "разумниятъ", "id": "sample007", "y": 1875}, "болград": {"h": "болградъ", "id": "sample014", "y": 1876}, "глас": {"h": "гласъ", "id": "sample014", "y": 1876}, "български": {"h": "българскій", "id": "sample014", "y": 1876}, "книжевний": {"h": "книжевній", "id": "sample014", "y": 1876}, "вестник": {"h": "вѣстникъ", "id": "sample014", "y": 1876}, "заседава": {"h": "засѣдава", "id": "sample014", "y": 1876}, "славяните": {"h": "славянетѣ", "id": "sample014", "y": 1876}, "задните": {"h": "заднитѣ", "id": "sample014", "y": 1876}, "през": {"h": "презъ", "id": "sample014", "y": 1876}, "тези": {"h": "тѣзи", "id": "sample014", "y": 1876}, "доверие": {"h": "довѣрие", "id": "sample014", "y": 1876}, "според": {"h": "споредъ", "id": "sample014", "y": 1876}, "поданици": {"h": "подданници", "id": "sample014", "y": 1876}, "християнските": {"h": "христианскитѣ", "id": "sample014", "y": 1876}, "участта": {"h": "участьта", "id": "sample014", "y": 1876}, "разсъжденията": {"h": "разсѫжденията", "id": "sample014", "y": 1876}, "заседанията": {"h": "засѣданията", "id": "sample014", "y": 1876}, "представителя": {"h": "представитель", "id": "sample014", "y": 1876}, "кабинетите": {"h": "кабинетитѣ", "id": "sample014", "y": 1876}, "самите": {"h": "самитѣ", "id": "sample014", "y": 1876}, "постъпки": {"h": "постапки", "id": "sample014", "y": 1876}, "с": {"h": "съ", "id": "sample014", "y": 1876}, "някакво": {"h": "нѣкакво", "id": "sample014", "y": 1876}, "към": {"h": "къмъ", "id": "sample014", "y": 1876}, "станат": {"h": "станатъ", "id": "sample014", "y": 1876}, "днес": {"h": "днесъ", "id": "sample014", "y": 1876}, "виждат": {"h": "виждатъ", "id": "sample014", "y": 1876}, "турците": {"h": "турцитѣ", "id": "sample014", "y": 1876}, "против": {"h": "противъ", "id": "sample014", "y": 1876}, "полуостров": {"h": "полуостровъ", "id": "sample014", "y": 1876}, "балканския": {"h": "балканскійтъ", "id": "sample014", "y": 1876}, "искрено": {"h": "искренно", "id": "sample014", "y": 1876}, "мислят": {"h": "мислятъ", "id": "sample014", "y": 1876}, "никак": {"h": "никакъ", "id": "sample014", "y": 1876}, "техните": {"h": "тѣхнитѣ", "id": "sample014", "y": 1876}, "оръжието": {"h": "орѫжието", "id": "sample014", "y": 1876}, "тия": {"h": "тыя", "id": "sample014", "y": 1876}, "старающите": {"h": "старающита", "id": "sample014", "y": 1876}, "владетелница": {"h": "владѣтелница", "id": "sample014", "y": 1876}, "очите": {"h": "очитѣ", "id": "sample014", "y": 1876}, "пред": {"h": "предъ", "id": "sample014", "y": 1876}, "гледат": {"h": "глѣдатъ", "id": "sample014", "y": 1876}, "нейните": {"h": "нейнитѣ", "id": "sample014", "y": 1876}, "вярно": {"h": "вѣрно", "id": "sample014", "y": 1876}, "изпълняли": {"h": "испълняли", "id": "sample014", "y": 1876}, "какво-годе": {"h": "какво-годѣ", "id": "sample014", "y": 1876}, "българите": {"h": "българетѣ", "id": "sample014", "y": 1876}, "бъдеще": {"h": "бѫдаще", "id": "sample014", "y": 1876}, "собствено": {"h": "собственно", "id": "sample014", "y": 1876}, "начеват": {"h": "начеватъ", "id": "sample014", "y": 1876}, "шестнайсет": {"h": "шестайсеть", "id": "sample014", "y": 1876}, "ненавист": {"h": "ненависть", "id": "sample014", "y": 1876}, "ходеха": {"h": "ходѣха", "id": "sample014", "y": 1876}, "българи": {"h": "българе", "id": "sample014", "y": 1876}, "видин": {"h": "видинъ", "id": "sample014", "y": 1876}, "параход": {"h": "параходъ", "id": "sample014", "y": 1876}, "оправдала": {"h": "оправдила", "id": "sample014", "y": 1876}, "запад": {"h": "западъ", "id": "sample014", "y": 1876}, "разпространи": {"h": "распространи", "id": "sample014", "y": 1876}, "делати": {"h": "дѣлати", "id": "sample014", "y": 1876}, "ръце": {"h": "рѫцѣ", "id": "sample014", "y": 1876}, "огънят": {"h": "огъньтъ", "id": "sample014", "y": 1876}, "уж": {"h": "ужъ", "id": "sample014", "y": 1876}, "осигурен": {"h": "осигуренъ", "id": "sample014", "y": 1876}, "мирът": {"h": "мирътъ", "id": "sample014", "y": 1876}, "светът": {"h": "свѣтътъ", "id": "sample014", "y": 1876}, "уверява": {"h": "увѣрява", "id": "sample014", "y": 1876}, "съчувствуват": {"h": "съчувствуватъ", "id": "sample014", "y": 1876}, "славянските": {"h": "славянскитѣ", "id": "sample014", "y": 1876}, "голямо": {"h": "голѣмо", "id": "sample014", "y": 1876}, "въстанието": {"h": "възстанието", "id": "sample014", "y": 1876}, "задимил": {"h": "задимилъ", "id": "sample014", "y": 1876}, "политическия": {"h": "политическійтъ", "id": "sample014", "y": 1876}, "няма": {"h": "нѣма", "id": "sample014", "y": 1876}, "страх": {"h": "страхъ", "id": "sample014", "y": 1876}, "погнусил": {"h": "погнусилъ", "id": "sample014", "y": 1876}, "сърбин": {"h": "сърбинъ", "id": "sample014", "y": 1876}, "бил": {"h": "билъ", "id": "sample014", "y": 1876}, "чех": {"h": "чехъ", "id": "sample014", "y": 1876}, "българин": {"h": "българинъ", "id": "sample014", "y": 1876}, "славянин": {"h": "славянинъ", "id": "sample014", "y": 1876}, "записват": {"h": "записватъ", "id": "sample014", "y": 1876}, "забравят": {"h": "забравятъ", "id": "sample014", "y": 1876}, "ненаситност": {"h": "ненаситность", "id": "sample014", "y": 1876}, "онзиденшните": {"h": "онзиденшнитѣ", "id": "sample014", "y": 1876}, "гледа": {"h": "глѣда", "id": "sample014", "y": 1876}, "как": {"h": "какъ", "id": "sample014", "y": 1876}, "гледал": {"h": "глѣдалъ", "id": "sample014", "y": 1876}, "един": {"h": "единъ", "id": "sample014", "y": 1876}, "докажем": {"h": "докажемъ", "id": "sample014", "y": 1876}, "можем": {"h": "можемъ", "id": "sample014", "y": 1876}, "ние": {"h": "ніе", "id": "sample014", "y": 1876}, "целостта": {"h": "цѣлостьта", "id": "sample014", "y": 1876}, "въстаналите": {"h": "възстаналитѣ", "id": "sample014", "y": 1876}, "участ": {"h": "участь", "id": "sample014", "y": 1876}, "същата": {"h": "сѫщата", "id": "sample014", "y": 1876}, "изпита": {"h": "испита", "id": "sample014", "y": 1876}, "смърт": {"h": "смърть", "id": "sample014", "y": 1876}, "франц": {"h": "францъ", "id": "sample014", "y": 1876}, "парахода": {"h": "параходътъ", "id": "sample014", "y": 1876}, "цветко": {"h": "цвѣтка", "id": "sample014", "y": 1876}, "русчук": {"h": "русчукъ", "id": "sample014", "y": 1876}, "подвиг": {"h": "подвигъ", "id": "sample014", "y": 1876}, "такъв": {"h": "такъвъ", "id": "sample014", "y": 1876}, "отколе": {"h": "отколѣ", "id": "sample014", "y": 1876}, "пък": {"h": "пъкъ", "id": "sample014", "y": 1876}, "бесило": {"h": "бѣсило", "id": "sample014", "y": 1876}, "десет": {"h": "десеть", "id": "sample014", "y": 1876}, "особено": {"h": "особенно", "id": "sample014", "y": 1876}, "време": {"h": "врѣме", "id": "sample014", "y": 1876}, "нравът": {"h": "нъравътъ", "id": "sample014", "y": 1876}, "изменява": {"h": "измѣнява", "id": "sample014", "y": 1876}, "вълкът": {"h": "вълкътъ", "id": "sample014", "y": 1876}, "стават": {"h": "ставатъ", "id": "sample014", "y": 1876}, "дунав": {"h": "дунавъ", "id": "sample014", "y": 1876}, "собствени": {"h": "собственни", "id": "sample014", "y": 1876}, "нашите": {"h": "нашитѣ", "id": "sample014", "y": 1876}, "предава": {"h": "прѣдава", "id": "sample014", "y": 1876}, "черните": {"h": "чернитѣ", "id": "sample014", "y": 1876}, "прочитат": {"h": "прочитатъ", "id": "sample014", "y": 1876}, "независимост": {"h": "независимость", "id": "sample014", "y": 1876}, "въстаници": {"h": "възстанници", "id": "sample014", "y": 1876}, "народът": {"h": "народътъ", "id": "sample014", "y": 1876}, "потъпчат": {"h": "потѫпчатъ", "id": "sample014", "y": 1876}, "оръжие": {"h": "орѫжие", "id": "sample014", "y": 1876}, "человеколюбива": {"h": "человѣколюбива", "id": "sample014", "y": 1876}, "образована": {"h": "образованна", "id": "sample014", "y": 1876}, "съвсем": {"h": "съвсѣмъ", "id": "sample014", "y": 1876}, "шейх-юл-исламът": {"h": "шехъ-юлъ-исламътъ", "id": "sample014", "y": 1876}, "мюсюлманите": {"h": "мюсюлманитѣ", "id": "sample014", "y": 1876}, "бъдат": {"h": "бѫдатъ", "id": "sample014", "y": 1876}, "християните": {"h": "христианитѣ", "id": "sample014", "y": 1876}, "стъпка": {"h": "стѫпка", "id": "sample014", "y": 1876}, "същото": {"h": "сѫщото", "id": "sample014", "y": 1876}, "трябва": {"h": "трѣбва", "id": "sample014", "y": 1876}, "мидхат-пашовата": {"h": "мидхатъ-пашовата", "id": "sample014", "y": 1876}, "турчин": {"h": "турчинъ", "id": "sample014", "y": 1876}, "из": {"h": "изъ", "id": "sample014", "y": 1876}, "бошняците": {"h": "бошняцитѣ", "id": "sample014", "y": 1876}, "херцеговците": {"h": "херцеговцитѣ", "id": "sample014", "y": 1876}, "сетне": {"h": "сѣтнѣ", "id": "sample014", "y": 1876}, "пак": {"h": "пакъ", "id": "sample014", "y": 1876}, "християнски": {"h": "христиански", "id": "sample014", "y": 1876}, "мурад": {"h": "мурадъ", "id": "sample014", "y": 1876}, "начин": {"h": "начинъ", "id": "sample014", "y": 1876}, "най-зверски": {"h": "най-звѣрски", "id": "sample014", "y": 1876}, "най-безчовечен": {"h": "най-безчовѣченъ", "id": "sample014", "y": 1876}, "угнетява": {"h": "угнѣтява", "id": "sample014", "y": 1876}}, "drinov_1878_1899": {"надзор": {"h": "надзоръ", "id": "sample004", "y": 1879}, "върховен": {"h": "върховенъ", "id": "sample004", "y": 1879}, "негов": {"h": "неговъ", "id": "sample004", "y": 1879}, "под": {"h": "подъ", "id": "sample010", "y": 1884}, "от": {"h": "отъ", "id": "sample009", "y": 1895}, "действат": {"h": "дѣйствуватъ", "id": "sample004", "y": 1879}, "власт": {"h": "власть", "id": "sample004", "y": 1879}, "всичките": {"h": "всичкытѣ", "id": "sample004", "y": 1879}, "с": {"h": "съ", "id": "sample009", "y": 1895}, "наследствена": {"h": "наслѣдственна", "id": "sample004", "y": 1879}, "правилник": {"h": "правилникъ", "id": "sample013", "y": 1879}, "порядък": {"h": "порядъкъ", "id": "sample013", "y": 1879}, "вътрешния": {"h": "вътрешний", "id": "sample013", "y": 1879}, "февруари": {"h": "февруарий", "id": "sample013", "y": 1879}, "в": {"h": "въ", "id": "sample009", "y": 1895}, "устав": {"h": "уставъ", "id": "sample013", "y": 1879}, "органически": {"h": "органический", "id": "sample013", "y": 1879}, "комисар": {"h": "комисарь", "id": "sample013", "y": 1879}, "руски": {"h": "русский", "id": "sample013", "y": 1879}, "императорския": {"h": "императорский", "id": "sample013", "y": 1879}, "разпореждане": {"h": "распореждание", "id": "sample013", "y": 1879}, "пределите": {"h": "предѣлитѣ", "id": "sample013", "y": 1879}, "изпратен": {"h": "изпратенъ", "id": "sample013", "y": 1879}, "мястото": {"h": "мѣстото", "id": "sample013", "y": 1879}, "един": {"h": "единъ", "id": "sample013", "y": 1879}, "всеки": {"h": "всѣки", "id": "sample010", "y": 1884}, "представляват": {"h": "представляватъ", "id": "sample013", "y": 1879}, "тези": {"h": "тѣзи", "id": "sample009", "y": 1895}, "без": {"h": "безъ", "id": "sample013", "y": 1879}, "избор": {"h": "изборъ", "id": "sample013", "y": 1879}, "депутат": {"h": "депутатъ", "id": "sample013", "y": 1879}, "след": {"h": "слѣдъ", "id": "sample013", "y": 1879}, "преследва": {"h": "преслѣдва", "id": "sample013", "y": 1879}, "отварянето": {"h": "отваряньето", "id": "sample013", "y": 1879}, "подир": {"h": "подиръ", "id": "sample013", "y": 1879}, "през": {"h": "презъ", "id": "sample013", "y": 1879}, "престъпления": {"h": "престѫпления", "id": "sample013", "y": 1879}, "тяхното": {"h": "тѣхното", "id": "sample013", "y": 1879}, "неприкосновени": {"h": "неприкосновенни", "id": "sample013", "y": 1879}, "народните": {"h": "народнитѣ", "id": "sample013", "y": 1879}, "заседанията": {"h": "засѣданията", "id": "sample013", "y": 1879}, "мненията": {"h": "мнѣнията", "id": "sample013", "y": 1879}, "пред": {"h": "прѣдъ", "id": "sample010", "y": 1884}, "въпросите": {"h": "въпроситѣ", "id": "sample013", "y": 1879}, "важността": {"h": "важностьта", "id": "sample013", "y": 1879}, "според": {"h": "споредъ", "id": "sample013", "y": 1879}, "нуждите": {"h": "нуждитѣ", "id": "sample013", "y": 1879}, "пладне": {"h": "пладнѣ", "id": "sample013", "y": 1879}, "петък": {"h": "петъкъ", "id": "sample013", "y": 1879}, "сряда": {"h": "срѣда", "id": "sample013", "y": 1879}, "понеделник": {"h": "понедѣлникъ", "id": "sample013", "y": 1879}, "неделята": {"h": "недѣлята", "id": "sample013", "y": 1879}, "пъти": {"h": "пѫти", "id": "sample013", "y": 1879}, "стават": {"h": "ставатъ", "id": "sample013", "y": 1879}, "представителите": {"h": "представителитѣ", "id": "sample013", "y": 1879}, "част": {"h": "часть", "id": "sample013", "y": 1879}, "трета": {"h": "третя", "id": "sample013", "y": 1879}, "им": {"h": "имъ", "id": "sample013", "y": 1879}, "подписите": {"h": "подписитѣ", "id": "sample013", "y": 1879}, "двадесет": {"h": "двадесеть", "id": "sample013", "y": 1879}, "някои": {"h": "нѣкои", "id": "sample013", "y": 1879}, "освен": {"h": "освѣнъ", "id": "sample013", "y": 1879}, "преобръщат": {"h": "прѣобръщатъ", "id": "sample013", "y": 1879}, "могат": {"h": "могатъ", "id": "sample013", "y": 1879}, "те": {"h": "тѣ", "id": "sample013", "y": 1879}, "заседание": {"h": "засѣдание", "id": "sample013", "y": 1879}, "последующето": {"h": "послѣдующето", "id": "sample013", "y": 1879}, "разискват": {"h": "разискватъ", "id": "sample013", "y": 1879}, "установения": {"h": "установенний", "id": "sample013", "y": 1879}, "реши": {"h": "рѣши", "id": "sample010", "y": 1884}, "затварянето": {"h": "затваряньето", "id": "sample013", "y": 1879}, "пак": {"h": "пакъ", "id": "sample013", "y": 1879}, "затварят": {"h": "затварятъ", "id": "sample013", "y": 1879}, "отварят": {"h": "отварятъ", "id": "sample013", "y": 1879}, "бележки": {"h": "бѣлѣжки", "id": "sample013", "y": 1879}, "потребните": {"h": "потрѣбнитѣ", "id": "sample013", "y": 1879}, "протокола": {"h": "протоколътъ", "id": "sample013", "y": 1879}, "секретарите": {"h": "секретаритѣ", "id": "sample013", "y": 1879}, "места": {"h": "мѣста", "id": "sample013", "y": 1879}, "показват": {"h": "показватъ", "id": "sample013", "y": 1879}, "депутатите": {"h": "депутатитѣ", "id": "sample013", "y": 1879}, "седят": {"h": "сѣдатъ", "id": "sample013", "y": 1879}, "заседания": {"h": "засѣдания", "id": "sample013", "y": 1879}, "дошъл": {"h": "дошелъ", "id": "sample013", "y": 1879}, "редът": {"h": "редътъ", "id": "sample013", "y": 1879}, "произнасяне": {"h": "произнасянье", "id": "sample013", "y": 1879}, "извести": {"h": "извѣсти", "id": "sample013", "y": 1879}, "длъжен": {"h": "длъженъ", "id": "sample013", "y": 1879}, "същото": {"h": "сѫщото", "id": "sample013", "y": 1879}, "прав": {"h": "правъ", "id": "sample013", "y": 1879}, "трябва": {"h": "трѣба", "id": "sample013", "y": 1879}, "мнение": {"h": "мнѣние", "id": "sample013", "y": 1879}, "нещо": {"h": "нѣщо", "id": "sample009", "y": 1895}, "някое": {"h": "нѣкое", "id": "sample013", "y": 1879}, "излезе": {"h": "излѣзе", "id": "sample013", "y": 1879}, "говорящ": {"h": "говорящий", "id": "sample013", "y": 1879}, "неприличните": {"h": "неприличнитѣ", "id": "sample013", "y": 1879}, "личните": {"h": "личнитѣ", "id": "sample013", "y": 1879}, "разглеждането": {"h": "разглежданието", "id": "sample013", "y": 1879}, "приготвят": {"h": "приготвятъ", "id": "sample013", "y": 1879}, "разглеждат": {"h": "разглеждатъ", "id": "sample013", "y": 1879}, "представените": {"h": "представенитѣ", "id": "sample013", "y": 1879}, "член": {"h": "членъ", "id": "sample013", "y": 1879}, "предидущия": {"h": "предидущий", "id": "sample013", "y": 1879}, "комисиите": {"h": "комисиитѣ", "id": "sample013", "y": 1879}, "бъдещето": {"h": "бѫдещето", "id": "sample010", "y": 1884}, "гдето": {"h": "гдѣто", "id": "sample010", "y": 1884}, "към": {"h": "къмъ", "id": "sample010", "y": 1884}, "напред": {"h": "напрѣдъ", "id": "sample010", "y": 1884}, "къща": {"h": "кѫща", "id": "sample010", "y": 1884}, "имот": {"h": "имотъ", "id": "sample010", "y": 1884}, "мислеше": {"h": "мислѣше", "id": "sample010", "y": 1884}, "умрат": {"h": "умратъ", "id": "sample010", "y": 1884}, "целуваха": {"h": "цѣлуваха", "id": "sample010", "y": 1884}, "мъждивата": {"h": "мѫждивата", "id": "sample010", "y": 1884}, "светлината": {"h": "свѣтлината", "id": "sample010", "y": 1884}, "тайните": {"h": "тайнитѣ", "id": "sample010", "y": 1884}, "кипеше": {"h": "кипѣше", "id": "sample010", "y": 1884}, "данък": {"h": "данъкъ", "id": "sample010", "y": 1884}, "свят": {"h": "свѣтъ", "id": "sample010", "y": 1884}, "образован": {"h": "образованъ", "id": "sample010", "y": 1884}, "целия": {"h": "цѣлия", "id": "sample010", "y": 1884}, "вековните": {"h": "вѣковнитѣ", "id": "sample010", "y": 1884}, "народ": {"h": "народъ", "id": "sample010", "y": 1884}, "българският": {"h": "българскиятъ", "id": "sample010", "y": 1884}, "пролетта": {"h": "пролѣтьта", "id": "sample010", "y": 1884}, "справедлив": {"h": "справедливъ", "id": "sample005", "y": 1894}, "строг": {"h": "строгъ", "id": "sample005", "y": 1894}, "сърце": {"h": "сърдце", "id": "sample005", "y": 1894}, "човек": {"h": "човѣкъ", "id": "sample005", "y": 1894}, "беше": {"h": "бѣше", "id": "sample005", "y": 1894}, "господарят": {"h": "господарьтъ", "id": "sample005", "y": 1894}, "челядта": {"h": "челядьта", "id": "sample005", "y": 1894}, "халат": {"h": "халатъ", "id": "sample005", "y": 1894}, "гологлав": {"h": "гологлавъ", "id": "sample005", "y": 1894}, "вечер": {"h": "вечеръ", "id": "sample005", "y": 1894}, "немски": {"h": "нѣмски", "id": "sample009", "y": 1895}, "някоя": {"h": "нѣкоя", "id": "sample009", "y": 1895}, "изпод": {"h": "изподъ", "id": "sample009", "y": 1895}, "влязоха": {"h": "влѣзоха", "id": "sample009", "y": 1895}, "език": {"h": "езикъ", "id": "sample009", "y": 1895}, "надясно": {"h": "надѣсно", "id": "sample009", "y": 1895}, "наляво": {"h": "налѣво", "id": "sample009", "y": 1895}, "виенските": {"h": "виенскитѣ", "id": "sample009", "y": 1895}, "европеец": {"h": "европеецъ", "id": "sample009", "y": 1895}, "цял": {"h": "цѣлъ", "id": "sample009", "y": 1895}, "рекоха": {"h": "рѣкоха", "id": "sample009", "y": 1895}, "плещите": {"h": "плѣщитѣ", "id": "sample009", "y": 1895}}, "ivanchev_1899_1945": {"пот": {"h": "потъ", "id": "sample008", "y": 1904}, "солен": {"h": "соленъ", "id": "sample008", "y": 1904}, "едър": {"h": "едъръ", "id": "sample008", "y": 1904}, "работниците": {"h": "работницитѣ", "id": "sample008", "y": 1904}, "загорелите": {"h": "загорелитѣ", "id": "sample008", "y": 1904}, "растяха": {"h": "растѣха", "id": "sample008", "y": 1904}, "снопите": {"h": "снопитѣ", "id": "sample008", "y": 1904}, "звънтяха": {"h": "звънтѣха", "id": "sample008", "y": 1904}, "сърповете": {"h": "сърповетѣ", "id": "sample008", "y": 1904}, "над": {"h": "надъ", "id": "sample008", "y": 1904}, "трептяха": {"h": "трептѣха", "id": "sample008", "y": 1904}, "в": {"h": "въ", "id": "sample012", "y": 1925}, "въздух": {"h": "въздухъ", "id": "sample008", "y": 1904}, "из": {"h": "изъ", "id": "sample008", "y": 1904}, "носеха": {"h": "носѣха", "id": "sample008", "y": 1904}, "техните": {"h": "тѣхнитѣ", "id": "sample008", "y": 1904}, "пееха": {"h": "пѣеха", "id": "sample008", "y": 1904}, "златните": {"h": "златнитѣ", "id": "sample008", "y": 1904}, "жетварките": {"h": "жетваркитѣ", "id": "sample008", "y": 1904}, "ден": {"h": "день", "id": "sample008", "y": 1904}, "пек": {"h": "пекъ", "id": "sample008", "y": 1904}, "задушлив": {"h": "задушливъ", "id": "sample008", "y": 1904}, "под": {"h": "подъ", "id": "sample008", "y": 1904}, "замряло": {"h": "замрѣло", "id": "sample008", "y": 1904}, "беше": {"h": "бѣше", "id": "sample008", "y": 1904}, "глас": {"h": "гласъ", "id": "sample008", "y": 1904}, "никъде": {"h": "никѫдѣ", "id": "sample008", "y": 1904}, "сянка": {"h": "сѣнка", "id": "sample008", "y": 1904}, "огън": {"h": "огънь", "id": "sample008", "y": 1904}, "жар": {"h": "жарь", "id": "sample008", "y": 1904}, "сипеше": {"h": "сипѣше", "id": "sample008", "y": 1904}, "спряло": {"h": "спрѣло", "id": "sample008", "y": 1904}, "председател": {"h": "председатель", "id": "sample012", "y": 1925}, "човечеството": {"h": "човѣчеството", "id": "sample012", "y": 1925}, "изобретение": {"h": "изобрѣтение", "id": "sample012", "y": 1925}, "човешко": {"h": "човѣшко", "id": "sample012", "y": 1925}, "предвестник": {"h": "предвестникъ", "id": "sample012", "y": 1925}, "с": {"h": "съ", "id": "sample012", "y": 1925}, "център": {"h": "центъръ", "id": "sample012", "y": 1925}, "железопътен": {"h": "желѣзопѫтенъ", "id": "sample012", "y": 1925}, "градът": {"h": "градътъ", "id": "sample012", "y": 1925}, "панаир": {"h": "панаиръ", "id": "sample012", "y": 1925}, "ежегоден": {"h": "ежегоденъ", "id": "sample012", "y": 1925}, "през": {"h": "презъ", "id": "sample012", "y": 1925}, "местното": {"h": "мѣстното", "id": "sample012", "y": 1925}, "от": {"h": "отъ", "id": "sample012", "y": 1925}, "чешко": {"h": "чехско", "id": "sample012", "y": 1925}, "къщи": {"h": "кѫщи", "id": "sample012", "y": 1925}, "оряховица": {"h": "орѣховица", "id": "sample012", "y": 1925}, "град": {"h": "градъ", "id": "sample012", "y": 1925}, "капитал": {"h": "капиталъ", "id": "sample012", "y": 1925}, "дялов": {"h": "дѣловъ", "id": "sample012", "y": 1925}, "независимостта": {"h": "независимостьта", "id": "sample012", "y": 1925}, "седемнадесет": {"h": "седемнадесеть", "id": "sample012", "y": 1925}, "борис": {"h": "борисъ", "id": "sample012", "y": 1925}, "цар": {"h": "царь", "id": "sample012", "y": 1925}, "православен": {"h": "православенъ", "id": "sample012", "y": 1925}, "тридесет": {"h": "тридесеть", "id": "sample012", "y": 1925}, "оръжието": {"h": "орѫжието", "id": "sample012", "y": 1925}, "чрез": {"h": "чрезъ", "id": "sample012", "y": 1925}, "петвековното": {"h": "петвѣковното", "id": "sample012", "y": 1925}, "седем": {"h": "седемь", "id": "sample012", "y": 1925}, "четиридесет": {"h": "четиридесеть", "id": "sample012", "y": 1925}, "след": {"h": "следъ", "id": "sample012", "y": 1925}, "камък": {"h": "камъкъ", "id": "sample012", "y": 1925}, "двадесет": {"h": "двадесеть", "id": "sample012", "y": 1925}, "деветстотин": {"h": "деветстотинъ", "id": "sample012", "y": 1925}, "юли": {"h": "юлий", "id": "sample012", "y": 1925}, "днес": {"h": "днесъ", "id": "sample012", "y": 1925}, "акт": {"h": "актъ", "id": "sample012", "y": 1925}}}, "pre1945": {"в": {"h": "въ", "id": "sample012", "y": 1925}, "без": {"h": "безъ", "id": "sample011", "y": 1867}, "света": {"h": "свѣта", "id": "sample011", "y": 1867}, "им": {"h": "имъ", "id": "sample011", "y": 1867}, "родителите": {"h": "родителитѣ", "id": "sample011", "y": 1867}, "от": {"h": "отъ", "id": "sample012", "y": 1925}, "децата": {"h": "дѣцата", "id": "sample011", "y": 1867}, "дела": {"h": "дѣла", "id": "sample011", "y": 1867}, "своите": {"h": "своитѣ", "id": "sample014", "y": 1876}, "либен": {"h": "либенъ", "id": "sample011", "y": 1867}, "дядо": {"h": "дѣдо", "id": "sample011", "y": 1867}, "къща": {"h": "кѫща", "id": "sample011", "y": 1867}, "живеят": {"h": "живѣятъ", "id": "sample011", "y": 1867}, "те": {"h": "тѣ", "id": "sample011", "y": 1867}, "съществува": {"h": "сѫществува", "id": "sample011", "y": 1867}, "тяхното": {"h": "тѣхното", "id": "sample011", "y": 1867}, "бяха": {"h": "бѣха", "id": "sample014", "y": 1876}, "истинска": {"h": "истинна", "id": "sample007", "y": 1875}, "съюз": {"h": "съюзъ", "id": "sample007", "y": 1875}, "род": {"h": "родъ", "id": "sample007", "y": 1875}, "паразитите": {"h": "паразититѣ", "id": "sample007", "y": 1875}, "унищожат": {"h": "унищожатъ", "id": "sample007", "y": 1875}, "народите": {"h": "народитѣ", "id": "sample007", "y": 1875}, "братският": {"h": "братскиятъ", "id": "sample007", "y": 1875}, "разумният": {"h": "разумниятъ", "id": "sample007", "y": 1875}, "болград": {"h": "болградъ", "id": "sample014", "y": 1876}, "глас": {"h": "гласъ", "id": "sample008", "y": 1904}, "български": {"h": "българскій", "id": "sample014", "y": 1876}, "книжевний": {"h": "книжевній", "id": "sample014", "y": 1876}, "вестник": {"h": "вѣстникъ", "id": "sample014", "y": 1876}, "заседава": {"h": "засѣдава", "id": "sample014", "y": 1876}, "славяните": {"h": "славянетѣ", "id": "sample014", "y": 1876}, "задните": {"h": "заднитѣ", "id": "sample014", "y": 1876}, "през": {"h": "презъ", "id": "sample012", "y": 1925}, "тези": {"h": "тѣзи", "id": "sample014", "y": 1876}, "доверие": {"h": "довѣрие", "id": "sample014", "y": 1876}, "според": {"h": "споредъ", "id": "sample014", "y": 1876}, "поданици": {"h": "подданници", "id": "sample014", "y": 1876}, "християнските": {"h": "христианскитѣ", "id": "sample014", "y": 1876}, "участта": {"h": "участьта", "id": "sample014", "y": 1876}, "разсъжденията": {"h": "разсѫжденията", "id": "sample014", "y": 1876}, "заседанията": {"h": "засѣданията", "id": "sample014", "y": 1876}, "представителя": {"h": "представитель", "id": "sample014", "y": 1876}, "кабинетите": {"h": "кабинетитѣ", "id": "sample014", "y": 1876}, "самите": {"h": "самитѣ", "id": "sample014", "y": 1876}, "постъпки": {"h": "постапки", "id": "sample014", "y": 1876}, "с": {"h": "съ", "id": "sample012", "y": 1925}, "някакво": {"h": "нѣкакво", "id": "sample014", "y": 1876}, "към": {"h": "къмъ", "id": "sample014", "y": 1876}, "станат": {"h": "станатъ", "id": "sample014", "y": 1876}, "днес": {"h": "днесъ", "id": "sample012", "y": 1925}, "виждат": {"h": "виждатъ", "id": "sample014", "y": 1876}, "турците": {"h": "турцитѣ", "id": "sample014", "y": 1876}, "против": {"h": "противъ", "id": "sample014", "y": 1876}, "полуостров": {"h": "полуостровъ", "id": "sample014", "y": 1876}, "балканския": {"h": "балканскійтъ", "id": "sample014", "y": 1876}, "искрено": {"h": "искренно", "id": "sample014", "y": 1876}, "мислят": {"h": "мислятъ", "id": "sample014", "y": 1876}, "никак": {"h": "никакъ", "id": "sample014", "y": 1876}, "техните": {"h": "тѣхнитѣ", "id": "sample008", "y": 1904}, "оръжието": {"h": "орѫжието", "id": "sample012", "y": 1925}, "тия": {"h": "тыя", "id": "sample014", "y": 1876}, "старающите": {"h": "старающита", "id": "sample014", "y": 1876}, "владетелница": {"h": "владѣтелница", "id": "sample014", "y": 1876}, "очите": {"h": "очитѣ", "id": "sample014", "y": 1876}, "пред": {"h": "предъ", "id": "sample014", "y": 1876}, "гледат": {"h": "глѣдатъ", "id": "sample014", "y": 1876}, "нейните": {"h": "нейнитѣ", "id": "sample014", "y": 1876}, "вярно": {"h": "вѣрно", "id": "sample014", "y": 1876}, "изпълняли": {"h": "испълняли", "id": "sample014", "y": 1876}, "какво-годе": {"h": "какво-годѣ", "id": "sample014", "y": 1876}, "българите": {"h": "българетѣ", "id": "sample014", "y": 1876}, "бъдеще": {"h": "бѫдаще", "id": "sample014", "y": 1876}, "собствено": {"h": "собственно", "id": "sample014", "y": 1876}, "начеват": {"h": "начеватъ", "id": "sample014", "y": 1876}, "шестнайсет": {"h": "шестайсеть", "id": "sample014", "y": 1876}, "ненавист": {"h": "ненависть", "id": "sample014", "y": 1876}, "ходеха": {"h": "ходѣха", "id": "sample014", "y": 1876}, "българи": {"h": "българе", "id": "sample014", "y": 1876}, "видин": {"h": "видинъ", "id": "sample014", "y": 1876}, "параход": {"h": "параходъ", "id": "sample014", "y": 1876}, "оправдала": {"h": "оправдила", "id": "sample014", "y": 1876}, "запад": {"h": "западъ", "id": "sample014", "y": 1876}, "разпространи": {"h": "распространи", "id": "sample014", "y": 1876}, "делати": {"h": "дѣлати", "id": "sample014", "y": 1876}, "ръце": {"h": "рѫцѣ", "id": "sample014", "y": 1876}, "огънят": {"h": "огъньтъ", "id": "sample014", "y": 1876}, "уж": {"h": "ужъ", "id": "sample014", "y": 1876}, "осигурен": {"h": "осигуренъ", "id": "sample014", "y": 1876}, "мирът": {"h": "мирътъ", "id": "sample014", "y": 1876}, "светът": {"h": "свѣтътъ", "id": "sample014", "y": 1876}, "уверява": {"h": "увѣрява", "id": "sample014", "y": 1876}, "съчувствуват": {"h": "съчувствуватъ", "id": "sample014", "y": 1876}, "славянските": {"h": "славянскитѣ", "id": "sample014", "y": 1876}, "голямо": {"h": "голѣмо", "id": "sample014", "y": 1876}, "въстанието": {"h": "възстанието", "id": "sample014", "y": 1876}, "задимил": {"h": "задимилъ", "id": "sample014", "y": 1876}, "политическия": {"h": "политическійтъ", "id": "sample014", "y": 1876}, "няма": {"h": "нѣма", "id": "sample014", "y": 1876}, "страх": {"h": "страхъ", "id": "sample014", "y": 1876}, "погнусил": {"h": "погнусилъ", "id": "sample014", "y": 1876}, "сърбин": {"h": "сърбинъ", "id": "sample014", "y": 1876}, "бил": {"h": "билъ", "id": "sample014", "y": 1876}, "чех": {"h": "чехъ", "id": "sample014", "y": 1876}, "българин": {"h": "българинъ", "id": "sample014", "y": 1876}, "славянин": {"h": "славянинъ", "id": "sample014", "y": 1876}, "записват": {"h": "записватъ", "id": "sample014", "y": 1876}, "забравят": {"h": "забравятъ", "id": "sample014", "y": 1876}, "ненаситност": {"h": "ненаситность", "id": "sample014", "y": 1876}, "онзиденшните": {"h": "онзиденшнитѣ", "id": "sample014", "y": 1876}, "гледа": {"h": "глѣда", "id": "sample014", "y": 1876}, "как": {"h": "какъ", "id": "sample014", "y": 1876}, "гледал": {"h": "глѣдалъ", "id": "sample014", "y": 1876}, "един": {"h": "единъ", "id": "sample014", "y": 1876}, "докажем": {"h": "докажемъ", "id": "sample014", "y": 1876}, "можем": {"h": "можемъ", "id": "sample014", "y": 1876}, "ние": {"h": "ніе", "id": "sample014", "y": 1876}, "целостта": {"h": "цѣлостьта", "id": "sample014", "y": 1876}, "въстаналите": {"h": "възстаналитѣ", "id": "sample014", "y": 1876}, "участ": {"h": "участь", "id": "sample014", "y": 1876}, "същата": {"h": "сѫщата", "id": "sample014", "y": 1876}, "изпита": {"h": "испита", "id": "sample014", "y": 1876}, "смърт": {"h": "смърть", "id": "sample014", "y": 1876}, "франц": {"h": "францъ", "id": "sample014", "y": 1876}, "парахода": {"h": "параходътъ", "id": "sample014", "y": 1876}, "цветко": {"h": "цвѣтка", "id": "sample014", "y": 1876}, "русчук": {"h": "русчукъ", "id": "sample014", "y": 1876}, "подвиг": {"h": "подвигъ", "id": "sample014", "y": 1876}, "такъв": {"h": "такъвъ", "id": "sample014", "y": 1876}, "отколе": {"h": "отколѣ", "id": "sample014", "y": 1876}, "пък": {"h": "пъкъ", "id": "sample014", "y": 1876}, "бесило": {"h": "бѣсило", "id": "sample014", "y": 1876}, "десет": {"h": "десеть", "id": "sample014", "y": 1876}, "особено": {"h": "особенно", "id": "sample014", "y": 1876}, "време": {"h": "врѣме", "id": "sample014", "y": 1876}, "нравът": {"h": "нъравътъ", "id": "sample014", "y": 1876}, "изменява": {"h": "измѣнява", "id": "sample014", "y": 1876}, "вълкът": {"h": "вълкътъ", "id": "sample014", "y": 1876}, "стават": {"h": "ставатъ", "id": "sample014", "y": 1876}, "дунав": {"h": "дунавъ", "id": "sample014", "y": 1876}, "собствени": {"h": "собственни", "id": "sample014", "y": 1876}, "нашите": {"h": "нашитѣ", "id": "sample014", "y": 1876}, "предава": {"h": "прѣдава", "id": "sample014", "y": 1876}, "черните": {"h": "чернитѣ", "id": "sample014", "y": 1876}, "прочитат": {"h": "прочитатъ", "id": "sample014", "y": 1876}, "независимост": {"h": "независимость", "id": "sample014", "y": 1876}, "въстаници": {"h": "възстанници", "id": "sample014", "y": 1876}, "народът": {"h": "народътъ", "id": "sample014", "y": 1876}, "потъпчат": {"h": "потѫпчатъ", "id": "sample014", "y": 1876}, "оръжие": {"h": "орѫжие", "id": "sample014", "y": 1876}, "человеколюбива": {"h": "человѣколюбива", "id": "sample014", "y": 1876}, "образована": {"h": "образованна", "id": "sample014", "y": 1876}, "съвсем": {"h": "съвсѣмъ", "id": "sample014", "y": 1876}, "шейх-юл-исламът": {"h": "шехъ-юлъ-исламътъ", "id": "sample014", "y": 1876}, "мюсюлманите": {"h": "мюсюлманитѣ", "id": "sample014", "y": 1876}, "бъдат": {"h": "бѫдатъ", "id": "sample014", "y": 1876}, "християните": {"h": "христианитѣ", "id": "sample014", "y": 1876}, "стъпка": {"h": "стѫпка", "id": "sample014", "y": 1876}, "същото": {"h": "сѫщото", "id": "sample014", "y": 1876}, "трябва": {"h": "трѣбва", "id": "sample014", "y": 1876}, "мидхат-пашовата": {"h": "мидхатъ-пашовата", "id": "sample014", "y": 1876}, "турчин": {"h": "турчинъ", "id": "sample014", "y": 1876}, "из": {"h": "изъ", "id": "sample008", "y": 1904}, "бошняците": {"h": "бошняцитѣ", "id": "sample014", "y": 1876}, "херцеговците": {"h": "херцеговцитѣ", "id": "sample014", "y": 1876}, "сетне": {"h": "сѣтнѣ", "id": "sample014", "y": 1876}, "пак": {"h": "пакъ", "id": "sample014", "y": 1876}, "християнски": {"h": "христиански", "id": "sample014", "y": 1876}, "мурад": {"h": "мурадъ", "id": "sample014", "y": 1876}, "начин": {"h": "начинъ", "id": "sample014", "y": 1876}, "най-зверски": {"h": "най-звѣрски", "id": "sample014", "y": 1876}, "най-безчовечен": {"h": "най-безчовѣченъ", "id": "sample014", "y": 1876}, "угнетява": {"h": "угнѣтява", "id": "sample014", "y": 1876}, "надзор": {"h": "надзоръ", "id": "sample004", "y": 1879}, "върховен": {"h": "върховенъ", "id": "sample004", "y": 1879}, "негов": {"h": "неговъ", "id": "sample004", "y": 1879}, "под": {"h": "подъ", "id": "sample008", "y": 1904}, "действат": {"h": "дѣйствуватъ", "id": "sample004", "y": 1879}, "власт": {"h": "власть", "id": "sample004", "y": 1879}, "всичките": {"h": "всичкитѣ", "id": "sample010", "y": 1884}, "наследствена": {"h": "наслѣдственна", "id": "sample004", "y": 1879}, "правилник": {"h": "правилникъ", "id": "sample013", "y": 1879}, "порядък": {"h": "порядъкъ", "id": "sample013", "y": 1879}, "вътрешния": {"h": "вътрешний", "id": "sample013", "y": 1879}, "февруари": {"h": "февруарий", "id": "sample013", "y": 1879}, "устав": {"h": "уставъ", "id": "sample013", "y": 1879}, "органически": {"h": "органический", "id": "sample013", "y": 1879}, "комисар": {"h": "комисарь", "id": "sample013", "y": 1879}, "руски": {"h": "русский", "id": "sample013", "y": 1879}, "императорския": {"h": "императорский", "id": "sample013", "y": 1879}, "разпореждане": {"h": "распореждание", "id": "sample013", "y": 1879}, "пределите": {"h": "предѣлитѣ", "id": "sample013", "y": 1879}, "изпратен": {"h": "изпратенъ", "id": "sample013", "y": 1879}, "мястото": {"h": "мѣстото", "id": "sample013", "y": 1879}, "всеки": {"h": "всѣки", "id": "sample010", "y": 1884}, "представляват": {"h": "представляватъ", "id": "sample013", "y": 1879}, "избор": {"h": "изборъ", "id": "sample013", "y": 1879}, "депутат": {"h": "депутатъ", "id": "sample013", "y": 1879}, "след": {"h": "следъ", "id": "sample012", "y": 1925}, "преследва": {"h": "преслѣдва", "id": "sample013", "y": 1879}, "отварянето": {"h": "отваряньето", "id": "sample013", "y": 1879}, "подир": {"h": "подиръ", "id": "sample013", "y": 1879}, "престъпления": {"h": "престѫпления", "id": "sample013", "y": 1879}, "неприкосновени": {"h": "неприкосновенни", "id": "sample013", "y": 1879}, "народните": {"h": "народнитѣ", "id": "sample013", "y": 1879}, "мненията": {"h": "мнѣнията", "id": "sample013", "y": 1879}, "въпросите": {"h": "въпроситѣ", "id": "sample013", "y": 1879}, "важността": {"h": "важностьта", "id": "sample013", "y": 1879}, "нуждите": {"h": "нуждитѣ", "id": "sample013", "y": 1879}, "пладне": {"h": "пладнѣ", "id": "sample013", "y": 1879}, "петък": {"h": "петъкъ", "id": "sample013", "y": 1879}, "сряда": {"h": "срѣда", "id": "sample013", "y": 1879}, "понеделник": {"h": "понедѣлникъ", "id": "sample013", "y": 1879}, "неделята": {"h": "недѣлята", "id": "sample013", "y": 1879}, "пъти": {"h": "пѫти", "id": "sample013", "y": 1879}, "представителите": {"h": "представителитѣ", "id": "sample013", "y": 1879}, "част": {"h": "часть", "id": "sample013", "y": 1879}, "трета": {"h": "третя", "id": "sample013", "y": 1879}, "подписите": {"h": "подписитѣ", "id": "sample013", "y": 1879}, "двадесет": {"h": "двадесеть", "id": "sample012", "y": 1925}, "някои": {"h": "нѣкои", "id": "sample013", "y": 1879}, "освен": {"h": "освѣнъ", "id": "sample013", "y": 1879}, "преобръщат": {"h": "прѣобръщатъ", "id": "sample013", "y": 1879}, "могат": {"h": "могатъ", "id": "sample013", "y": 1879}, "заседание": {"h": "засѣдание", "id": "sample013", "y": 1879}, "последующето": {"h": "послѣдующето", "id": "sample013", "y": 1879}, "разискват": {"h": "разискватъ", "id": "sample013", "y": 1879}, "установения": {"h": "установенний", "id": "sample013", "y": 1879}, "реши": {"h": "рѣши", "id": "sample010", "y": 1884}, "затварянето": {"h": "затваряньето", "id": "sample013", "y": 1879}, "затварят": {"h": "затварятъ", "id": "sample013", "y": 1879}, "отварят": {"h": "отварятъ", "id": "sample013", "y": 1879}, "бележки": {"h": "бѣлѣжки", "id": "sample013", "y": 1879}, "потребните": {"h": "потрѣбнитѣ", "id": "sample013", "y": 1879}, "протокола": {"h": "протоколътъ", "id": "sample013", "y": 1879}, "секретарите": {"h": "секретаритѣ", "id": "sample013", "y": 1879}, "места": {"h": "мѣста", "id": "sample013", "y": 1879}, "показват": {"h": "показватъ", "id": "sample013", "y": 1879}, "депутатите": {"h": "депутатитѣ", "id": "sample013", "y": 1879}, "седят": {"h": "сѣдатъ", "id": "sample013", "y": 1879}, "заседания": {"h": "засѣдания", "id": "sample013", "y": 1879}, "дошъл": {"h": "дошелъ", "id": "sample013", "y": 1879}, "редът": {"h": "редътъ", "id": "sample013", "y": 1879}, "произнасяне": {"h": "произнасянье", "id": "sample013", "y": 1879}, "извести": {"h": "извѣсти", "id": "sample013", "y": 1879}, "длъжен": {"h": "длъженъ", "id": "sample013", "y": 1879}, "прав": {"h": "правъ", "id": "sample013", "y": 1879}, "мнение": {"h": "мнѣние", "id": "sample013", "y": 1879}, "нещо": {"h": "нѣщо", "id": "sample009", "y": 1895}, "някое": {"h": "нѣкое", "id": "sample013", "y": 1879}, "излезе": {"h": "излѣзе", "id": "sample013", "y": 1879}, "говорящ": {"h": "говорящий", "id": "sample013", "y": 1879}, "неприличните": {"h": "неприличнитѣ", "id": "sample013", "y": 1879}, "личните": {"h": "личнитѣ", "id": "sample013", "y": 1879}, "разглеждането": {"h": "разглежданието", "id": "sample013", "y": 1879}, "приготвят": {"h": "приготвятъ", "id": "sample013", "y": 1879}, "разглеждат": {"h": "разглеждатъ", "id": "sample013", "y": 1879}, "представените": {"h": "представенитѣ", "id": "sample013", "y": 1879}, "член": {"h": "членъ", "id": "sample013", "y": 1879}, "предидущия": {"h": "предидущий", "id": "sample013", "y": 1879}, "комисиите": {"h": "комисиитѣ", "id": "sample013", "y": 1879}, "бъдещето": {"h": "бѫдещето", "id": "sample010", "y": 1884}, "гдето": {"h": "гдѣто", "id": "sample010", "y": 1884}, "напред": {"h": "напрѣдъ", "id": "sample010", "y": 1884}, "имот": {"h": "имотъ", "id": "sample010", "y": 1884}, "мислеше": {"h": "мислѣше", "id": "sample010", "y": 1884}, "умрат": {"h": "умратъ", "id": "sample010", "y": 1884}, "целуваха": {"h": "цѣлуваха", "id": "sample010", "y": 1884}, "мъждивата": {"h": "мѫждивата", "id": "sample010", "y": 1884}, "светлината": {"h": "свѣтлината", "id": "sample010", "y": 1884}, "тайните": {"h": "тайнитѣ", "id": "sample010", "y": 1884}, "кипеше": {"h": "кипѣше", "id": "sample010", "y": 1884}, "данък": {"h": "данъкъ", "id": "sample010", "y": 1884}, "свят": {"h": "свѣтъ", "id": "sample010", "y": 1884}, "образован": {"h": "образованъ", "id": "sample010", "y": 1884}, "целия": {"h": "цѣлия", "id": "sample010", "y": 1884}, "вековните": {"h": "вѣковнитѣ", "id": "sample010", "y": 1884}, "народ": {"h": "народъ", "id": "sample010", "y": 1884}, "българският": {"h": "българскиятъ", "id": "sample010", "y": 1884}, "пролетта": {"h": "пролѣтьта", "id": "sample010", "y": 1884}, "справедлив": {"h": "справедливъ", "id": "sample005", "y": 1894}, "строг": {"h": "строгъ", "id": "sample005", "y": 1894}, "сърце": {"h": "сърдце", "id": "sample005", "y": 1894}, "човек": {"h": "човѣкъ", "id": "sample005", "y": 1894}, "беше": {"h": "бѣше", "id": "sample008", "y": 1904}, "господарят": {"h": "господарьтъ", "id": "sample005", "y": 1894}, "челядта": {"h": "челядьта", "id": "sample005", "y": 1894}, "халат": {"h": "халатъ", "id": "sample005", "y": 1894}, "гологлав": {"h": "гологлавъ", "id": "sample005", "y": 1894}, "вечер": {"h": "вечеръ", "id": "sample005", "y": 1894}, "немски": {"h": "нѣмски", "id": "sample009", "y": 1895}, "някоя": {"h": "нѣкоя", "id": "sample009", "y": 1895}, "изпод": {"h": "изподъ", "id": "sample009", "y": 1895}, "влязоха": {"h": "влѣзоха", "id": "sample009", "y": 1895}, "език": {"h": "езикъ", "id": "sample009", "y": 1895}, "надясно": {"h": "надѣсно", "id": "sample009", "y": 1895}, "наляво": {"h": "налѣво", "id": "sample009", "y": 1895}, "виенските": {"h": "виенскитѣ", "id": "sample009", "y": 1895}, "европеец": {"h": "европеецъ", "id": "sample009", "y": 1895}, "цял": {"h": "цѣлъ", "id": "sample009", "y": 1895}, "рекоха": {"h": "рѣкоха", "id": "sample009", "y": 1895}, "плещите": {"h": "плѣщитѣ", "id": "sample009", "y": 1895}, "пот": {"h": "потъ", "id": "sample008", "y": 1904}, "солен": {"h": "соленъ", "id": "sample008", "y": 1904}, "едър": {"h": "едъръ", "id": "sample008", "y": 1904}, "работниците": {"h": "работницитѣ", "id": "sample008", "y": 1904}, "загорелите": {"h": "загорелитѣ", "id": "sample008", "y": 1904}, "растяха": {"h": "растѣха", "id": "sample008", "y": 1904}, "снопите": {"h": "снопитѣ", "id": "sample008", "y": 1904}, "звънтяха": {"h": "звънтѣха", "id": "sample008", "y": 1904}, "сърповете": {"h": "сърповетѣ", "id": "sample008", "y": 1904}, "над": {"h": "надъ", "id": "sample008", "y": 1904}, "трептяха": {"h": "трептѣха", "id": "sample008", "y": 1904}, "въздух": {"h": "въздухъ", "id": "sample008", "y": 1904}, "носеха": {"h": "носѣха", "id": "sample008", "y": 1904}, "пееха": {"h": "пѣеха", "id": "sample008", "y": 1904}, "златните": {"h": "златнитѣ", "id": "sample008", "y": 1904}, "жетварките": {"h": "жетваркитѣ", "id": "sample008", "y": 1904}, "ден": {"h": "день", "id": "sample008", "y": 1904}, "пек": {"h": "пекъ", "id": "sample008", "y": 1904}, "задушлив": {"h": "задушливъ", "id": "sample008", "y": 1904}, "замряло": {"h": "замрѣло", "id": "sample008", "y": 1904}, "никъде": {"h": "никѫдѣ", "id": "sample008", "y": 1904}, "сянка": {"h": "сѣнка", "id": "sample008", "y": 1904}, "огън": {"h": "огънь", "id": "sample008", "y": 1904}, "жар": {"h": "жарь", "id": "sample008", "y": 1904}, "сипеше": {"h": "сипѣше", "id": "sample008", "y": 1904}, "спряло": {"h": "спрѣло", "id": "sample008", "y": 1904}, "председател": {"h": "председатель", "id": "sample012", "y": 1925}, "човечеството": {"h": "човѣчеството", "id": "sample012", "y": 1925}, "изобретение": {"h": "изобрѣтение", "id": "sample012", "y": 1925}, "човешко": {"h": "човѣшко", "id": "sample012", "y": 1925}, "предвестник": {"h": "предвестникъ", "id": "sample012", "y": 1925}, "център": {"h": "центъръ", "id": "sample012", "y": 1925}, "железопътен": {"h": "желѣзопѫтенъ", "id": "sample012", "y": 1925}, "градът": {"h": "градътъ", "id": "sample012", "y": 1925}, "панаир": {"h": "панаиръ", "id": "sample012", "y": 1925}, "ежегоден": {"h": "ежегоденъ", "id": "sample012", "y": 1925}, "местното": {"h": "мѣстното", "id": "sample012", "y": 1925}, "чешко": {"h": "чехско", "id": "sample012", "y": 1925}, "къщи": {"h": "кѫщи", "id": "sample012", "y": 1925}, "оряховица": {"h": "орѣховица", "id": "sample012", "y": 1925}, "град": {"h": "градъ", "id": "sample012", "y": 1925}, "капитал": {"h": "капиталъ", "id": "sample012", "y": 1925}, "дялов": {"h": "дѣловъ", "id": "sample012", "y": 1925}, "независимостта": {"h": "независимостьта", "id": "sample012", "y": 1925}, "седемнадесет": {"h": "седемнадесеть", "id": "sample012", "y": 1925}, "борис": {"h": "борисъ", "id": "sample012", "y": 1925}, "цар": {"h": "царь", "id": "sample012", "y": 1925}, "православен": {"h": "православенъ", "id": "sample012", "y": 1925}, "тридесет": {"h": "тридесеть", "id": "sample012", "y": 1925}, "чрез": {"h": "чрезъ", "id": "sample012", "y": 1925}, "петвековното": {"h": "петвѣковното", "id": "sample012", "y": 1925}, "седем": {"h": "седемь", "id": "sample012", "y": 1925}, "четиридесет": {"h": "четиридесеть", "id": "sample012", "y": 1925}, "камък": {"h": "камъкъ", "id": "sample012", "y": 1925}, "деветстотин": {"h": "деветстотинъ", "id": "sample012", "y": 1925}, "юли": {"h": "юлий", "id": "sample012", "y": 1925}, "акт": {"h": "актъ", "id": "sample012", "y": 1925}}}</script>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // ==================== 1. BILINGUAL I18N ====================
+    const I18N = {
+      bg: {
+        appTitle: 'ЯТЪ Студио · Твоят правописен пъзел',
+        appSub: 'Постави съвременен български текст, избери епоха и решавай или копирай пъзел с празни места ·',
+        hudScore: 'Точки',
+        step1: '1. Постави или избери съвременен български текст',
+        btnPaste: '📋 Постави от клипборда',
+        btnClear: '✕ Изчисти',
+        step2: '2. Избери исторически правописен период',
+        densityLabel: 'Плътност на празните места:',
+        densLight: 'Лек (35%)',
+        densStd: 'Стандартен (65%)',
+        densFull: 'Пълен (100%)',
+        chkSilentEr: 'Включи краесловни ерове (ъ/ь)',
+        btnGenerate: '✨ Генерирай пъзел',
+        tabLetters: 'Попълни буквите',
+        tabWords: 'Попълни думите',
+        tabCopy: 'Копирай пъзел / Текст',
+        activeWordLabel: 'Текуща дума (съвременен оригинал):',
+        btnShowClue: 'Подсказка',
+        btnRevealOne: 'Разкрий тази буква',
+        doneTitle: '✓ Всички празни места са попълнени!',
+        btnCopyHist: '📋 Копирай историческия текст',
+        btnPlayAgain: 'Играй отново ↻',
+        letterKeysHint: 'Кликни празно място или избери буква с клавиши 1–9',
+        btnRevealAll: 'Разкрий всички',
+        btnReset: 'Започни отначало ↻',
+        wordModeHint: 'Кликни върху празната линия, за да избереш правилния исторически правопис на думата',
+        btnModernSub: 'Показвай съвременната дума',
+        btnTypeMode: 'Режим писане',
+        wordChooseFor: 'Избери историческата форма за:',
+        btnCheck: 'Провери',
+        doneWordsTitle: '✓ Текстът е възстановен напълно!',
+        gapStyleLabel: 'Стил на празните места:',
+        styleLetterBracket: 'Букви [ _ ]',
+        styleLetterQ: 'Букви ( ? )',
+        styleWordBlank: 'Цели думи _____',
+        chkWsClues: 'Подсказки в скоби',
+        chkWsAnswers: 'Включи отговори',
+        btnDownloadTxt: '⬇ Изтегли .txt',
+        wsPuzzleTitle: 'Пъзел с празни места (готов за копиране)',
+        wsAnswerTitle: 'Пълен исторически текст (Ключ)',
+        btnCopy: '📋 Копирай',
+        diffHeading: 'Преобразувани думи и правописни правила',
+        footerPowered: 'Лексика и правила:',
+        footerOffline: '100% офлайн обработка в браузъра',
+        copied: 'Копирано в клипборда!',
+        pasted: 'Текстът е поставен!',
+        pasteErr: 'Използвай Ctrl/Cmd+V директно в полето.',
+        noGapsMsg: 'Няма открити исторически промени в този текст. Въведи български текст или включи краесловните ерове.',
+        wsHeaderAnswers: '--- КЛЮЧ С ОТГОВОРИ ---',
+        wsHeaderClues: 'Попълни празните места според периода:',
+        wordsConverted: 'променени думи',
+        gapsCreated: 'празни места',
+        blscMatches: 'от BLSC'
+      },
+      en: {
+        appTitle: 'YAT Studio · Custom Orthography Puzzle',
+        appSub: 'Paste any modern Bulgarian text, pick a historical period, and play or copy a gap-fill puzzle ·',
+        hudScore: 'Score',
+        step1: '1. Paste or pick a modern Bulgarian text',
+        btnPaste: '📋 Paste Clipboard',
+        btnClear: '✕ Clear',
+        step2: '2. Choose historical orthographic period',
+        densityLabel: 'Gap density:',
+        densLight: 'Light (35%)',
+        densStd: 'Balanced (65%)',
+        densFull: 'Full (100%)',
+        chkSilentEr: 'Include final silent ers (ъ/ь)',
+        btnGenerate: '✨ Generate Puzzle',
+        tabLetters: 'Fill Letters',
+        tabWords: 'Fill Words',
+        tabCopy: 'Copy Puzzle / Text',
+        activeWordLabel: 'Active word (modern original):',
+        btnShowClue: 'Modern Clue',
+        btnRevealOne: 'Reveal Letter',
+        doneTitle: '✓ All gaps restored!',
+        btnCopyHist: '📋 Copy Historicized Text',
+        btnPlayAgain: 'Play Again ↻',
+        letterKeysHint: 'Click any gap or press keys 1–9 to place the historical glyph',
+        btnRevealAll: 'Reveal All',
+        btnReset: 'Reset Puzzle ↻',
+        wordModeHint: 'Click a blank to choose or type the authentic historical spelling',
+        btnModernSub: 'Show modern word clue',
+        btnTypeMode: 'Typing Mode',
+        wordChooseFor: 'Choose historical spelling for:',
+        btnCheck: 'Check',
+        doneWordsTitle: '✓ Full passage restored!',
+        gapStyleLabel: 'Gap formatting:',
+        styleLetterBracket: 'Letters [ _ ]',
+        styleLetterQ: 'Letters ( ? )',
+        styleWordBlank: 'Whole Words _____',
+        chkWsClues: 'Inline modern hints',
+        chkWsAnswers: 'Include answer key',
+        btnDownloadTxt: '⬇ Download .txt',
+        wsPuzzleTitle: 'Gap-Fill Worksheet (Ready to Copy)',
+        wsAnswerTitle: 'Full Historicized Text (Answer Key)',
+        btnCopy: '📋 Copy',
+        diffHeading: 'Transformed Words & Orthographic Rules',
+        footerPowered: 'Lexicon & Rules:',
+        footerOffline: '100% offline client-side historicizer',
+        copied: 'Copied to clipboard!',
+        pasted: 'Pasted from clipboard!',
+        pasteErr: 'Press Ctrl/Cmd+V directly in the text box.',
+        noGapsMsg: 'No historical orthographic changes found. Enter Bulgarian text or enable silent final ers.',
+        wsHeaderAnswers: '--- ANSWER KEY ---',
+        wsHeaderClues: 'Fill in the gaps for period:',
+        wordsConverted: 'words transformed',
+        gapsCreated: 'gaps',
+        blscMatches: 'from BLSC'
+      }
+    };
+
+    const PRESETS = [
+      {
+        labelBg: '📰 Съвременен език', labelEn: '📰 Modern Essay',
+        text: 'Днес светът се променя бързо, но думите, книгите и българският език са жива памет. Всяка къща, всеки човек и всичките деца носят вяра, радост и надежда за бъдещето на България.'
+      },
+      {
+        labelBg: '🌾 Литературен откъс', labelEn: '🌾 Literary Prose',
+        text: 'Слънцето се беше спряло огнено в небесата. Никъде не се виждаше сянка, никъде не се чуваше глас на птичка. Всичко беше замряло под тежкия пек на юлския ден.'
+      },
+      {
+        labelBg: '💬 Ежедневно съобщение', labelEn: '💬 Everyday Chat',
+        text: 'Здравей, приятел! Днес след обяд ще вляза в старата библиотека пред реката, за да намеря две редки книги за историята на града. Вечерта ще пием топло мляко с пресен хляб у дома.'
+      },
+      {
+        labelBg: '🏛 Възрожденска реч', labelEn: '🏛 Civic Speech',
+        text: 'Само разумният и братският съюз между народите ще донесе истинска свобода, равенство и мир. Пред целия свят народът показа смелост, чест и любов към отечеството.'
+      },
+      {
+        labelBg: '📜 Паисий (модерен превод)', labelEn: '📜 Paisius (Modern)',
+        text: 'О, неразумни човече, защо се срамуваш да се наречеш българин и не четеш на своя роден език? Имали са българите царство и сила, славни царе и мъдри учители.'
+      }
+    ];
+
+    const PERIODS = [
+      {
+        id: 'ivanchev_1899_1945', span: '1899–1945',
+        nameBg: 'Иванчевски правопис', nameEn: 'Ivanchev Standard',
+        glyphs: 'ѣ · ѫ · -ъ / -ь'
+      },
+      {
+        id: 'drinov_1878_1899', span: '1878–1899',
+        nameBg: 'Дриновски правопис', nameEn: 'Drinov Transitional',
+        glyphs: 'ѣ · ѫ · ы · -ствува · -хѫ · -ъ / -ь'
+      },
+      {
+        id: 'revival_pre1878', span: '1860–1878',
+        nameBg: 'Възрожденски печат', nameEn: 'Pre-Liberation Revival',
+        glyphs: 'ѣ · ѫ · і · ы · -хѫ · -ъ / -ь'
+      },
+      {
+        id: 'early_revival', span: '1762–1820',
+        nameBg: 'Църковнославянски хибрид', nameEn: 'Early Revival (Paisius)',
+        glyphs: 'ѡ · ѹ · ѧ · ї · ы · ѣ · ѫ · -ъ / -ь'
+      }
+    ];
+
+    const GLYPHS = [
+      { char: 'ѣ', nameBg: 'Ят', nameEn: 'Yat', sound: 'я / е' },
+      { char: 'ѫ', nameBg: 'Голям юс', nameEn: 'Big Yus', sound: 'ъ / а' },
+      { char: 'ъ', nameBg: 'Ер голям', nameEn: 'Hard Er', sound: '∅' },
+      { char: 'ь', nameBg: 'Ер малък', nameEn: 'Soft Er', sound: '∅ / мек' },
+      { char: 'ѧ', nameBg: 'Малък юс', nameEn: 'Small Yus', sound: 'е / я' },
+      { char: 'ѡ', nameBg: 'Омега', nameEn: 'Omega', sound: 'о' },
+      { char: 'ѹ', nameBg: 'Ук', nameEn: 'Uk', sound: 'у' },
+      { char: 'і', nameBg: 'Десетично И', nameEn: 'Decimal I', sound: 'и' },
+      { char: 'ы', nameBg: 'Ери', nameEn: 'Yery', sound: 'и' }
+    ];
+
+    // ==================== 2. BLSC LEXICON & HISTORICIZER ENGINE ====================
+    const BLSC_LEXICON = JSON.parse(document.getElementById('blsc-lexicon-data').textContent);
+
+    const YAT_STEMS = [
+      [/^(не|до|по|у|про)?вяр(а|ата|вам|ваш|ва|ваме|вате|ват|вах|вал|на|но|ни)/i, m => m.replace(/вяр/i, 'вѣр')],
+      [/^(не|до|у|про)?вер(ен|ни|ния|ният|ните|ност|оят)/i, m => m.replace(/вер/i, 'вѣр')],
+      [/^(бял|бел)(а|о|и|ия|ият|ите|ота|ее)?$/i, m => m.replace(/б[яе]л/i, 'бѣл')],
+      [/^б(еше|ях|яха|яхме|яхте)$/i, m => m.replace(/^б[ея]/i, 'бѣ')],
+      [/^(бряг|брег)(а|ът|ове|овете)?$/i, m => m.replace(/бр[яе]г/i, 'брѣг')],
+      [/^(вятър|ветр)(а|ът|ове|овете|овит)?/i, m => m.replace(/в[яе]т/i, 'вѣт')],
+      [/^(век|веч)(а|ът|ове|овете|овен|овна|овно|овни|овните|ен|на|но|ни|ност)?$/i, m => m.replace(/^ве/i, 'вѣ')],
+      [/^(човек|човеч|човеш)/i, m => m.replace(/чове/i, 'човѣ')],
+      [/^(из|съ|по|предиз|неиз)?вест(и|та|ие|ия|ията|ник|ника|ници|ниците|ен|на|но|ни|ните)?$/i, m => m.replace(/вест/i, 'вѣст')],
+      [/^(в|из|с|на|про|при|от)?л[яе]з(а|е|ем|ете|ат|ох|оха|ъл|ла|ло|ли)/i, m => m.replace(/л[яе]з/i, 'лѣз')],
+      [/^(съ|на|по|без|едно|дълго|кратко)?врем(е|ето|ена|ената|енен|енна|енно|енни|енните)/i, m => m.replace(/врем/i, 'врѣм')],
+      [/^(голям|голем)(а|ата|о|ото|и|ия|ият|ите)?$/i, m => m.replace(/гол[яе]м/i, 'голѣм')],
+      [/^(гняв|гнев)(а|ът|ен|на|но|ни)?$/i, m => m.replace(/гн[яе]в/i, 'гнѣв')],
+      [/^(грях|грех|греш)(а|ът|ове|овете|ка|ки|ката|ките|ен|на|но|ни)?$/i, m => m.replace(/гр[яе]/i, 'грѣ')],
+      [/^(дело|дела|делата|дял|дяла|неделя|неделята|понеделник|отдел|раздел)/i, m => m.replace(/д[ея]л/i, 'дѣл')],
+      [/^(дете|детето|деца|децата|детск|детств)/i, m => m.replace(/^де/i, 'дѣ')],
+      [/^дяд(о|ото|овци)/i, m => m.replace(/^дяд/i, 'дѣд')],
+      [/^(на)?д[яе]с(ен|на|но|ни|ната|ното|ните)/i, m => m.replace(/д[яе]с/i, 'дѣс')],
+      [/^(пре|из|по|про|до)?жив[ея](я|е|еш|ем|ете|ят|еше|еха|л|ла|ло|ли)/i, m => m.replace(/жив[ея]/i, 'живѣ')],
+      [/^звезд(а|ата|и|ите|ен|на|но|ни)?$/i, m => m.replace(/^звезд/i, 'звѣзд')],
+      [/^(звяр|звер)(а|ът|ове|овете|ски|ска|ско)?$/i, m => m.replace(/^зв[яе]р/i, 'звѣр')],
+      [/^(по)?кол[яе]н(о|ото|а|е|ие|ия|ието|ията)/i, m => m.replace(/кол[яе]н/i, 'колѣн')],
+      [/^лек(ар|арят|ари|арите|арство|арства|ува|уват|уване|ение)/i, m => m.replace(/^лек/i, 'лѣк')],
+      [/^(на)?л[яе]в(а|ата|о|ото|и|ия|ият|ите)?$/i, m => m.replace(/л[яе]в/i, 'лѣв')],
+      [/^(лят|лет)(о|ото|ен|на|но|ни|ните|е)?$/i, m => m.replace(/^л[яе]т/i, 'лѣт')],
+      [/^(про|сто|хилядо|дълго|мало|пълно)?лет(та|ен|на|но|ни|ие|ия)?$/i, m => m.replace(/лет/i, 'лѣт')],
+      [/^(из|при|раз|на)?м[яе]р(а|ка|ката|ки|ките|ен|и|ят|ване)?$/i, m => m.replace(/м[яе]р/i, 'мѣр')],
+      [/^(про|из|за|об|от|с)?м[яе]н(а|ата|и|ите|я|яш|ят|ен|ена|ено|ени|яне)/i, m => m.replace(/м[яе]н/i, 'мѣн')],
+      [/^(в|за|на|по|пре)?м[яе]ст(о|ото|а|ата|ен|на|но|ни|ните|ност|ността|ник)?/i, m => m.replace(/м[яе]ст/i, 'мѣст')],
+      [/^мл[яе](ко|кото|чен|чна|чно|чни|кар)/i, m => m.replace(/^мл[яе]/i, 'млѣ')],
+      [/^мреж(а|ата|и|ите|ов)?$/i, m => m.replace(/^мреж/i, 'мрѣж')],
+      [/^(няк|нещ)(ой|оя|ое|ои|ак|ога|олко|ъде|о|ото|а|ата)$/i, m => m.replace(/^н[яе]/i, 'нѣ')],
+      [/^ням(а|ам|аш|аме|ате|ат|аше|аха|ал|ала|ало|али)?$/i, m => m.replace(/^ням/i, 'нѣм')],
+      [/^об[яе]д(а|ът|ва|ват|и)?$/i, m => m.replace(/^об[яе]д/i, 'обѣд')],
+      [/^пес(ен|ента|ни|ните)$/i, m => m.replace(/^пес/i, 'пѣс')],
+      [/^(пясъ|песъ)(к|ка|кът|чен|чна|чно|чни|чинка)/i, m => m.replace(/^п[яе]с/i, 'пѣс')],
+      [/^(на)?пред(и|ен|на|но|ни|ишен|ставител|седател|ложение|имство|аване|мет)?/i, m => m.replace(/пред/i, 'прѣд')],
+      [/^през$/i, () => 'прѣз'],
+      [/^(прес|пряс)(ен|на|но|ни|ния|ният|ните)$/i, m => m.replace(/^пр[ея]с/i, 'прѣс')],
+      [/^(на|из)?р[яе]д(ък|ка|ко|ки|ките|кост)?$/i, m => m.replace(/р[яе]д/i, 'рѣд')],
+      [/^рек(а|ата|и|ите|оха|ъл|ла|ло|ли|че)$/i, m => m.replace(/^рек/i, 'рѣк')],
+      [/^(раз)?реш(а|и|иш|им|ите|ат|их|иха|ил|ение|ението|ения|енията|ителен|ителна)?/i, m => m.replace(/реш/i, 'рѣш')],
+      [/^(про|о|раз|пре)?св[яе]т(а|ът|овен|овна|овно|овни|овните|лина|лината|лини|ъл|ла|ло|ли|лия|лите|и|ят|еше)?$/i, m => m.replace(/св[яе]т/i, 'свѣт')],
+      [/^север(а|ът|ен|на|но|ни|ната|ното|ните)?$/i, m => m.replace(/^север/i, 'сѣвер')],
+      [/^(съ|при|за|по|пре)?с[ея]д(на|нал|нали|ям|я|и|ят|еше|еха|и|ите|ател)?$/i, m => m.replace(/с[ея]д/i, 'сѣд')],
+      [/^сем(е|ето|ена|ената|ейство|ейството|ейства|еен|ейна|ейно|ейни)/i, m => m.replace(/^сем/i, 'сѣм')],
+      [/^с[яе]нк(а|ата|и|ите)$/i, m => m.replace(/^с[яе]нк/i, 'сѣнк')],
+      [/^(на|из|по|впо|пре)?след(а|ата|и|ите|ва|ват|ващ|ваща|ващо|ващи|ствие|ен|на|но|ни|ния|ният|ните|е)?/i, m => m.replace(/след/i, 'слѣд')],
+      [/^(о)?сл[яе]п(а|о|и|ия|ите|ее|я)?$/i, m => m.replace(/сл[яе]п/i, 'слѣп')],
+      [/^(смях|смех|смеш|смел)(а|ът|ове|ен|на|но|ни|ост|остта)?/i, m => m.replace(/^см[яе]/i, 'смѣ')],
+      [/^(сняг|снег|снеж)(а|ът|ове|ен|на|но|ни|инка|инки)?$/i, m => m.replace(/^сн[яе]/i, 'снѣ')],
+      [/^(у)?сп(ря|рял|ряла|ряло|рели|ре|ех|еха|ехи|ешен|ешна|ешно|ешни|я|ее|еят)/i, m => m.replace(/сп[яе]|спр[яе]/i, x => x.slice(0,-1)+'ѣ')],
+      [/^(по|съ)?ср[яе]д(а|ата|ен|на|но|ни|ните|ство|ства|ствата)?$/i, m => m.replace(/ср[яе]д/i, 'срѣд')],
+      [/^стен(а|ата|и|ите|ен|на|но|ни)?$/i, m => m.replace(/^стен/i, 'стѣн')],
+      [/^(из|раз|про)?стрел(а|ата|и|ите|я|ят|ба|ец)/i, m => m.replace(/стрел/i, 'стрѣл')],
+      [/^(на)?вс[яе]к(а|о|и|ой|ак|ога|ъде|иго)?$/i, m => m.replace(/вс[яе]к/i, 'всѣк')],
+      [/^(тял|тел)(о|ото|а|ата|есен|есна|есно|есни)?$/i, m => m.replace(/^т[яе]л/i, 'тѣл')],
+      [/^т[яе]с(ен|на|но|ни|ната|ното|ните)/i, m => m.replace(/^т[яе]с/i, 'тѣс')],
+      [/^(те|тях|тяхна|тяхно|тяхното|тяхната|техен|техни|техните|тези)$/i, m => m.replace(/^т[ея]/i, 'тѣ')],
+      [/^хл[яе]б(а|ът|ове|ен|на|но|ни|ар)?$/i, m => m.replace(/^хл[яе]б/i, 'хлѣб')],
+      [/^(раз|про)?цв[яе]т(а|ът|е|ето|я|ята|ен|на|но|ни|ните)?$/i, m => m.replace(/цв[яе]т/i, 'цвѣт')],
+      [/^(цял|цел)(а|ата|о|ото|и|ия|ият|ите|ост|остта|ува|увка)?$/i, m => m.replace(/^ц[яе]л/i, 'цѣл')],
+      [/^(о|пре|без)?цен(а|ата|и|ите|ен|на|но|ни|ност|ности|ка|ки)?$/i, m => m.replace(/цен/i, 'цѣн')],
+      [/^дв(е|ете|еста)$/i, m => m.replace(/^две/i, 'двѣ')],
+      [/^(ни|нѣ|всѣ)?къде$/i, m => m.replace(/е$/i, 'ѣ')]
+    ];
+
+    const YUS_STEMS = [
+      [/^са$/i, () => 'сѫ'],
+      [/^бъд(е|а|еш|ем|ете|ат|ещ|еща|ещо|ещи|еще|ещето)$/i, m => m.replace(/^бъд/i, 'бѫд')],
+      [/^въж(е|ето|а|ета)/i, m => m.replace(/^въж/i, 'вѫж')],
+      [/^вътр(е|ешен|ешна|ешно|ешни|ешния|ешният|ешните)/i, m => m.replace(/^вътр/i, 'вѫтр')],
+      [/^гъст(а|о|и|ота)?$/i, m => m.replace(/^гъст/i, 'гѫст')],
+      [/^дъб(а|ът|ове|ов|ова|ово|ови)?$/i, m => m.replace(/^дъб/i, 'дѫб')],
+      [/^зъб(а|ът|и|ите|ен|на|но|ни)?$/i, m => m.replace(/^зъб/i, 'зѫб')],
+      [/^(о)?кръг(а|ът|ове|ъл|ла|ло|ли|ен|на|но|ни)?$/i, m => m.replace(/кръг/i, 'крѫг')],
+      [/^(в)?къщ(а|ата|и|ите|ен|на|но|ни)?$/i, m => m.replace(/къщ/i, 'кѫщ')],
+      [/^(ни|нѣ|всѣ)?къд(е|ѣ)$/i, m => m.replace(/къд/i, 'кѫд')],
+      [/^къс(а|о|и|но|ен|на|ни)?$/i, m => m.replace(/^къс/i, 'кѫс')],
+      [/^кът(а|ът|че|чета)?$/i, m => m.replace(/^кът/i, 'кѫт')],
+      [/^мъд(ър|ра|ро|ри|рост|ростта|рец)/i, m => m.replace(/^мъд/i, 'мѫд')],
+      [/^мъж(а|ът|е|ете|ки|ка|ко|ество)?$/i, m => m.replace(/^мъж/i, 'мѫж')],
+      [/^мък(а|ата|и|ите)$/i, m => m.replace(/^мък/i, 'мѫк')],
+      [/^(въ)?оръж(ие|ието|ия|ията|ен|ена|ено|ени|ава)/i, m => m.replace(/оръж/i, 'орѫж')],
+      [/^(с|раз|из)?път(я|ят|и|ища|ищата|ник|ници|ува|уват|уване|ешествие)?$/i, m => m.replace(/път/i, 'пѫт')],
+      [/^(по|на|об)?рък(а|ата|опис|описи|овод|оводител|оводство)/i, m => m.replace(/рък/i, 'рѫк')],
+      [/^ръч(ен|на|но|ни|но)/i, m => m.replace(/^ръч/i, 'рѫч')],
+      [/^събот(а|ата|и|ен|на)/i, m => m.replace(/^събот/i, 'сѫбот')],
+      [/^(о|раз|при|под)?съд(а|ът|ба|бата|би|ия|ии|ебен|ебна|ебно|ебни|и|ят)?$/i, m => m.replace(/съд/i, 'сѫд')],
+      [/^(при|от)?същ(а|о|и|ия|ият|ите|ествува|ествуват|ество|ества|ност|ността|ствие)?$/i, m => m.replace(/същ/i, 'сѫщ')],
+      [/^тъг(а|ата|и|ува)/i, m => m.replace(/^тъг/i, 'тѫг')],
+      [/^(три|право|много)?ъгъл(а|ът|ник)?$/i, m => m.replace(/ъгъл/i, 'ѫгъл')]
+    ];
+
+    const SMALL_YUS = [
+      [/^език(а|ът|ци|ците)?$/i, m => m.replace(/^е/i, 'ѧ')],
+      [/^им(е|ето|ена)$/i, m => m.replace(/е$/i, 'ѧ')],
+      [/^врем(е|ето)$/i, m => m.replace(/е$/i, 'ѧ')],
+      [/^памет(та)?$/i, m => m.replace(/е/i, 'ѧ')],
+      [/^(пет|девет|десет)$/i, m => m.replace(/е(?!в)/i, 'ѧ')],
+      [/^ред(а|ът|ове)?$/i, m => m.replace(/^ре/i, 'рѧ')],
+      [/^чест(о|а|и)$/i, m => m.replace(/^че/i, 'чѧ')],
+      [/^клетв(а|ата|и)$/i, m => m.replace(/^кле/i, 'клѧ')]
+    ];
+
+    const SOFT_ER_EXACT = new Set([
+      'ден','огън','път','цар','крал','кон','сън','господар','лекар','секретар','комисар','библиотекар','календар',
+      'нощ','пролет','есен','песен','кръв','любов','мисъл','смърт','част','сол','цел','реч','мощ','помощ','свещ',
+      'памет','челяд','заповед','изповед','проповед','площ','жар','шир','длан','степ','твар','приятел','учител',
+      'писател','читател','строител','родител','жител','пет','шест','седем','осем','девет','десет','единадесет',
+      'дванадесет','тринадесет','четиринадесет','петнадесет','шестнадесет','седемнадесет','осемнадесет',
+      'деветнадесет','двадесет','тридесет','четиридесет','петдесет','шестдесет','седемдесет','осемдесет','деветдесет'
+    ]);
+    const HARD_OST_EXCEPT = new Set(['мост','пост','гост','рост','лост','тост','хвост','прост','гъст','гѫст','кръст','пръст']);
+    const VOWELS = 'аеиоуъюяѣѫѧѡѹіїыйь';
+    const CYR_WORD_RE = /[А-Яа-яЀ-ӿ]+/g;
+
+    function applyCase(orig, res) {
+      if (!orig) return res;
+      if (orig === orig.toUpperCase() && orig !== orig.toLowerCase()) return res.toUpperCase();
+      if (orig[0] === orig[0].toUpperCase() && orig[0] !== orig[0].toLowerCase()) return res[0].toUpperCase() + res.slice(1);
+      return res;
+    }
+
+    function historicizeWord(word, era) {
+      const low = word.toLowerCase();
+      // 1. Exact era BLSC match
+      if (BLSC_LEXICON.byEra[era] && BLSC_LEXICON.byEra[era][low]) {
+        const e = BLSC_LEXICON.byEra[era][low];
+        return { raw: applyCase(word, e.h), blsc: `${e.id} · ${e.y}`, rules: ['BLSC'] };
+      }
+      // 2. General pre-1945 BLSC match for post-1860 eras
+      if (era !== 'early_revival' && BLSC_LEXICON.pre1945[low]) {
+        const e = BLSC_LEXICON.pre1945[low];
+        let h = e.h;
+        if (era === 'ivanchev_1899_1945') h = h.replace(/ы/g, 'и').replace(/[ії]/g, 'и');
+        else if (era === 'revival_pre1878') h = h.replace(/и(?=[аеоуяюй])/g, 'і');
+        return { raw: applyCase(word, h), blsc: `${e.id} · ${e.y}`, rules: ['BLSC'] };
+      }
+
+      let w = low;
+      const rules = [];
+
+      if (era === 'early_revival') {
+        for (const [re, fn] of SMALL_YUS) {
+          if (re.test(w)) { w = fn(w); rules.push('ѧ'); break; }
+        }
+      }
+      for (const [re, fn] of YAT_STEMS) {
+        if (re.test(w)) { w = fn(w); rules.push('ѣ'); break; }
+      }
+      if (w.length >= 5 && /[ие]те$/.test(w)) {
+        w = w.replace(/те$/, 'тѣ');
+        rules.push('-тѣ');
+      }
+      for (const [re, fn] of YUS_STEMS) {
+        if (re.test(w)) { w = fn(w); rules.push('ѫ'); break; }
+      }
+
+      if (era === 'drinov_1878_1899' || era === 'revival_pre1878') {
+        if (/[кгх]итѣ$/.test(w)) { w = w.replace(/([кгх])итѣ$/, '$1ытѣ'); rules.push('ы'); }
+        if (w === 'сърце') { w = 'сърдце'; rules.push('рдц'); }
+        if (/ства(м|ш|ме|те|т)?$/.test(w) && w.length >= 6) { w = w.replace(/ства/, 'ствува'); rules.push('-ствува'); }
+        if (w.length >= 4 && /ха$/.test(w) && /(бѣха|имаха|казаха|видѣха|тръгнаха|живѣха|писаха|четоха)/.test(w)) {
+          w = w.replace(/ха$/, 'хѫ'); rules.push('-хѫ');
+        }
+      }
+      if (era === 'revival_pre1878') {
+        if (/и(?=[аеоуяюй])/.test(w)) { w = w.replace(/и(?=[аеоуяюй])/g, 'і'); rules.push('і'); }
+      }
+      if (era === 'early_revival') {
+        if (w === 'о') { w = 'ѡ'; rules.push('ѡ'); }
+        else if (/^о[тб]/.test(w) && w.length >= 4) { w = 'ѡ' + w.slice(1); rules.push('ѡ'); }
+        if (w.includes('у')) { w = w.replace(/у/g, 'ѹ'); rules.push('ѹ'); }
+        if (/и(?=[аеоуяюй])/.test(w)) { w = w.replace(/и(?=[аеоуяюй])/g, 'ї'); rules.push('ї'); }
+        if (/[кгх]и(тѣ)?$/.test(w)) { w = w.replace(/([кгх])и(тѣ)?$/, '$1ы$2'); rules.push('ы'); }
+      }
+
+      const last = w[w.length - 1];
+      if (last && !VOWELS.includes(last)) {
+        const isSoft = SOFT_ER_EXACT.has(low) ||
+          (/(ост|ест|ѣст)$/.test(w) && !HARD_OST_EXCEPT.has(low) && w.length >= 4) ||
+          (/тел$/.test(w) && w.length >= 5);
+        w += isSoft ? 'ь' : 'ъ';
+        rules.push(isSoft ? '-ь' : '-ъ');
+      }
+
+      return { raw: applyCase(word, w), blsc: null, rules };
+    }
+
+    // ==================== 3. STATE & SOUND ====================
+    let lang = 'bg';
+    let theme = 'dark';
+    let soundOn = true;
+    let selectedEra = 'ivanchev_1899_1945';
+    let density = 0.65;
+    let includeSilentEr = true;
+    let currentView = 'letters';
+    let gapStyle = 'letter_bracket';
+    let showModernClue = true;
+    let showWordSubClues = true;
+    let wordTypingMode = false;
+
+    let score = 0;
+    let attempts = 0;
+    let correctAttempts = 0;
+
+    // Parsed model for current text
+    let TOKENS = []; // { type: 'sep'|'word', modern, hist, changed, blsc, rules, letterGaps: [{charIdx, expected, displayChar}], wordGapId }
+    let LETTER_GAPS = []; // flat list of active letter gaps
+    let WORD_GAPS = [];   // flat list of active word gaps
+    let activeLetterGapIdx = 0;
+    let activeWordGapIdx = null;
+
+    let audioCtx = null;
+    function playTone(kind) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        if (kind === 'click') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
+          gain.gain.setValueAtTime(0.055, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now); osc.stop(now + 0.055);
+        } else if (kind === 'good') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.07);
+          osc.frequency.setValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now); osc.stop(now + 0.32);
+        } else {
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.16);
+          gain.gain.setValueAtTime(0.055, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.2);
+        }
+      } catch (_) {}
+    }
+
+    function t(key) { return I18N[lang][key] || key; }
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function updateHud() {
+      document.getElementById('hud-score').textContent = score;
+      const acc = attempts === 0 ? 100 : Math.round((correctAttempts / attempts) * 100);
+      document.getElementById('hud-acc').textContent = `${acc}%`;
+    }
+
+    // ==================== 4. PUZZLE GENERATION FROM USER TEXT ====================
+    function buildPuzzleFromText() {
+      const src = document.getElementById('source-input').value;
+      TOKENS = [];
+      let last = 0;
+      for (const m of src.matchAll(CYR_WORD_RE)) {
+        if (m.index > last) TOKENS.push({ type: 'sep', text: src.slice(last, m.index) });
+        const modern = m[0];
+        const res = historicizeWord(modern, selectedEra);
+        const changed = res.raw.toLowerCase() !== modern.toLowerCase();
+        TOKENS.push({
+          type: 'word',
+          modern,
+          hist: res.raw,
+          changed,
+          blsc: res.blsc,
+          rules: res.rules,
+          letterGaps: [],
+          wordGapId: null
+        });
+        last = m.index + modern.length;
+      }
+      if (last < src.length) TOKENS.push({ type: 'sep', text: src.slice(last) });
+
+      // Find all candidate letter gaps & word gaps
+      const candidateLetterGaps = [];
+      const candidateWordTokens = [];
+
+      TOKENS.forEach((tok, tokIdx) => {
+        if (tok.type !== 'word' || !tok.changed) return;
+        const h = tok.hist;
+        const wordSlots = [];
+        for (let ci = 0; ci < h.length; ci++) {
+          const ch = h[ci];
+          const low = ch.toLowerCase();
+          const isFinalEr = (ci === h.length - 1) && (low === 'ъ' || low === 'ь') && !/[ъьЪЬ]$/.test(tok.modern);
+          if ('ѣѫѧѡѹіы'.includes(low)) {
+            wordSlots.push({ tokIdx, charIdx: ci, expected: low, displayChar: ch, priority: 2 });
+          } else if (low === 'ї') {
+            wordSlots.push({ tokIdx, charIdx: ci, expected: 'і', displayChar: ch, priority: 2 });
+          } else if (isFinalEr && includeSilentEr) {
+            wordSlots.push({ tokIdx, charIdx: ci, expected: low, displayChar: ch, priority: 1 });
+          }
+        }
+        if (wordSlots.length > 0) {
+          wordSlots.forEach(s => candidateLetterGaps.push(s));
+          candidateWordTokens.push({ tokIdx, priority: wordSlots.some(s => s.priority === 2) ? 2 : 1 });
+        }
+      });
+
+      // Apply density selection deterministically while prioritizing iconic archaic letters (priority 2)
+      const selectByDensity = (items) => {
+        if (density >= 0.99 || items.length <= 3) return items;
+        const targetCount = Math.max(1, Math.round(items.length * density));
+        const high = items.filter(x => x.priority === 2);
+        const low = items.filter(x => x.priority === 1);
+        const chosen = [];
+        // Evenly sample from high first, then fill remaining from low
+        const pickEven = (arr, n) => {
+          if (n >= arr.length) return arr.slice();
+          const out = [];
+          const step = arr.length / n;
+          for (let i = 0; i < n; i++) out.push(arr[Math.floor(i * step)]);
+          return out;
+        };
+        if (high.length >= targetCount) {
+          chosen.push(...pickEven(high, targetCount));
+        } else {
+          chosen.push(...high);
+          chosen.push(...pickEven(low, targetCount - high.length));
+        }
+        const chosenSet = new Set(chosen);
+        return items.filter(x => chosenSet.has(x));
+      };
+
+      const selectedLetters = selectByDensity(candidateLetterGaps);
+      LETTER_GAPS = selectedLetters.map((g, gid) => ({
+        gid,
+        tokIdx: g.tokIdx,
+        charIdx: g.charIdx,
+        expected: g.expected,
+        displayChar: g.displayChar,
+        filled: null,
+        status: 'open' // open | solved | revealed
+      }));
+      LETTER_GAPS.forEach(g => TOKENS[g.tokIdx].letterGaps.push(g));
+
+      const selectedWords = selectByDensity(candidateWordTokens);
+      WORD_GAPS = selectedWords.map((w, wid) => {
+        TOKENS[w.tokIdx].wordGapId = wid;
+        return {
+          wid,
+          tokIdx: w.tokIdx,
+          status: 'open', // open | solved | revealed
+          choices: generateHistoricalDistractors(TOKENS[w.tokIdx].modern, TOKENS[w.tokIdx].hist)
+        };
+      });
+
+      activeLetterGapIdx = LETTER_GAPS.length ? 0 : -1;
+      activeWordGapIdx = WORD_GAPS.length ? 0 : null;
+
+      renderLiveStats();
+      renderLetterPuzzle();
+      renderWordPuzzle();
+      renderWorksheet();
+    }
+
+    function generateHistoricalDistractors(modern, hist) {
+      const set = new Set();
+      const add = (w) => {
+        if (!w || w.toLowerCase() === hist.toLowerCase()) return;
+        set.add(applyCase(hist, w.toLowerCase()));
+      };
+      const hl = hist.toLowerCase();
+      const ml = modern.toLowerCase();
+
+      // Modern spelling itself is a great distractor!
+      add(ml);
+      if (hl.includes('ѣ')) {
+        add(hl.replace(/ѣ/g, 'е'));
+        add(hl.replace(/ѣ/g, 'я'));
+        add(hl.replace(/ѣ/g, 'ѫ'));
+      }
+      if (hl.includes('ѫ')) {
+        add(hl.replace(/ѫ/g, 'ъ'));
+        add(hl.replace(/ѫ/g, 'ѣ'));
+        add(hl.replace(/ѫ/g, 'ѧ'));
+      }
+      if (hl.includes('ѧ')) { add(hl.replace(/ѧ/g, 'ѣ')); add(hl.replace(/ѧ/g, 'ѫ')); }
+      if (hl.includes('ѹ')) { add(hl.replace(/ѹ/g, 'у')); add(hl.replace(/ѹ/g, 'ѫ')); }
+      if (hl.includes('ѡ')) { add(hl.replace(/ѡ/g, 'о')); }
+      if (hl.includes('і')) { add(hl.replace(/і/g, 'и')); add(hl.replace(/і/g, 'ы')); }
+      if (hl.includes('ї')) { add(hl.replace(/ї/g, 'и')); add(hl.replace(/ї/g, 'ы')); }
+      if (hl.includes('ы')) { add(hl.replace(/ы/g, 'и')); add(hl.replace(/ы/g, 'і')); }
+      if (hl.endsWith('ъ')) { add(hl.slice(0, -1) + 'ь'); add(hl.slice(0, -1)); }
+      else if (hl.endsWith('ь')) { add(hl.slice(0, -1) + 'ъ'); add(hl.slice(0, -1)); }
+      else { add(hl + 'ъ'); }
+
+      const distractors = Array.from(set).slice(0, 3);
+      return shuffle([hist, ...distractors]);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderLiveStats() {
+      const changedWords = TOKENS.filter(x => x.type === 'word' && x.changed);
+      const blscCount = changedWords.filter(x => x.blsc).length;
+      document.getElementById('live-stats-chips').innerHTML = `
+        <span class="chip gold">${changedWords.length} ${t('wordsConverted')}</span>
+        <span class="chip">${LETTER_GAPS.length} ${t('gapsCreated')}</span>
+        <span class="chip emerald">BLSC ✓ ${blscCount} ${t('blscMatches')}</span>
+      `;
+    }
+
+    // ==================== 5. VIEW A: LETTER-GAP PUZZLE ====================
+    function renderLetterPuzzle() {
+      const box = document.getElementById('letter-passage');
+      const doneBanner = document.getElementById('letter-done');
+      const total = LETTER_GAPS.length;
+      const doneCount = LETTER_GAPS.filter(g => g.status !== 'open').length;
+
+      document.getElementById('letter-progress-bar').style.width = `${total ? Math.round((doneCount / total) * 100) : 0}%`;
+      if (currentView === 'letters') {
+        document.getElementById('active-progress-chip').textContent = `${doneCount} / ${total}`;
+      }
+
+      if (!total) {
+        box.innerHTML = `<span style="color:var(--muted); font-family:var(--font-sans); font-size:0.96rem;">${t('noGapsMsg')}</span>`;
+        document.getElementById('letter-modern-clue').textContent = '—';
+        document.getElementById('letter-rule-badge').style.display = 'none';
+        doneBanner.classList.remove('show');
+        renderLetterPalette(true);
+        return;
+      }
+
+      const activeGap = LETTER_GAPS[activeLetterGapIdx];
+      const activeTok = activeGap ? TOKENS[activeGap.tokIdx] : null;
+      document.getElementById('letter-modern-clue').textContent = activeTok
+        ? (showModernClue ? activeTok.modern : '• • • • •')
+        : '✓';
+      const rb = document.getElementById('letter-rule-badge');
+      if (activeTok && showModernClue) {
+        rb.style.display = 'inline-flex';
+        rb.textContent = activeTok.blsc ? `BLSC ${activeTok.blsc}` : activeTok.rules.join(' · ');
+      } else {
+        rb.style.display = 'none';
+      }
+
+      box.innerHTML = TOKENS.map((tok, tokIdx) => {
+        if (tok.type === 'sep') return escapeHtml(tok.text);
+        if (!tok.letterGaps.length) return escapeHtml(tok.hist);
+        const gapMap = new Map(tok.letterGaps.map(g => [g.charIdx, g]));
+        const isActiveWord = activeGap && activeGap.tokIdx === tokIdx;
+        let inner = '';
+        for (let ci = 0; ci < tok.hist.length; ci++) {
+          if (gapMap.has(ci)) {
+            const g = gapMap.get(ci);
+            const isUpper = g.displayChar === g.displayChar.toUpperCase() && g.displayChar !== g.displayChar.toLowerCase();
+            let shown = '?';
+            if (g.filled) shown = isUpper ? g.filled.toUpperCase() : g.filled;
+            let cls = 'letter-gap';
+            if (g.status === 'solved') cls += ' solved';
+            else if (g.status === 'revealed') cls += ' revealed';
+            else if (g.gid === activeLetterGapIdx) cls += ' active';
+            inner += `<span class="${cls}" data-gid="${g.gid}">${shown}</span>`;
+          } else {
+            inner += escapeHtml(tok.hist[ci]);
+          }
+        }
+        return `<span class="gap-word ${isActiveWord ? 'active-word' : ''}">${inner}</span>`;
+      }).join('');
+
+      box.querySelectorAll('.letter-gap').forEach(el => {
+        el.onclick = () => {
+          const gid = Number(el.dataset.gid);
+          if (LETTER_GAPS[gid].status !== 'open') return;
+          playTone('click');
+          activeLetterGapIdx = gid;
+          renderLetterPuzzle();
+        };
+      });
+
+      const allDone = doneCount === total;
+      doneBanner.classList.toggle('show', allDone);
+      if (allDone) {
+        const solvedClean = LETTER_GAPS.filter(g => g.status === 'solved').length;
+        document.getElementById('letter-done-sub').textContent = lang === 'bg'
+          ? `Самостоятелно решени: ${solvedClean} / ${total}`
+          : `Solved without reveal: ${solvedClean} / ${total}`;
+      }
+      renderLetterPalette(allDone);
+    }
+
+    function renderLetterPalette(disabled) {
+      const pal = document.getElementById('letter-palette');
+      pal.innerHTML = GLYPHS.map((g, i) => `
+        <button class="glyph-tile" data-char="${g.char}" ${disabled ? 'disabled' : ''}>
+          <span class="key-hint">${i + 1}</span>
+          <span class="big-char">${g.char}</span>
+          <span class="char-name">${lang === 'bg' ? g.nameBg : g.nameEn}</span>
+          <span class="char-val">${g.sound}</span>
+        </button>
+      `).join('');
+      pal.querySelectorAll('.glyph-tile').forEach(b => {
+        b.onclick = () => submitLetterChoice(b.dataset.char);
+      });
+    }
+
+    function submitLetterChoice(ch) {
+      const g = LETTER_GAPS[activeLetterGapIdx];
+      if (!g || g.status !== 'open') return;
+      attempts += 1;
+      if (ch === g.expected) {
+        correctAttempts += 1;
+        score += showModernClue ? 10 : 15;
+        g.filled = g.displayChar.toLowerCase();
+        g.status = 'solved';
+        playTone('good');
+        // Advance to next open gap
+        const nextOpen = LETTER_GAPS.findIndex((x, idx) => idx > activeLetterGapIdx && x.status === 'open');
+        const wrapOpen = LETTER_GAPS.findIndex(x => x.status === 'open');
+        activeLetterGapIdx = nextOpen !== -1 ? nextOpen : wrapOpen;
+        updateHud();
+        renderLetterPuzzle();
+      } else {
+        playTone('bad');
+        updateHud();
+        const el = document.querySelector(`.letter-gap[data-gid="${g.gid}"]`);
+        if (el) {
+          el.classList.add('wrong');
+          el.textContent = ch;
+          setTimeout(() => { el.classList.remove('wrong'); el.textContent = '?'; }, 380);
+        }
+      }
+    }
+
+    // ==================== 6. VIEW B: WORD-GAP CLOZE PUZZLE ====================
+    function renderWordPuzzle() {
+      const box = document.getElementById('word-passage');
+      const dock = document.getElementById('word-dock');
+      const doneBanner = document.getElementById('word-done');
+      const total = WORD_GAPS.length;
+      const doneCount = WORD_GAPS.filter(w => w.status !== 'open').length;
+
+      document.getElementById('word-progress-bar').style.width = `${total ? Math.round((doneCount / total) * 100) : 0}%`;
+      if (currentView === 'words') {
+        document.getElementById('active-progress-chip').textContent = `${doneCount} / ${total}`;
+      }
+
+      if (!total) {
+        box.innerHTML = `<span style="color:var(--muted); font-family:var(--font-sans); font-size:0.96rem;">${t('noGapsMsg')}</span>`;
+        dock.style.display = 'none';
+        doneBanner.classList.remove('show');
+        return;
+      }
+
+      box.innerHTML = TOKENS.map((tok) => {
+        if (tok.type === 'sep') return escapeHtml(tok.text);
+        if (tok.wordGapId === null) return escapeHtml(tok.hist);
+        const wg = WORD_GAPS[tok.wordGapId];
+        const isDone = wg.status !== 'open';
+        const isActive = activeWordGapIdx === wg.wid && !isDone;
+        const pillText = isDone ? tok.hist : '______';
+        return `<span class="word-blank ${isDone ? 'solved' : ''} ${isActive ? 'active' : ''}" data-wid="${wg.wid}">
+          <span class="word-blank-pill">${escapeHtml(pillText)}</span>
+          ${showWordSubClues && !isDone ? `<span class="word-blank-clue">${escapeHtml(tok.modern)}</span>` : ''}
+        </span>`;
+      }).join('');
+
+      box.querySelectorAll('.word-blank').forEach(el => {
+        el.onclick = () => {
+          const wid = Number(el.dataset.wid);
+          if (WORD_GAPS[wid].status !== 'open') return;
+          playTone('click');
+          activeWordGapIdx = wid;
+          renderWordPuzzle();
+        };
+      });
+
+      const allDone = doneCount === total;
+      doneBanner.classList.toggle('show', allDone);
+      if (allDone || activeWordGapIdx === null || WORD_GAPS[activeWordGapIdx].status !== 'open') {
+        dock.style.display = 'none';
+      } else {
+        openWordDock(WORD_GAPS[activeWordGapIdx]);
+      }
+    }
+
+    function openWordDock(wg) {
+      const tok = TOKENS[wg.tokIdx];
+      const dock = document.getElementById('word-dock');
+      dock.style.display = 'block';
+      document.getElementById('word-dock-modern').textContent = tok.modern;
+      document.getElementById('word-dock-provenance').textContent = tok.blsc ? `BLSC ${tok.blsc}` : tok.rules.join(' · ');
+
+      const choicesEl = document.getElementById('word-choices');
+      const typeRow = document.getElementById('word-type-row');
+      if (wordTypingMode) {
+        choicesEl.style.display = 'none';
+        typeRow.style.display = 'flex';
+        const inp = document.getElementById('word-type-input');
+        inp.value = '';
+        inp.focus();
+        document.getElementById('word-mini-keys').innerHTML = GLYPHS.map(g =>
+          `<button class="preset-btn" data-ins="${g.char}" style="font-family:var(--font-serif); font-size:1rem; padding:4px 9px;">${g.char}</button>`
+        ).join('');
+        document.querySelectorAll('#word-mini-keys [data-ins]').forEach(b => {
+          b.onclick = () => { inp.value += b.dataset.ins; inp.focus(); };
+        });
+      } else {
+        typeRow.style.display = 'none';
+        choicesEl.style.display = 'grid';
+        choicesEl.innerHTML = wg.choices.map(opt =>
+          `<button class="choice-btn" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`
+        ).join('');
+        choicesEl.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.onclick = () => checkWordAnswer(wg, btn.dataset.opt, btn);
+        });
+      }
+    }
+
+    function checkWordAnswer(wg, chosen, btnEl) {
+      const tok = TOKENS[wg.tokIdx];
+      attempts += 1;
+      const normEq = (s) => s.trim().toLowerCase().replace(/ї/g, 'і');
+      if (normEq(chosen) === normEq(tok.hist)) {
+        correctAttempts += 1;
+        score += wordTypingMode ? 25 : 15;
+        wg.status = 'solved';
+        if (btnEl) btnEl.classList.add('correct');
+        playTone('good');
+        const nextOpen = WORD_GAPS.findIndex((w, i) => i > wg.wid && w.status === 'open');
+        const wrapOpen = WORD_GAPS.findIndex(w => w.status === 'open');
+        activeWordGapIdx = nextOpen !== -1 ? nextOpen : (wrapOpen !== -1 ? wrapOpen : null);
+        updateHud();
+        setTimeout(renderWordPuzzle, 160);
+      } else {
+        playTone('bad');
+        if (btnEl) { btnEl.classList.add('wrong'); btnEl.disabled = true; }
+        updateHud();
+      }
+    }
+
+    // ==================== 7. VIEW C: COPY-PASTE WORKSHEET & DIFF ====================
+    function renderWorksheet() {
+      const includeClues = document.getElementById('chk-ws-clues').checked;
+      const includeAnswers = document.getElementById('chk-ws-answers').checked;
+      const periodObj = PERIODS.find(p => p.id === selectedEra);
+      const periodTitle = periodObj ? `${periodObj.span} · ${lang === 'bg' ? periodObj.nameBg : periodObj.nameEn}` : selectedEra;
+
+      const fullHist = TOKENS.map(tok => tok.type === 'sep' ? tok.text : tok.hist).join('');
+      const puzzleBody = TOKENS.map(tok => {
+        if (tok.type === 'sep') return tok.text;
+        if (gapStyle === 'word_blank') {
+          if (tok.wordGapId === null) return tok.hist;
+          return includeClues ? `_____ (${tok.modern})` : '_____';
+        }
+        if (!tok.letterGaps.length) return tok.hist;
+        const gSet = new Set(tok.letterGaps.map(g => g.charIdx));
+        const marker = gapStyle === 'letter_q' ? '( ? )' : '[ _ ]';
+        let out = '';
+        for (let i = 0; i < tok.hist.length; i++) out += gSet.has(i) ? marker : tok.hist[i];
+        return includeClues ? `${out} (${tok.modern})` : out;
+      }).join('');
+
+      let wsText = `${t('wsHeaderClues')} ${periodTitle}\n\n${puzzleBody}`;
+      if (includeAnswers) {
+        wsText += `\n\n${t('wsHeaderAnswers')}\n${fullHist}`;
+      }
+
+      document.getElementById('out-worksheet').value = wsText;
+      document.getElementById('out-historic').value = fullHist;
+
+      // Render Diff pills
+      const changed = TOKENS.filter(x => x.type === 'word' && x.changed);
+      const unique = [];
+      const seen = new Set();
+      for (const c of changed) {
+        const k = `${c.modern.toLowerCase()}=>${c.hist.toLowerCase()}`;
+        if (!seen.has(k)) { seen.add(k); unique.push(c); }
+      }
+      const blscHits = unique.filter(x => x.blsc).length;
+      document.getElementById('blsc-hit-chip').textContent = `BLSC ✓ ${blscHits} / ${unique.length}`;
+      document.getElementById('diff-list').innerHTML = unique.map(item => `
+        <span class="diff-pill ${item.blsc ? 'blsc-hit' : ''}">
+          <span class="old">${escapeHtml(item.modern)}</span>
+          <span>→</span>
+          <span class="hist">${escapeHtml(item.hist)}</span>
+          <span class="tag">${escapeHtml(item.blsc ? `BLSC ${item.blsc}` : item.rules.join(', '))}</span>
+        </span>
+      `).join('');
+    }
+
+    // ==================== 8. UI RENDERING & EVENTS ====================
+    function renderPresets() {
+      const row = document.getElementById('preset-row');
+      row.innerHTML = PRESETS.map((p, idx) =>
+        `<button class="preset-btn" data-preset="${idx}">${lang === 'bg' ? p.labelBg : p.labelEn}</button>`
+      ).join('');
+      row.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.onclick = () => {
+          playTone('click');
+          document.getElementById('source-input').value = PRESETS[Number(btn.dataset.preset)].text;
+          buildPuzzleFromText();
+        };
+      });
+    }
+
+    function renderPeriods() {
+      const grid = document.getElementById('period-grid');
+      grid.innerHTML = PERIODS.map(p => `
+        <button class="period-card ${selectedEra === p.id ? 'active' : ''}" data-era="${p.id}">
+          <div class="period-span">${p.span}</div>
+          <div class="period-name">${lang === 'bg' ? p.nameBg : p.nameEn}</div>
+          <div class="period-glyphs">${p.glyphs}</div>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.period-card').forEach(btn => {
+        btn.onclick = () => {
+          playTone('click');
+          selectedEra = btn.dataset.era;
+          renderPeriods();
+          buildPuzzleFromText();
+        };
+      });
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      document.getElementById('btn-lang').textContent = lang === 'bg' ? 'БГ / EN' : 'EN / БГ';
+      document.getElementById('btn-sound').textContent = soundOn ? '🔊' : '🔇';
+      document.getElementById('btn-theme').textContent = theme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('source-input').placeholder = lang === 'bg'
+        ? 'Постави тук произволен съвременен български текст...'
+        : 'Paste any modern Bulgarian text here...';
+      const lexCount = Object.keys(BLSC_LEXICON.pre1945 || {}).length;
+      document.getElementById('footer-lex-count').textContent = lang === 'bg'
+        ? `${lexCount} проверени BLSC двойки + правила за 4 епохи`
+        : `${lexCount} verified BLSC pairs + 4-era rule engine`;
+      renderPresets();
+      renderPeriods();
+      renderLiveStats();
+      renderLetterPuzzle();
+      renderWordPuzzle();
+      renderWorksheet();
+      if (currentView === 'copy') {
+        document.getElementById('active-progress-chip').textContent = `${LETTER_GAPS.length} ${t('gapsCreated')}`;
+      }
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === `view-${view}`));
+      if (view === 'letters') renderLetterPuzzle();
+      if (view === 'words') renderWordPuzzle();
+      if (view === 'copy') {
+        document.getElementById('active-progress-chip').textContent = `${LETTER_GAPS.length} ${t('gapsCreated')}`;
+        renderWorksheet();
+      }
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        playTone('good');
+        showToast(t('copied'));
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        showToast(t('copied'));
+      }
+    }
+
+    // Bind events
+    document.querySelectorAll('.mode-tab').forEach(b => {
+      b.onclick = () => { playTone('click'); switchView(b.dataset.view); };
+    });
+    document.getElementById('btn-lang').onclick = () => { lang = lang === 'bg' ? 'en' : 'bg'; applyI18n(); };
+    document.getElementById('btn-theme').onclick = () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('btn-theme').textContent = theme === 'dark' ? '☀️' : '🌙';
+    };
+    document.getElementById('btn-sound').onclick = () => {
+      soundOn = !soundOn;
+      document.getElementById('btn-sound').textContent = soundOn ? '🔊' : '🔇';
+    };
+
+    document.getElementById('btn-paste-clip').onclick = async () => {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) {
+          document.getElementById('source-input').value = txt;
+          buildPuzzleFromText();
+          showToast(t('pasted'));
+        }
+      } catch (_) { showToast(t('pasteErr')); }
+    };
+    document.getElementById('btn-clear-text').onclick = () => {
+      document.getElementById('source-input').value = '';
+      document.getElementById('source-input').focus();
+      buildPuzzleFromText();
+    };
+
+    let debounceTimer = null;
+    document.getElementById('source-input').addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(buildPuzzleFromText, 240);
+    });
+
+    document.querySelectorAll('[data-density]').forEach(btn => {
+      btn.onclick = () => {
+        playTone('click');
+        document.querySelectorAll('[data-density]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        density = Number(btn.dataset.density);
+        buildPuzzleFromText();
+      };
+    });
+    document.getElementById('chk-include-er').onchange = (e) => {
+      includeSilentEr = e.target.checked;
+      buildPuzzleFromText();
+    };
+    document.getElementById('btn-generate').onclick = () => {
+      playTone('good');
+      buildPuzzleFromText();
+    };
+
+    // Letter view controls
+    document.getElementById('btn-toggle-modern-clue').onclick = () => {
+      showModernClue = !showModernClue;
+      document.getElementById('btn-toggle-modern-clue').classList.toggle('active', showModernClue);
+      renderLetterPuzzle();
+    };
+    document.getElementById('btn-letter-hint').onclick = () => {
+      const g = LETTER_GAPS[activeLetterGapIdx];
+      if (!g || g.status !== 'open') return;
+      g.filled = g.displayChar.toLowerCase();
+      g.status = 'revealed';
+      const nextOpen = LETTER_GAPS.findIndex((x, idx) => idx > activeLetterGapIdx && x.status === 'open');
+      const wrapOpen = LETTER_GAPS.findIndex(x => x.status === 'open');
+      activeLetterGapIdx = nextOpen !== -1 ? nextOpen : wrapOpen;
+      renderLetterPuzzle();
+    };
+    document.getElementById('btn-letter-reveal-all').onclick = () => {
+      LETTER_GAPS.forEach(g => { if (g.status === 'open') { g.filled = g.displayChar.toLowerCase(); g.status = 'revealed'; } });
+      activeLetterGapIdx = -1;
+      renderLetterPuzzle();
+    };
+    document.getElementById('btn-letter-reset').onclick = () => {
+      LETTER_GAPS.forEach(g => { g.filled = null; g.status = 'open'; });
+      activeLetterGapIdx = LETTER_GAPS.length ? 0 : -1;
+      renderLetterPuzzle();
+    };
+    document.getElementById('btn-letter-restart').onclick = () => document.getElementById('btn-letter-reset').click();
+    document.getElementById('btn-letter-copy-result').onclick = () => copyText(document.getElementById('out-historic').value);
+
+    // Word view controls
+    document.getElementById('btn-word-clues').onclick = () => {
+      showWordSubClues = !showWordSubClues;
+      document.getElementById('btn-word-clues').classList.toggle('active', showWordSubClues);
+      renderWordPuzzle();
+    };
+    document.getElementById('btn-word-type-mode').onclick = () => {
+      wordTypingMode = !wordTypingMode;
+      document.getElementById('btn-word-type-mode').classList.toggle('active', wordTypingMode);
+      renderWordPuzzle();
+    };
+    document.getElementById('btn-word-type-check').onclick = () => {
+      if (activeWordGapIdx === null) return;
+      checkWordAnswer(WORD_GAPS[activeWordGapIdx], document.getElementById('word-type-input').value, null);
+    };
+    document.getElementById('word-type-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('btn-word-type-check').click();
+    });
+    document.getElementById('btn-word-reveal-all').onclick = () => {
+      WORD_GAPS.forEach(w => { if (w.status === 'open') w.status = 'revealed'; });
+      activeWordGapIdx = null;
+      renderWordPuzzle();
+    };
+    document.getElementById('btn-word-reset').onclick = () => {
+      WORD_GAPS.forEach(w => { w.status = 'open'; });
+      activeWordGapIdx = WORD_GAPS.length ? 0 : null;
+      renderWordPuzzle();
+    };
+    document.getElementById('btn-word-restart').onclick = () => document.getElementById('btn-word-reset').click();
+
+    // Copy-paste worksheet controls
+    document.querySelectorAll('[data-gapstyle]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-gapstyle]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        gapStyle = btn.dataset.gapstyle;
+        renderWorksheet();
+      };
+    });
+    document.getElementById('chk-ws-clues').onchange = renderWorksheet;
+    document.getElementById('chk-ws-answers').onchange = renderWorksheet;
+    document.getElementById('btn-copy-worksheet').onclick = () => copyText(document.getElementById('out-worksheet').value);
+    document.getElementById('btn-copy-historic').onclick = () => copyText(document.getElementById('out-historic').value);
+    document.getElementById('btn-download-txt').onclick = () => {
+      const blob = new Blob([document.getElementById('out-worksheet').value], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `blsc-orthography-worksheet-${selectedEra}.txt`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+
+    // Keyboard shortcuts 1–9 for Letter-Gap Mode
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      if (currentView === 'letters') {
+        const n = Number(e.key);
+        if (n >= 1 && n <= GLYPHS.length) submitLetterChoice(GLYPHS[n - 1].char);
+      }
+    });
+
+    // Init
+    document.getElementById('source-input').value = PRESETS[0].text;
+    applyI18n();
+    buildPuzzleFromText();
+  })();
+  </script>
+</body>
+</html>
