@@ -1180,8 +1180,14 @@
       transform: translateY(0);
     }
   </style>
+  <style id="xpy-exit-style">
+    #xpy-exit { display:none; background:rgba(0,0,0,.62); color:#f3ecdf; font:13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:8px 16px; }
+    #xpy-exit a { color:inherit; text-decoration:none; border-bottom:1px solid rgba(243,236,223,.35); }
+    #xpy-exit a:hover { border-bottom-color:currentColor; }
+  </style>
 </head>
 <body>
+  <div id="xpy-exit"><a href="XpyMku.html">← Хрумки · XpyMku</a></div>
   <div class="app">
     <header class="topbar">
       <div class="brand">
@@ -3258,5 +3264,13 @@
     loadEraPuzzle();
   })();
   </script>
+<script>
+  /* Exit link to the Хрумки page: shown only on the published site, hidden when the file is opened locally. */
+  (function () {
+    try {
+      if (/\.github\.io$/.test(location.hostname)) document.getElementById('xpy-exit').style.display = 'block';
+    } catch (e) {}
+  })();
+</script>
 </body>
 </html>
