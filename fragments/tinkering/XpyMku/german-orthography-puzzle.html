@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCHRIFTSCHATZ · Historisches Deutsch &amp; Dialekt-Puzzlespiel</title>
+  <style>
+    :root {
+      --bg: #101218;
+      --bg-grad: radial-gradient(circle at 16% 12%, rgba(218, 168, 72, 0.10), transparent 44%),
+                 radial-gradient(circle at 86% 16%, rgba(185, 65, 58, 0.09), transparent 40%),
+                 #101218;
+      --surface: #181b24;
+      --surface-2: #212532;
+      --surface-3: #2a2f40;
+      --border: #363d52;
+      --border-soft: #292e3f;
+      --text: #f3efe6;
+      --muted: #a9b1c6;
+      --faint: #788199;
+      --gold: #e0ad48;
+      --gold-soft: rgba(224, 173, 72, 0.16);
+      --gold-border: rgba(224, 173, 72, 0.44);
+      --crimson: #e05a47;
+      --crimson-soft: rgba(224, 90, 71, 0.16);
+      --emerald: #39b980;
+      --emerald-soft: rgba(57, 185, 128, 0.16);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.16);
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      --radius: 20px;
+      --font-serif: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Noto Serif', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4efe4;
+      --bg-grad: radial-gradient(circle at 14% 10%, rgba(168, 118, 28, 0.11), transparent 44%),
+                 radial-gradient(circle at 88% 15%, rgba(158, 42, 43, 0.07), transparent 42%),
+                 #f4efe4;
+      --surface: #fcfaf4;
+      --surface-2: #f3ece0;
+      --surface-3: #e9dfce;
+      --border: #d6c8b0;
+      --border-soft: #e4d8c4;
+      --text: #1e2028;
+      --muted: #5c6070;
+      --faint: #84889a;
+      --gold: #9d6812;
+      --gold-soft: rgba(157, 104, 18, 0.12);
+      --gold-border: rgba(157, 104, 18, 0.36);
+      --crimson: #b23227;
+      --crimson-soft: rgba(178, 50, 39, 0.12);
+      --emerald: #187a52;
+      --emerald-soft: rgba(24, 122, 82, 0.13);
+      --violet: #6b46c1;
+      --violet-soft: rgba(107, 70, 193, 0.12);
+      --cyan: #0369a1;
+      --cyan-soft: rgba(3, 105, 161, 0.12);
+      --shadow: 0 18px 44px rgba(36, 30, 22, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding: 18px 14px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      padding: 18px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(180deg, rgba(224, 173, 72, 0.06), transparent);
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+
+    .seal-emblem {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 15px;
+      background: linear-gradient(145deg, var(--gold-soft), var(--crimson-soft));
+      border: 1.5px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 29px;
+      font-weight: 700;
+      color: var(--gold);
+      user-select: none;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .brand-sub { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
+    .brand-sub a { color: var(--gold); text-decoration: none; border-bottom: 1px dashed var(--gold-border); }
+
+    .hud { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .hud-pill .val { font-family: var(--font-mono); color: var(--gold); }
+    .hud-pill.streak .val { color: var(--crimson); }
+    .hud-pill.seals .val { color: var(--emerald); }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { border-color: var(--gold-border); background: var(--surface-3); }
+    .icon-btn.active { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
+
+    /* Mode Navigation */
+    .mode-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 13px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .mode-tab:hover { background: var(--surface-3); color: var(--text); }
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--gold-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .tab-glyph {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+    .mode-tab.active .tab-glyph { background: var(--gold); color: #16120c; }
+
+    /* Stage */
+    .stage { padding: 22px 24px 28px; }
+    .mode-panel { display: none; animation: fadeUp 0.2s ease; }
+    .mode-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .filter-pill:hover { color: var(--text); border-color: var(--gold-border); }
+    .filter-pill.active { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
+
+    /* Folio Card */
+    .folio {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .folio::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 3px solid var(--gold-border);
+      pointer-events: none;
+      border-radius: var(--radius);
+    }
+
+    .folio-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .meta-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .chip.mono { font-family: var(--font-mono); }
+    .chip.gold { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); font-weight: 600; }
+    .chip.emerald { background: var(--emerald-soft); border-color: rgba(57,185,128,0.35); color: var(--emerald); font-weight: 600; }
+    .chip.crimson { background: var(--crimson-soft); border-color: rgba(224,90,71,0.35); color: var(--crimson); font-weight: 600; }
+    .chip.violet { background: var(--violet-soft); border-color: rgba(167,139,250,0.35); color: var(--violet); font-weight: 600; }
+    .chip.cyan { background: var(--cyan-soft); border-color: rgba(56,189,248,0.35); color: var(--cyan); font-weight: 600; }
+
+    .manuscript-quote {
+      font-family: var(--font-serif);
+      font-size: 1.44rem;
+      line-height: 1.72;
+      color: var(--text);
+      margin: 6px 0 18px;
+    }
+
+    /* Mode 1: Grapheme Slots & Palette */
+    .target-word-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      padding: 2px 9px 3px;
+      margin: 0 2px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-border);
+      font-weight: 700;
+    }
+
+    .glyph-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 36px;
+      margin: 0 4px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 2px dashed var(--gold);
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      vertical-align: baseline;
+      transition: all 0.14s ease;
+    }
+    .glyph-slot.correct { background: var(--emerald-soft); border: 2px solid var(--emerald); color: var(--emerald); }
+    .glyph-slot.wrong { background: var(--crimson-soft); border: 2px solid var(--crimson); color: var(--crimson); animation: shake 0.3s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-size: 0.9rem;
+    }
+
+    .modern-clue {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--emerald);
+      padding: 2px 10px;
+      border-radius: 8px;
+      background: var(--emerald-soft);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 760px) { .palette-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .glyph-tile {
+      appearance: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 8px 9px;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      transition: all 0.14s ease;
+    }
+    .glyph-tile:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--surface-3);
+      transform: translateY(-2px);
+    }
+    .glyph-tile:disabled { opacity: 0.5; cursor: default; }
+    .glyph-tile .key-hint { position: absolute; top: 6px; right: 8px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--faint); }
+    .glyph-tile .big-char { font-family: var(--font-serif); font-size: 1.62rem; font-weight: 700; color: var(--gold); line-height: 1.15; }
+    .glyph-tile .char-name { font-size: 0.74rem; font-weight: 600; color: var(--muted); text-align: center; }
+    .glyph-tile .char-val { font-family: var(--font-mono); font-size: 0.67rem; color: var(--faint); }
+
+    /* Feedback */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: none;
+    }
+    .feedback-box.show { display: block; animation: fadeUp 0.2s ease; }
+    .feedback-box.good { border-color: rgba(57,185,128,0.5); background: linear-gradient(90deg, var(--emerald-soft), var(--surface) 45%); }
+    .feedback-box.bad { border-color: rgba(224,90,71,0.5); background: linear-gradient(90deg, var(--crimson-soft), var(--surface) 45%); }
+
+    .feedback-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .feedback-title { font-weight: 700; font-size: 1rem; }
+    .feedback-box.good .feedback-title { color: var(--emerald); }
+    .feedback-box.bad .feedback-title { color: var(--crimson); }
+    .feedback-rule { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+    .pair-compare {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .pair-compare .old { color: var(--gold); font-weight: 700; }
+    .pair-compare .new { color: var(--emerald); font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--text);
+      padding: 10px 17px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.14s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--gold-border); transform: translateY(-1px); }
+    .btn.primary { background: var(--gold); border-color: var(--gold); color: #16110a; }
+    .btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .actions-row { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+    /* Mode 2: Reform Modernizer */
+    .modernize-passage { font-family: var(--font-serif); font-size: 1.34rem; line-height: 2.02; margin: 10px 0 16px; }
+    .word-tok {
+      display: inline-block;
+      padding: 1px 6px;
+      margin: 2px 1px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.14s ease;
+    }
+    .word-tok:hover { background: var(--surface-3); }
+    .word-tok.needs-fix.guided { background: var(--gold-soft); border-color: var(--gold-border); }
+    .word-tok.selected { background: var(--crimson-soft) !important; border-color: var(--crimson) !important; }
+    .word-tok.fixed { background: var(--emerald-soft); border-color: rgba(57,185,128,0.42); color: var(--emerald); cursor: default; }
+
+    .progress-bar-wrap { width: 100%; height: 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border-soft); overflow: hidden; margin: 8px 0 14px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--emerald)); width: 0%; transition: width 0.25s ease; }
+
+    .modernize-dock { padding: 15px 18px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--gold-border); margin-top: 10px; }
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 9px; margin-top: 11px; }
+    .choice-btn {
+      appearance: none;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--surface-3); }
+    .choice-btn.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .choice-btn.wrong { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
+
+    .text-input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--gold); }
+
+    /* Mode 3: Era Sleuth */
+    .xray-th { background: var(--gold-soft); color: var(--gold); border-radius: 4px; padding: 0 2px; font-weight: 700; }
+    .xray-ss { background: var(--crimson-soft); color: var(--crimson); border-radius: 4px; padding: 0 2px; font-weight: 700; }
+    .xray-mhd { background: var(--violet-soft); color: var(--violet); border-radius: 4px; padding: 0 2px; font-weight: 700; }
+    .xray-fnhd { background: var(--cyan-soft); color: var(--cyan); border-radius: 4px; padding: 0 2px; font-weight: 700; }
+
+    .era-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin: 14px 0 16px; }
+    .era-card {
+      appearance: none;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .era-card:hover:not(:disabled) { border-color: var(--gold-border); background: var(--surface-3); }
+    .era-card.selected { border-color: var(--gold); background: var(--gold-soft); }
+    .era-card.correct { border-color: var(--emerald); background: var(--emerald-soft); }
+    .era-card.wrong { border-color: var(--crimson); background: var(--crimson-soft); }
+    .era-span { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--gold); }
+    .era-name { font-weight: 700; font-size: 0.93rem; margin: 3px 0; }
+    .era-clue { font-size: 0.79rem; color: var(--muted); }
+
+    .timeline-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; }
+    .timeline-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.88rem; }
+    .year-readout { font-family: var(--font-mono); font-size: 1.24rem; font-weight: 800; color: var(--gold); }
+    .timeline-slider { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .timeline-ticks { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--faint); }
+
+    /* Mode 4: Dialect Compass + Interactive D-A-CH Map */
+    .dialect-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .dialect-layout { grid-template-columns: 1fr; } }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dach-svg { width: 100%; max-width: 440px; height: auto; display: block; }
+    .map-region {
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .map-region path, .map-region rect {
+      fill: var(--surface-2);
+      stroke: var(--border);
+      stroke-width: 1.6;
+      transition: all 0.16s ease;
+    }
+    .map-region:hover path, .map-region:hover rect {
+      fill: var(--gold-soft);
+      stroke: var(--gold);
+    }
+    .map-region.correct path, .map-region.correct rect {
+      fill: var(--emerald-soft);
+      stroke: var(--emerald);
+      stroke-width: 2.4;
+    }
+    .map-region.wrong path, .map-region.wrong rect {
+      fill: var(--crimson-soft);
+      stroke: var(--crimson);
+      stroke-width: 2.2;
+    }
+    .map-label {
+      fill: var(--text);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: none;
+      text-anchor: middle;
+    }
+    .map-sub {
+      fill: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      pointer-events: none;
+      text-anchor: middle;
+    }
+
+    .region-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .region-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .region-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--surface-3); }
+    .region-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+    .region-btn.wrong { border-color: var(--crimson); background: var(--crimson-soft); color: var(--crimson); }
+    .region-btn strong { display: block; font-size: 0.9rem; }
+    .region-btn span { font-size: 0.76rem; color: var(--muted); }
+
+    /* Match Board (Regional Brötchen-Bingo) */
+    .match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .match-col { display: flex; flex-direction: column; gap: 9px; }
+    .col-heading { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--muted); }
+    .match-tile {
+      appearance: none;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+    .match-tile:hover:not(:disabled) { border-color: var(--gold-border); background: var(--surface-3); }
+    .match-tile.selected { border-color: var(--gold); background: var(--gold-soft); }
+    .match-tile.matched { border-color: rgba(57,185,128,0.42); background: var(--emerald-soft); color: var(--emerald); opacity: 0.8; cursor: default; }
+    .match-tile.wrong { border-color: var(--crimson); background: var(--crimson-soft); animation: shake 0.3s ease; }
+
+    /* Codex & Parallel Corpus */
+    .codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 13px; }
+    .codex-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 15px; padding: 15px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .codex-card.unlocked { border-color: var(--gold-border); }
+    .codex-top { display: flex; align-items: center; gap: 12px; }
+    .codex-char {
+      min-width: 54px; height: 50px; padding: 0 8px; border-radius: 12px;
+      background: var(--surface); border: 1.5px solid var(--gold-border);
+      display: grid; place-items: center; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--gold); flex-shrink: 0;
+    }
+    .codex-desc { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    .codex-examples { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .reader-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .corpus-select {
+      flex: 1; min-width: 260px; padding: 10px 13px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.9rem; font-weight: 600;
+    }
+    .parallel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    @media (max-width: 780px) { .parallel-grid { grid-template-columns: 1fr; } .topbar, .mode-nav, .stage { padding-left: 14px; padding-right: 14px; } }
+    .text-pane { background: var(--surface-2); border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; }
+    .pane-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--border-soft); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .pane-body { font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.78; }
+    .diff-old { background: var(--crimson-soft); color: var(--crimson); border-radius: 4px; padding: 0 3px; }
+    .diff-new { background: var(--emerald-soft); color: var(--emerald); border-radius: 4px; padding: 0 3px; }
+
+    .footer-note {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .footer-note a { color: var(--gold); text-decoration: none; }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; background: var(--surface-3);
+      border: 1.5px solid var(--gold-border); color: var(--text); padding: 11px 16px;
+      border-radius: 13px; box-shadow: var(--shadow); font-size: 0.88rem; font-weight: 600;
+      z-index: 999; opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+  <style id="xpy-exit-style">
+    #xpy-exit { display:none; background:rgba(0,0,0,.62); color:#f3ecdf; font:13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:8px 16px; }
+    #xpy-exit a { color:inherit; text-decoration:none; border-bottom:1px solid rgba(243,236,223,.35); }
+    #xpy-exit a:hover { border-bottom-color:currentColor; }
+  </style>
+</head>
+<body>
+  <div id="xpy-exit"><a href="XpyMku.html">← Хрумки · XpyMku</a></div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal-emblem" title="Eszett &amp; Historisches Deutsch">ß</div>
+        <div class="brand-text">
+          <h1>
+            <span data-i18n="appTitle">SCHRIFTSCHATZ · Deutsch-Puzzlespiel</span>
+            <span class="brand-badge">814–1996 · DDD / DTA / AdA</span>
+          </h1>
+          <p class="brand-sub">
+            <span data-i18n="appSub">Historische Epochen, Rechtschreibreformen &amp; Dialekte nach</span>
+            <a href="https://www.deutschdiachrondigital.de/" target="_blank" rel="noopener">DDD</a> ·
+            <a href="https://www.deutschestextarchiv.de/" target="_blank" rel="noopener">DTA</a> ·
+            <a href="https://www.atlas-alltagssprache.de/" target="_blank" rel="noopener">AdA / Wenker</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-pill">
+          <span>★</span>
+          <span data-i18n="hudScore">Punkte</span>:
+          <span class="val" id="hud-score">0</span>
+        </div>
+        <div class="hud-pill streak">
+          <span>🔥</span>
+          <span class="val" id="hud-streak">0</span>
+        </div>
+        <div class="hud-pill seals">
+          <span>⚜</span>
+          <span id="hud-rank" style="color:var(--text)">Schreiberling</span>
+          <span class="val" id="hud-seals">0/10</span>
+        </div>
+        <button class="icon-btn" id="btn-sound" title="Sound">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Theme">☀️</button>
+        <button class="icon-btn active" id="btn-lang" title="DE / EN">DE / EN</button>
+      </div>
+    </header>
+
+    <nav class="mode-nav" role="tablist">
+      <button class="mode-tab active" data-mode="glyph" role="tab">
+        <span class="tab-glyph">th</span>
+        <span data-i18n="tabGlyph">Buchstaben-Detektiv</span>
+      </button>
+      <button class="mode-tab" data-mode="modernize" role="tab">
+        <span class="tab-glyph">✎</span>
+        <span data-i18n="tabModernize">Rechtschreibreform</span>
+      </button>
+      <button class="mode-tab" data-mode="era" role="tab">
+        <span class="tab-glyph">⏳</span>
+        <span data-i18n="tabEra">Zeitreise-Detektiv</span>
+      </button>
+      <button class="mode-tab" data-mode="dialect" role="tab">
+        <span class="tab-glyph">🗺</span>
+        <span data-i18n="tabDialect">Dialekt-Kompass</span>
+      </button>
+      <button class="mode-tab" data-mode="codex" role="tab">
+        <span class="tab-glyph">📜</span>
+        <span data-i18n="tabCodex">Kodex &amp; Korpus</span>
+      </button>
+    </nav>
+
+    <main class="stage">
+      <!-- MODE 1: HISTORIC GRAPHEME SLEUTH -->
+      <section class="mode-panel active" id="panel-glyph">
+        <div class="subbar">
+          <div class="pill-group" id="glyph-filters">
+            <button class="filter-pill active" data-filter="all" data-i18n="fltAll">Alle Epochen</button>
+            <button class="filter-pill" data-filter="nhd_pre1901" data-i18n="fltPre1901">Vor 1901 (th, C)</button>
+            <button class="filter-pill" data-filter="nhd_pre1996" data-i18n="fltPre1996">Vor 1996 (ß, ph)</button>
+            <button class="filter-pill" data-filter="fnhd" data-i18n="fltFnhd">Frühnhd. (v, ey, ff)</button>
+            <button class="filter-pill" data-filter="mhd" data-i18n="fltMhd">Mhd. &amp; Ahd. (î, æ, z)</button>
+          </div>
+          <div class="pill-group">
+            <button class="icon-btn active" id="btn-glyph-clue">💡 <span data-i18n="toggleModernHint">Heutiges Wort</span></button>
+            <span class="chip mono" id="glyph-counter">1 / 63</span>
+          </div>
+        </div>
+
+        <div class="folio">
+          <div class="folio-meta">
+            <div class="meta-chips" id="glyph-meta-chips"></div>
+            <span class="chip" id="glyph-difficulty-badge"></span>
+          </div>
+
+          <div class="manuscript-quote" id="glyph-sentence"></div>
+
+          <div class="hint-bar">
+            <span style="color:var(--muted)" data-i18n="modernFormLabel">Heutige Schreibweise:</span>
+            <span class="modern-clue" id="glyph-modern-word"></span>
+            <span style="margin-left:auto; font-size:0.8rem; color:var(--faint)" data-i18n="glyphKeys">Wähle das historische Zeichen (Tasten 1–9, 0)</span>
+          </div>
+
+          <div class="palette-grid" id="glyph-palette"></div>
+
+          <div class="feedback-box" id="glyph-feedback">
+            <div class="feedback-head">
+              <div class="feedback-title" id="glyph-fb-title"></div>
+              <div class="pair-compare" id="glyph-fb-pair"></div>
+            </div>
+            <p class="feedback-rule" id="glyph-fb-rule"></p>
+          </div>
+
+          <div class="actions-row">
+            <div class="pill-group">
+              <button class="btn" id="btn-glyph-reveal" data-i18n="btnReveal">Lösung zeigen</button>
+              <button class="btn" id="btn-glyph-open-doc" data-i18n="btnOpenInCodex">Text im Korpus lesen</button>
+            </div>
+            <button class="btn primary" id="btn-glyph-next" data-i18n="btnNext">Nächstes Rätsel →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 2: REFORM MODERNIZER -->
+      <section class="mode-panel" id="panel-modernize">
+        <div class="subbar">
+          <div class="pill-group">
+            <button class="filter-pill active" id="btn-mod-guided" data-i18n="modGuided">Geführt (markiert)</button>
+            <button class="filter-pill" id="btn-mod-expert" data-i18n="modExpert">Experte (selbst finden)</button>
+            <button class="filter-pill" id="btn-mod-type" data-i18n="modType">Tippen</button>
+          </div>
+          <div class="pill-group">
+            <span class="chip emerald" id="mod-progress-label">0 / 0</span>
+            <span class="chip crimson" id="mod-mistakes-label">0</span>
+          </div>
+        </div>
+
+        <div class="folio">
+          <div class="folio-meta">
+            <div class="meta-chips" id="mod-meta-chips"></div>
+            <span class="chip" data-i18n="modHint">Klicke ein altes Wort an, um es zu modernisieren</span>
+          </div>
+
+          <div class="progress-bar-wrap"><div class="progress-fill" id="mod-progress-bar"></div></div>
+
+          <div class="modernize-passage" id="mod-passage"></div>
+
+          <div class="modernize-dock" id="mod-dock" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <span style="color:var(--muted); font-size:0.84rem;" data-i18n="modChooseFor">Wähle die heutige Schreibweise für:</span>
+                <strong id="mod-selected-raw" style="font-family:var(--font-serif); font-size:1.26rem; color:var(--gold); margin-left:6px;"></strong>
+              </div>
+              <span class="chip mono" id="mod-rule-tag"></span>
+            </div>
+            <div class="choice-grid" id="mod-choices"></div>
+            <div id="mod-type-wrap" style="display:none; gap:10px; margin-top:10px; flex-wrap:wrap;">
+              <input type="text" class="text-input" id="mod-type-input" autocomplete="off" spellcheck="false" />
+              <button class="btn primary" id="btn-mod-type-submit" data-i18n="btnCheck">Prüfen</button>
+            </div>
+          </div>
+
+          <div class="feedback-box" id="mod-feedback">
+            <div class="feedback-head">
+              <div class="feedback-title" id="mod-fb-title"></div>
+              <span class="chip emerald" id="mod-fb-xp"></span>
+            </div>
+            <p class="feedback-rule" id="mod-fb-summary"></p>
+          </div>
+
+          <div class="actions-row">
+            <button class="btn" id="btn-mod-solve-all" data-i18n="btnSolveAll">Alle lösen</button>
+            <button class="btn primary" id="btn-mod-next" data-i18n="btnNextPassage">Nächster Text →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 3: ERA & YEAR SLEUTH -->
+      <section class="mode-panel" id="panel-era">
+        <div class="subbar">
+          <div class="pill-group">
+            <button class="icon-btn" id="btn-era-xray">🔍 <span data-i18n="btnXray">Sprach-Röntgen</span></button>
+            <div class="pill-group" id="era-census-chips"></div>
+          </div>
+          <span class="chip mono" id="era-counter">1 / 14</span>
+        </div>
+
+        <div class="folio">
+          <div class="folio-meta">
+            <span class="chip gold" data-i18n="eraPrompt">Bestimme die historische Epoche und das ungefähre Entstehungsjahr</span>
+            <span class="chip mono" id="era-hidden-id">KORPUS · ???</span>
+          </div>
+
+          <div class="manuscript-quote" id="era-excerpt"></div>
+
+          <div class="era-grid" id="era-options"></div>
+
+          <div class="timeline-box">
+            <div class="timeline-head">
+              <span style="font-weight:700;" data-i18n="eraTimelineLabel">Geschätztes Entstehungs- / Druckjahr:</span>
+              <span class="year-readout" id="era-year-val">1812</span>
+            </div>
+            <input type="range" class="timeline-slider" id="era-year-slider" min="800" max="1996" value="1812" step="1" />
+            <div class="timeline-ticks">
+              <span>814 Ahd.</span>
+              <span>1200 Mhd.</span>
+              <span>1522 Luther</span>
+              <span>1812 Grimm</span>
+              <span>1901</span>
+              <span>1996</span>
+            </div>
+          </div>
+
+          <div class="feedback-box" id="era-feedback">
+            <div class="feedback-head">
+              <div class="feedback-title" id="era-fb-title"></div>
+              <span class="chip gold" id="era-fb-points"></span>
+            </div>
+            <p class="feedback-rule" id="era-fb-details"></p>
+          </div>
+
+          <div class="actions-row">
+            <button class="btn primary" id="btn-era-submit" data-i18n="btnSubmitGuess">Diagnose prüfen</button>
+            <button class="btn primary" id="btn-era-next" style="display:none;" data-i18n="btnNextExcerpt">Nächste Quelle →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 4: DIALEKT-KOMPASS (REGIONAL DIALECTS + BRÖTCHEN-BINGO) -->
+      <section class="mode-panel" id="panel-dialect">
+        <div class="subbar">
+          <div class="pill-group">
+            <button class="filter-pill active" data-dtab="quiz" data-i18n="dtabQuiz">🗺 Welcher Dialekt? (D-A-CH Karte)</button>
+            <button class="filter-pill" data-dtab="bingo" data-i18n="dtabBingo">🥨 Brötchen-Bingo (Regional-Match)</button>
+          </div>
+          <span class="chip mono" id="dialect-counter">1 / 15</span>
+        </div>
+
+        <!-- 4A: Interactive Dialect Map Quiz -->
+        <div id="dialect-quiz-view" class="folio">
+          <div class="folio-meta">
+            <span class="chip gold" data-i18n="dialectPrompt">Klicke auf die Karte oder eine Region: Wo spricht man so?</span>
+            <span class="chip" id="dialect-source-chip">Wenker / AdA</span>
+          </div>
+
+          <div class="manuscript-quote" id="dialect-quote" style="margin-bottom:14px;"></div>
+
+          <div class="dialect-layout">
+            <div class="map-card">
+              <svg class="dach-svg" viewBox="0 0 420 430" id="dach-map" aria-label="D-A-CH Dialect Map">
+                <!-- Background subtle frame -->
+                <rect x="6" y="6" width="408" height="418" rx="18" fill="none" stroke="var(--border-soft)" stroke-width="1"/>
+                <!-- Plattdeutsch (North) -->
+                <g class="map-region" data-region="plattdeutsch">
+                  <path d="M 78,24 L 308,24 L 322,92 L 222,102 L 176,118 L 68,112 Z" />
+                  <text class="map-label" x="184" y="66">Plattdeutsch</text>
+                  <text class="map-sub" x="184" y="81">Moin · Dat · Appel</text>
+                </g>
+                <!-- Berlinerisch (Northeast) -->
+                <g class="map-region" data-region="berlinisch">
+                  <path d="M 222,102 L 348,90 L 364,174 L 244,174 L 216,136 Z" />
+                  <text class="map-label" x="292" y="134">Berlinerisch</text>
+                  <text class="map-sub" x="292" y="149">Ick · Det · Schrippe</text>
+                </g>
+                <!-- Kölsch / Rheinisch (West) -->
+                <g class="map-region" data-region="koelsch">
+                  <path d="M 46,126 L 176,126 L 194,230 L 66,244 L 40,185 Z" />
+                  <text class="map-label" x="116" y="184">Kölsch / Rhein.</text>
+                  <text class="map-sub" x="116" y="199">Et · Wat · Joot</text>
+                </g>
+                <!-- Sächsisch (East-Central) -->
+                <g class="map-region" data-region="saechsisch">
+                  <path d="M 186,174 L 352,174 L 336,244 L 204,244 Z" />
+                  <text class="map-label" x="268" y="210">Sächsisch</text>
+                  <text class="map-sub" x="268" y="225">Nu · Gugge · Bemme</text>
+                </g>
+                <!-- Schwäbisch (Southwest) -->
+                <g class="map-region" data-region="schwaebisch">
+                  <path d="M 68,244 L 196,238 L 194,334 L 84,332 Z" />
+                  <text class="map-label" x="134" y="286">Schwäbisch</text>
+                  <text class="map-sub" x="134" y="301">-le · Isch · Weckle</text>
+                </g>
+                <!-- Bairisch (Southeast DE) -->
+                <g class="map-region" data-region="bairisch">
+                  <path d="M 196,244 L 328,244 L 306,338 L 194,334 Z" />
+                  <text class="map-label" x="258" y="290">Bairisch</text>
+                  <text class="map-sub" x="258" y="305">I hob · Semmel · Servus</text>
+                </g>
+                <!-- Schweizerdeutsch (SW Alpine) -->
+                <g class="map-region" data-region="schweizerdeutsch">
+                  <path d="M 64,338 L 198,338 L 188,406 L 56,396 Z" />
+                  <text class="map-label" x="126" y="372">Schweizerdeutsch</text>
+                  <text class="map-sub" x="126" y="387">Grüezi · -li · Gipfeli</text>
+                </g>
+                <!-- Österreichisch (SE Alpine) -->
+                <g class="map-region" data-region="oesterreichisch">
+                  <path d="M 204,338 L 382,324 L 372,404 L 200,404 Z" />
+                  <text class="map-label" x="292" y="368">Österreichisch</text>
+                  <text class="map-sub" x="292" y="383">Paradeiser · Leiwand</text>
+                </g>
+                <!-- Benrather Linie Isogloss (rendered cleanly on top with pill label) -->
+                <path d="M 48,120 Q 155,112 218,126 T 366,174" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="5,4" opacity="0.82" pointer-events="none" />
+                <rect x="82" y="102" width="188" height="17" rx="8" fill="var(--surface)" stroke="var(--gold-border)" stroke-width="1" pointer-events="none" />
+                <text x="176" y="113.5" fill="var(--gold)" font-size="8.5" font-family="ui-monospace, monospace" font-weight="700" text-anchor="middle" pointer-events="none">Benrather Linie (maken / machen)</text>
+              </svg>
+            </div>
+
+            <div>
+              <div class="region-btn-grid" id="dialect-region-btns"></div>
+
+              <div class="feedback-box" id="dialect-feedback">
+                <div class="feedback-head">
+                  <div class="feedback-title" id="dialect-fb-title"></div>
+                </div>
+                <p style="margin:4px 0; font-family:var(--font-serif); font-size:1.05rem; color:var(--text);">
+                  <strong style="color:var(--emerald);">Hochdeutsch:</strong>
+                  <span id="dialect-fb-std"></span>
+                </p>
+                <p class="feedback-rule" id="dialect-fb-clue"></p>
+              </div>
+
+              <div class="actions-row">
+                <button class="btn primary" id="btn-dialect-next" style="display:none;" data-i18n="btnNextDialect">Nächster Dialekt →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4B: Regional Vocabulary Match (Brötchen-Bingo) -->
+        <div id="dialect-bingo-view" class="folio" style="display:none;">
+          <div class="folio-meta">
+            <span style="font-size:0.9rem;" data-i18n="bingoInstruction">Verbinde jedes regionale Wort mit seiner hochdeutschen Bedeutung!</span>
+            <div class="pill-group">
+              <span class="chip gold" id="bingo-combo">Combo ×1</span>
+              <span class="chip emerald" id="bingo-cleared">0 / 6</span>
+            </div>
+          </div>
+
+          <div class="match-board">
+            <div class="match-col">
+              <div class="col-heading" data-i18n="colRegional">Regional / Dialekt (AdA)</div>
+              <div id="bingo-left" class="match-col"></div>
+            </div>
+            <div class="match-col">
+              <div class="col-heading" data-i18n="colStandard">Standarddeutsch (Hochdeutsch)</div>
+              <div id="bingo-right" class="match-col"></div>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <span class="chip emerald" id="bingo-last-match" style="display:none;"></span>
+            <button class="btn primary" id="btn-bingo-new" data-i18n="btnNewBoard">Neue Runde ↻</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 5: CODEX & PARALLEL CORPUS READER -->
+      <section class="mode-panel" id="panel-codex">
+        <div class="subbar">
+          <div class="pill-group">
+            <button class="filter-pill active" data-codex-tab="letters" data-i18n="codexLetters">Historischer Kodex (10)</button>
+            <button class="filter-pill" data-codex-tab="reader" data-i18n="codexReader">Parallel-Korpus (814–1988)</button>
+          </div>
+        </div>
+
+        <div id="codex-letters-view">
+          <div class="codex-grid" id="codex-grid"></div>
+        </div>
+
+        <div id="codex-reader-view" style="display:none;">
+          <div class="reader-controls">
+            <select class="corpus-select" id="corpus-select"></select>
+            <button class="icon-btn active" id="btn-reader-diff">± <span data-i18n="btnHighlightDiff">Unterschiede markieren</span></button>
+            <button class="btn primary" id="btn-practice-doc" data-i18n="btnPracticeDoc">Diesen Text üben</button>
+          </div>
+          <div class="meta-chips" id="reader-meta-chips" style="margin-bottom:10px;"></div>
+          <p id="reader-notes" style="font-size:0.86rem; color:var(--muted); margin:0 0 12px;"></p>
+          <div class="parallel-grid">
+            <div class="text-pane">
+              <div class="pane-head">
+                <span data-i18n="paneRaw">Historisches Original</span>
+                <span class="chip mono" id="pane-raw-orth"></span>
+              </div>
+              <div class="pane-body" id="pane-raw-body"></div>
+            </div>
+            <div class="text-pane">
+              <div class="pane-head">
+                <span data-i18n="paneNorm">Modernes Standarddeutsch</span>
+                <span class="chip emerald" data-i18n="paneModernTag">Nach 1996</span>
+              </div>
+              <div class="pane-body" id="pane-norm-body"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <div>
+        <strong data-i18n="footerCorpus">Korpus-Vorbilder:</strong>
+        Deutsch Diachron Digital (ReA · ReM · ReF) · Deutsches Textarchiv (DTA) · Deutscher Sprachatlas / AdA · Public-Domain-Quellen · MIT Code
+      </div>
+      <div id="footer-stats-summary"></div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script id="german-corpus-data" type="application/json">{"docs": [{"id": "rea_001", "year": 814, "era": "ahd", "corpus": "Referenzkorpus Altdeutsch (ReA)", "author": "Anonym (Kloster Wessobrunn)", "title": "Wessobrunner Gebet (Auszug)", "orthLabelDe": "Althochdeutsch (ca. 814)", "orthLabelEn": "Old High German (c. 814)", "notesDe": "Frühes althochdeutsches Denkmal mit vollen Endsilbenvokalen (ero, himil, sunna) und noch ohne Großschreibung der Substantive.", "notesEn": "Early Old High German monument with full unstressed vowels (ero, himil, sunna) and no noun capitalization.", "raw": "Dat gafregin ih mit firahim firiuuizzo meista, dat ero ni uuas noh ufhimil, noh paum noh pereg ni uuas, noh sunna ni scein, noh mano ni liuhta.", "norm": "Das erfuhr ich unter den Menschen als größtes Wunder, dass Erde nicht war noch Himmel oben, noch Baum noch Berg nicht war, noch Sonne nicht schien, noch Mond nicht leuchtete.", "pairs": [{"raw": "uuas", "norm": "war", "glyph": "uu", "ruleDe": "Im Althochdeutschen schrieb man das heutige „w“ als doppeltes u („uu“ oder „vv“).", "ruleEn": "Old High German wrote modern 'w' as double-u ('uu' or 'vv')."}, {"raw": "scein", "norm": "schien", "glyph": "sc", "ruleDe": "Althochdeutsch „sc“ entwickelte sich erst im Mittelhochdeutschen zum Zischlaut „sch“ (scein → schien).", "ruleEn": "Old High German 'sc' shifted later into modern 'sch' (scein → schien)."}, {"raw": "Dat", "norm": "Das", "glyph": "z", "ruleDe": "Die niederdeutsche/unverschobene Form „dat“ steht neben hochdeutschem „daz/das“ (Zweite Lautverschiebung).", "ruleEn": "Unshifted Low German 'dat' contrasts with High German 'daz/das' (Second Consonant Shift)."}]}, {"id": "rea_002", "year": 830, "era": "ahd", "corpus": "Referenzkorpus Altdeutsch (ReA)", "author": "Anonym (Kloster Fulda)", "title": "Hildebrandslied (Anfang)", "orthLabelDe": "Althochdeutsch (ca. 830)", "orthLabelEn": "Old High German (c. 830)", "notesDe": "Einziges erhaltenes germanisches Heldenlied in althochdeutscher Sprache mit typischem „uu“ für „w“ und Stabreim.", "notesEn": "Only surviving heroic lay in Old High German, featuring 'uu' for 'w' and Germanic alliteration.", "raw": "Ik gihorta dat seggen, dat sih urhettun aenon muotin, Hiltibrant enti Hadubrant untar heriun tuem. Sunufatarungo iro saro rihtun, garutun se iro gudhamun.", "norm": "Ich hörte das sagen, dass sich Herausforderer einzeln begegneten, Hildebrand und Hadubrand zwischen zwei Heeren. Sohn und Vater richteten ihre Rüstungen, bereiteten ihre Kampfgewänder.", "pairs": [{"raw": "seggen", "norm": "sagen", "glyph": "uu", "ruleDe": "Althochdeutsch/Altsächsisch bewahrte noch ältere Vokal- und Geminatenformen wie „seggen“ (sagen).", "ruleEn": "Old High/Low German preserved archaic vowel and geminate forms like 'seggen' (sagen)."}, {"raw": "gihorta", "norm": "hörte", "glyph": "uu", "ruleDe": "Die Vorsilbe „gi-“ (später „ge-“) und das volle Endungs-„-a“ sind typisch für das Althochdeutsche.", "ruleEn": "The prefix 'gi-' (later 'ge-') and full ending '-a' are hallmarks of Old High German."}]}, {"id": "rem_001", "year": 1200, "era": "mhd", "corpus": "Referenzkorpus Mittelhochdeutsch (ReM)", "author": "Anonym", "title": "Nibelungenlied (1. Aventiure, Str. 1)", "orthLabelDe": "Mittelhochdeutsch (um 1200)", "orthLabelEn": "Middle High German (c. 1200)", "notesDe": "Berühmteste mittelhochdeutsche Eröffnung mit „æ“ (mæren), „v“ für „f“ (vil, vrouwe), langem „î“ (strît) und „iu“ (hiute).", "notesEn": "Most famous Middle High German opening featuring 'æ' (mæren), 'v' for 'f' (vil), and long 'î' before diphthongization.", "raw": "Uns ist in alten mæren wunders vil geseit von helden lobebæren, von grôzer arebeit, von fröuden, hôchgezîten, von weinen und von klagen, von küener recken strîten muget ir nu wunder hœren sagen.", "norm": "Uns ist in alten Geschichten viel Wunderbares gesagt von lobenswerten Helden, von großer Mühsal, von Freuden, Festen, von Weinen und von Klagen, von kühner Recken Streiten könnt ihr nun Wunder hören sagen.", "pairs": [{"raw": "mæren", "norm": "Mären", "glyph": "æ", "ruleDe": "Mittelhochdeutsch „æ“ bezeichnet das lange „ä“ (mæren → Mären / Geschichten).", "ruleEn": "Middle High German 'æ' marked the long 'ä' vowel (mæren → Mären / tales)."}, {"raw": "vil", "norm": "viel", "glyph": "v", "ruleDe": "Im Mittelhochdeutschen wurde der Laut /f/ im Anlaut häufig mit „v“ geschrieben (vil → viel, vrouwe → Frau).", "ruleEn": "In Middle High German, initial /f/ was frequently spelled 'v' (vil → viel, vrouwe → Frau)."}, {"raw": "hôchgezîten", "norm": "Hochzeiten", "glyph": "î", "ruleDe": "Vor der neuhochdeutschen Diphthongierung sprach und schrieb man langes „î“ statt „ei“ (zît → Zeit).", "ruleEn": "Before New High German diphthongization, long 'î' was written instead of 'ei' (zît → Zeit)."}, {"raw": "strîten", "norm": "Streiten", "glyph": "î", "ruleDe": "Mittelhochdeutsch langes „î“ wurde ab dem 14./15. Jh. zu „ei“ (strîten → streiten, mîn → mein).", "ruleEn": "Middle High German long 'î' diphthongized to 'ei' (strîten → streiten, mîn → mein)."}, {"raw": "hœren", "norm": "hören", "glyph": "æ", "ruleDe": "Mittelhochdeutsch „œ“ bezeichnet das lange „ö“ (hœren → hören, schœne → schön).", "ruleEn": "Middle High German 'œ' marked the long 'ö' vowel (hœren → hören, schœne → schön)."}, {"raw": "grôzer", "norm": "großer", "glyph": "z", "ruleDe": "Mittelhochdeutsch „z“ nach Vokal stand für den scharfen s-Laut, unser heutiges „ß“ (grôzer → großer, daz → das).", "ruleEn": "Post-vocalic 'z' in Middle High German stood for the sharp s-sound that became 'ß' (grôzer → großer)."}]}, {"id": "rem_002", "year": 1200, "era": "mhd", "corpus": "Referenzkorpus Mittelhochdeutsch (ReM)", "author": "Walther von der Vogelweide", "title": "Reichston (Ich saz ûf eime steine)", "orthLabelDe": "Mittelhochdeutsch (um 1200)", "orthLabelEn": "Middle High German (c. 1200)", "notesDe": "Klassischer Spruch Walthers mit mittelhochdeutschem „û“ (ûf → auf), „z“ (saz → saß, daz → das) und „mîn“ (mein).", "notesEn": "Walther's iconic political verse featuring MHG 'û' (ûf → auf), 'z' (saz → saß, daz → das), and 'î' (mîn → mein).", "raw": "Ich saz ûf eime steine, und dahte bein mit beine: dar ûf satzt ich den ellenbogen, ich hete in mîne hant gesmogen daz kinne und ein mîn wange. Dô dâhte ich mir vil ange, wie man zer welte solte leben.", "norm": "Ich saß auf einem Steine und deckte Bein mit Beine: darauf setzte ich den Ellenbogen, ich hatte in meine Hand geschmiegt das Kinn und eine meine Wange. Da dachte ich mir sehr sorgenvoll, wie man in der Welt sollte leben.", "pairs": [{"raw": "saz", "norm": "saß", "glyph": "z", "ruleDe": "Mittelhochdeutsch „z“ am Wortende nach Vokal wurde zu modernem „ß“ oder „s“ (saz → saß, daz → das).", "ruleEn": "Word-final MHG 'z' after a vowel evolved into modern 'ß' or 's' (saz → saß, daz → das)."}, {"raw": "ûf", "norm": "auf", "glyph": "î", "ruleDe": "Mittelhochdeutsch langes „û“ wurde in der Diphthongierung zu „au“ (ûf → auf, hûs → Haus).", "ruleEn": "Middle High German long 'û' diphthongized to modern 'au' (ûf → auf, hûs → Haus)."}, {"raw": "mîne", "norm": "meine", "glyph": "î", "ruleDe": "Mittelhochdeutsch langes „î“ wurde zu modernem „ei“ (mîne → meine, sîn → sein).", "ruleEn": "Middle High German long 'î' diphthongized to modern 'ei' (mîne → meine, sîn → sein)."}, {"raw": "daz", "norm": "das", "glyph": "z", "ruleDe": "Im Mittelhochdeutschen schrieb man Artikel und Konjunktion einheitlich „daz“ (heute „das / dass“).", "ruleEn": "Middle High German spelled both article and conjunction 'daz' (modern 'das / dass')."}, {"raw": "vil", "norm": "viel", "glyph": "v", "ruleDe": "Mittelhochdeutsch „v“ im Anlaut stand oft für heutiges „f“ (vil → viel, vogel → Vogel).", "ruleEn": "Initial 'v' in Middle High German often corresponded to modern 'f' (vil → viel)."}]}, {"id": "rem_003", "year": 1195, "era": "mhd", "corpus": "Referenzkorpus Mittelhochdeutsch (ReM)", "author": "Hartmann von Aue", "title": "Der arme Heinrich (Prolog)", "orthLabelDe": "Mittelhochdeutsch (um 1195)", "orthLabelEn": "Middle High German (c. 1195)", "notesDe": "Höfische Verserzählung mit mittelhochdeutschen Langvokalen (sîn, zît, guot) und „swer“ für „wer auch immer“.", "notesEn": "Courtly verse narrative showing MHG long vowels (sîn, zît) and 'sw-' clusters.", "raw": "Ein ritter sô gelêret was, daz er an den buochen las, swaz er dar an geschriben vant: der was Hartman genant, dienstman was er ze Ouwe. Er nam im manege schouwe an mislîchen buochen.", "norm": "Ein Ritter war so gelehrt, dass er in den Büchern las, was auch immer er darin geschrieben fand: der war Hartmann genannt, Dienstmann war er zu Aue. Er hielt manche Umschau in verschiedenen Büchern.", "pairs": [{"raw": "daz", "norm": "dass", "glyph": "z", "ruleDe": "Mittelhochdeutsch „daz“ entwickelte sich später zu „daß“ und seit 1996 zu „dass“.", "ruleEn": "Middle High German 'daz' became 'daß' and, since 1996, 'dass'."}, {"raw": "vant", "norm": "fand", "glyph": "v", "ruleDe": "Anlautendes „v“ statt „f“ und Auslautverhärtung („-t“ statt „-d“) sind klassisch mittelhochdeutsch (vant → fand).", "ruleEn": "Initial 'v' for 'f' and final devoicing ('-t' for '-d') are classic Middle High German (vant → fand)."}, {"raw": "mislîchen", "norm": "misslichen", "glyph": "î", "ruleDe": "Die Nachsilbe „-lîch“ trug im Mittelhochdeutschen ein langes „î“ (mislîchen → verschiedenen/misslichen).", "ruleEn": "The suffix '-lîch' carried a long 'î' in Middle High German."}]}, {"id": "ref_001", "year": 1522, "era": "fnhd", "corpus": "Referenzkorpus Frühneuhochdeutsch (ReF)", "author": "Martin Luther", "title": "Septembertestament (Johannes 1, 1–5)", "orthLabelDe": "Frühneuhochdeutsch (1522)", "orthLabelEn": "Early New High German (1522)", "notesDe": "Luthers bahnbrechende Bibelübersetzung mit typischem „vnd“ (und), „bey“ (bei), „Liecht“ (Licht) und „finsternis“.", "notesEn": "Luther's landmark 1522 translation featuring 'vnd' (und), 'bey' (bei), 'yn' (in), and early diphthongization.", "raw": "Im anfang war das wort, vnd das wort war bey Gott, vnd Gott war das wort. Dasselbige war im anfang bey Gott. Alle ding sind durch dasselbige gemacht, vnd on dasselbige ist nichts gemacht, was gemacht ist. In yhm war das leben, vnd das leben war das liecht der menschen.", "norm": "Im Anfang war das Wort, und das Wort war bei Gott, und Gott war das Wort. Dasselbe war im Anfang bei Gott. Alle Dinge sind durch dasselbe gemacht, und ohne dasselbe ist nichts gemacht, was gemacht ist. In ihm war das Leben, und das Leben war das Licht der Menschen.", "pairs": [{"raw": "vnd", "norm": "und", "glyph": "v", "ruleDe": "Im Frühneuhochdeutschen stand am Wortanfang regelmäßig „v“ statt „u“ (vnd → und, vber → über, vns → uns).", "ruleEn": "Early New High German routinely wrote 'v' for 'u' at the start of words (vnd → und, vns → uns)."}, {"raw": "bey", "norm": "bei", "glyph": "ey", "ruleDe": "Der Diphthong „ei“ wurde im 16.–18. Jh. am Wortende häufig „ey“ geschrieben (bey → bei, seyn → sein, frey → frei).", "ruleEn": "Word-final 'ei' was commonly spelled 'ey' in the 16th–18th centuries (bey → bei, frey → frei)."}, {"raw": "yhm", "norm": "ihm", "glyph": "ey", "ruleDe": "Frühneuhochdeutsche Drucke nutzten „y“ häufig als Variante für „i“ (yhm → ihm, ynn → in).", "ruleEn": "Early New High German prints often used 'y' as a variant of 'i' (yhm → ihm)."}]}, {"id": "ref_002", "year": 1545, "era": "fnhd", "corpus": "Referenzkorpus Frühneuhochdeutsch (ReF)", "author": "Martin Luther", "title": "Sendbrief vom Dolmetschen (1530, Auszug)", "orthLabelDe": "Frühneuhochdeutsch (1530)", "orthLabelEn": "Early New High German (1530)", "notesDe": "Luthers berühmtes Plädoyer für lebendiges Alltagsdeutsch: „dem gemeinen man auff dem marckt auff das maul sehen“.", "notesEn": "Luther's famous manifesto on natural German idiom, showing 'auff', 'teutsch', 'vmb', and 'seyn'.", "raw": "Denn man mus nicht die buchstaben inn der lateinischen sprachen fragen, wie man sol Deutsch reden, sondern man mus die mutter jhm hause, die kinder auff der gassen, den gemeinen man auff dem marckt drumb fragen, vnd den selbigen auff das maul sehen, wie sie reden.", "norm": "Denn man muss nicht die Buchstaben in der lateinischen Sprache fragen, wie man soll Deutsch reden, sondern man muss die Mutter im Hause, die Kinder auf der Gasse, den gemeinen Mann auf dem Markt darum fragen und denselben aufs Maul sehen, wie sie reden.", "pairs": [{"raw": "auff", "norm": "auf", "glyph": "ff", "ruleDe": "Das Frühneuhochdeutsche liebte Konsonantenhäufungen wie „ff“ und „nn“ am Wortende (auff → auf, inn → in, fünff → fünf).", "ruleEn": "Early New High German favored doubled final consonants like 'ff' and 'nn' (auff → auf, inn → in)."}, {"raw": "inn", "norm": "in", "glyph": "ff", "ruleDe": "Doppeltes „nn“ oder „ff“ am Wortende war typische Kanzlei- und Druckerorthographie des 16. Jahrhunderts (inn → in).", "ruleEn": "Doubled word-final 'nn' or 'ff' was characteristic 16th-century chancery and print spelling (inn → in)."}, {"raw": "vnd", "norm": "und", "glyph": "v", "ruleDe": "Im Frühneuhochdeutschen wurde anlautendes „u“ fast immer als „v“ gedruckt (vnd → und).", "ruleEn": "Initial 'u' was almost universally printed as 'v' in Early New High German (vnd → und)."}, {"raw": "marckt", "norm": "Markt", "glyph": "c", "ruleDe": "Nach Konsonanten schrieb man früher „ck“ statt „k“ (marckt → Markt, werck → Werk, danck → Dank).", "ruleEn": "Older German wrote 'ck' after consonants where modern German writes 'k' (marckt → Markt)."}]}, {"id": "ref_003", "year": 1669, "era": "fnhd", "corpus": "Deutsches Textarchiv (DTA) · Barock", "author": "H. J. Chr. von Grimmelshausen", "title": "Der abentheurliche Simplicissimus Teutsch", "orthLabelDe": "Spätes Frühnhd. / Barock (1669)", "orthLabelEn": "Late Early NHG / Baroque (1669)", "notesDe": "Barockroman mit Substantiv-Großschreibung, „ey“ (bey, seyn), „th“ (Thür, Muth), „ck“ nach Konsonant und „Teutsch“.", "notesEn": "Baroque novel bridging into New High German: noun capitalization is established alongside 'ey', 'th', 'vnd', and 'Teutsch'.", "raw": "Es eröffnet sich zu dieser unserer Zeit, von welcher man glaubt, daß es die letzte seye, unter geringen Leuten eine Sucht, in deren die Patienten gern große Herren seyn wollten. Mein Knan hatte ein schönes Haus, darinn war weder Thür noch Thor verschlossen, und ich war bey ihm in gutem Muth.", "norm": "Es eröffnet sich zu dieser unserer Zeit, von welcher man glaubt, dass es die letzte sei, unter geringen Leuten eine Sucht, in der die Patienten gern große Herren sein wollten. Mein Vater hatte ein schönes Haus, darin war weder Tür noch Tor verschlossen, und ich war bei ihm in gutem Mut.", "pairs": [{"raw": "seyn", "norm": "sein", "glyph": "ey", "ruleDe": "Bis ins 18. Jahrhundert schrieb man das Verb „seyn“ mit „ey“, um es vom Pronomen „sein“ zu unterscheiden.", "ruleEn": "Until the 18th century, the verb 'seyn' (to be) was spelled with 'ey' to distinguish it from 'sein' (his)."}, {"raw": "Thür", "norm": "Tür", "glyph": "th", "ruleDe": "Das Dehnungs-„th“ in deutschen Wörtern (Thür, Thor, Thal, Muth) wurde erst durch die II. Orthographische Konferenz 1901 abgeschafft.", "ruleEn": "Silent 'h' after 't' in native German words (Thür, Thor, Thal, Muth) was abolished in the 1901 reform."}, {"raw": "Thor", "norm": "Tor", "glyph": "th", "ruleDe": "Vor 1901 schrieb man „Thor“ (Tor), „Thal“ (Tal) und „Thier“ (Tier) mit „th“.", "ruleEn": "Before 1901, 'Tor', 'Tal', and 'Tier' were spelled 'Thor', 'Thal', and 'Thier'."}, {"raw": "Muth", "norm": "Mut", "glyph": "th", "ruleDe": "Auslautendes „-th“ (Muth, Rath, Noth, Werth) fiel 1901 weg — geblieben ist es nur in griechischen Fremdwörtern wie „Theater“.", "ruleEn": "Word-final '-th' (Muth, Rath, Noth, Werth) was removed in 1901, remaining only in Greek loans like 'Theater'."}, {"raw": "bey", "norm": "bei", "glyph": "ey", "ruleDe": "„bey“ mit „ey“ war im Barock und noch bei Goethe verbreitet.", "ruleEn": "'bey' with 'ey' remained standard through the Baroque era and into the 18th century."}, {"raw": "daß", "norm": "dass", "glyph": "ß", "ruleDe": "Nach kurzem Vokal schrieb man bis zur Rechtschreibreform 1996 „daß“ mit Eszett („ß“).", "ruleEn": "After short vowels, 'dass' was spelled 'daß' with Eszett ('ß') until the 1996 reform."}]}, {"id": "dta_001", "year": 1774, "era": "nhd_pre1901", "corpus": "Deutsches Textarchiv (DTA)", "author": "Johann Wolfgang von Goethe", "title": "Die Leiden des jungen Werthers (1774)", "orthLabelDe": "Klassisches Nhd. vor 1901 (1774)", "orthLabelEn": "Classical NHG Pre-1901 (1774)", "notesDe": "Erstausgabe (DTA): typisches 18.-Jh.-Deutsch mit „Thal“ (Tal), „daß“ (dass), „ey“ und „thun“ (tun).", "notesEn": "1774 first edition (DTA): classical pre-1901 orthography with 'Thal' (Tal), 'daß' (dass), and 'thun' (tun).", "raw": "Eine wunderbare Heiterkeit hat meine ganze Seele eingenommen. Wenn das liebe Thal um mich dampft, und die hohe Sonne an der Oberfläche der undurchdringlichen Finsterniß meines Waldes ruht, dann denke ich oft mit Sehnsucht, daß ich das alles nicht zeichnen kann, und möchte gern etwas Gutes thun.", "norm": "Eine wunderbare Heiterkeit hat meine ganze Seele eingenommen. Wenn das liebe Tal um mich dampft und die hohe Sonne an der Oberfläche der undurchdringlichen Finsternis meines Waldes ruht, dann denke ich oft mit Sehnsucht, dass ich das alles nicht zeichnen kann, und möchte gern etwas Gutes tun.", "pairs": [{"raw": "Thal", "norm": "Tal", "glyph": "th", "ruleDe": "„Thal“ wurde bis 1901 mit „th“ geschrieben — daher stammt bis heute der Name „Neandertal“ (früher „Neanderthal“) und „Taler / Dollar“!", "ruleEn": "'Thal' (valley) kept 'th' until 1901 — which is why 'Neanderthal' and 'Thaler/Dollar' still preserve it!"}, {"raw": "Finsterniß", "norm": "Finsternis", "glyph": "ß", "ruleDe": "Die Nachsilbe „-niß“ (Finsterniß, Geheimniß, Kenntniß) trug vor 1901 im Singular ein „ß“.", "ruleEn": "The suffix '-niß' (Finsterniß, Geheimniß) took 'ß' in the singular before 1901."}, {"raw": "daß", "norm": "dass", "glyph": "ß", "ruleDe": "Die Konjunktion „daß“ behielt ihr „ß“ bis zur Rechtschreibreform 1996 (heute „dass“).", "ruleEn": "The conjunction 'daß' kept 'ß' until the 1996 spelling reform (now 'dass')."}, {"raw": "thun", "norm": "tun", "glyph": "th", "ruleDe": "„thun“ (tun) und „That“ (Tat) verloren ihr „h“ mit der Orthographischen Konferenz von 1901.", "ruleEn": "'thun' (to do) and 'That' (deed) lost their silent 'h' in the 1901 spelling conference."}]}, {"id": "dta_002", "year": 1812, "era": "nhd_pre1901", "corpus": "Deutsches Textarchiv (DTA)", "author": "Brüder Grimm", "title": "Rotkäppchen (Kinder- und Hausmärchen)", "orthLabelDe": "Neuhochdeutsch vor 1901 (1812)", "orthLabelEn": "Pre-1901 Standard (1812)", "notesDe": "Grimms Märchen im historischen Druck: „Thür“ (Tür), „Rath“ (Rat), „Thier“ (Tier), „daß“ (dass), „muß“ (muss) und „Blümlein“.", "notesEn": "Grimm's Little Red Riding Hood in 19th-century print: 'Thür', 'Thier', 'Rath', 'daß', and 'muß'.", "raw": "Es war einmal eine kleine süße Dirne, die hatte jedermann lieb. Als das Kind in den Wald ging, begegnete ihm der Wolf. Rotkäppchen aber wußte nicht, was das für ein böses Thier war, und fürchtete sich nicht vor ihm. Der Wolf lief geradeswegs zum Haus der Großmutter, drückte auf die Klinke der Thür und dachte, daß er nun guten Rath habe.", "norm": "Es war einmal ein kleines süßes Mädchen, das hatte jedermann lieb. Als das Kind in den Wald ging, begegnete ihm der Wolf. Rotkäppchen aber wusste nicht, was das für ein böses Tier war, und fürchtete sich nicht vor ihm. Der Wolf lief geradeswegs zum Haus der Großmutter, drückte auf die Klinke der Tür und dachte, dass er nun guten Rat habe.", "pairs": [{"raw": "wußte", "norm": "wusste", "glyph": "ß", "ruleDe": "Nach kurzem „u“ schrieb man bis 1996 „wußte“ mit „ß“ (heute „wusste“).", "ruleEn": "After short 'u', 'wusste' was spelled 'wußte' until the 1996 reform."}, {"raw": "Thier", "norm": "Tier", "glyph": "th", "ruleDe": "„Thier“ (Tier) trug bis 1901 das historische „th“ — man sieht es noch im englischen Verwandten „deer“ und in älteren Märchenbüchern.", "ruleEn": "'Thier' (animal) carried 'th' until the 1901 orthographic reform."}, {"raw": "Thür", "norm": "Tür", "glyph": "th", "ruleDe": "„Thür“ (Tür) verlor sein stummes „h“ in der Rechtschreibreform von 1901.", "ruleEn": "'Thür' (door) lost its silent 'h' in the 1901 orthographic reform."}, {"raw": "daß", "norm": "dass", "glyph": "ß", "ruleDe": "Vor 1996 galt „daß“ nach kurzem Vokal — heute immer „dass“.", "ruleEn": "Before 1996, 'dass' was spelled 'daß'."}, {"raw": "Rath", "norm": "Rat", "glyph": "th", "ruleDe": "„Rath“ (Rat) und „Rathhaus“ verloren ihr „th“ im Jahr 1901.", "ruleEn": "'Rath' (advice/council) lost its silent 'h' in 1901."}]}, {"id": "dta_003", "year": 1824, "era": "nhd_pre1901", "corpus": "Deutsches Textarchiv (DTA)", "author": "Heinrich Heine", "title": "Die Lore-Ley (Buch der Lieder)", "orthLabelDe": "Neuhochdeutsch vor 1901 (1824)", "orthLabelEn": "Pre-1901 Standard (1824)", "notesDe": "Heines berühmtes Rheingedicht im Druck des 19. Jahrhunderts mit „Mährchen“ (Märchen), „fließt“, „daß“ und „Theil“.", "notesEn": "Heine's classic Rhine poem in 19th-century print with 'Mährchen' (Märchen), 'daß', and 'Fluth' (Flut).", "raw": "Ich weiß nicht, was soll es bedeuten, daß ich so traurig bin; ein Mährchen aus alten Zeiten, das kommt mir nicht aus dem Sinn. Die Luft ist kühl und es dunkelt, und ruhig fließt der Rhein; der Gipfel des Berges funkelt im Abendsonnenschein. Die Welle verschlingt am Ende Schiffer und Kahn in der Fluth.", "norm": "Ich weiß nicht, was soll es bedeuten, dass ich so traurig bin; ein Märchen aus alten Zeiten, das kommt mir nicht aus dem Sinn. Die Luft ist kühl und es dunkelt, und ruhig fließt der Rhein; der Gipfel des Berges funkelt im Abendsonnenschein. Die Welle verschlingt am Ende Schiffer und Kahn in der Flut.", "pairs": [{"raw": "daß", "norm": "dass", "glyph": "ß", "ruleDe": "„daß“ (kurzes a) wurde 1996 zu „dass“, während „weiß“ (Diphthong ei) sein „ß“ behielt!", "ruleEn": "'daß' (short vowel) became 'dass' in 1996, while 'weiß' (diphthong) kept 'ß'!"}, {"raw": "Mährchen", "norm": "Märchen", "glyph": "th", "ruleDe": "Im 19. Jahrhundert schrieb man oft „Mährchen“ (von mittelhochdeutsch „mære“) mit Dehnungs-h.", "ruleEn": "19th-century prints often spelled 'Märchen' as 'Mährchen' with a lengthening 'h'."}, {"raw": "Fluth", "norm": "Flut", "glyph": "th", "ruleDe": "„Fluth“ (Flut), „Gluth“ (Glut) und „Blüthe“ (Blüte) verloren 1901 ihr „h“ nach dem „t“.", "ruleEn": "'Fluth' (flood), 'Gluth', and 'Blüthe' dropped the 'h' after 't' in 1901."}]}, {"id": "dta_004", "year": 1895, "era": "nhd_pre1901", "corpus": "Deutsches Textarchiv (DTA)", "author": "Theodor Fontane", "title": "Effi Briest (Erstausgabe 1895)", "orthLabelDe": "Spätes 19. Jh. vor 1901 (1895)", "orthLabelEn": "Late 19th-c. Pre-1901 (1895)", "notesDe": "Typischer Roman der Jahrhundertwende kurz vor 1901: „Cultur“ (Kultur), „Caffee“ (Kaffee), „Epheu“ (Efeu), „studiren“ (studieren) und „Schloß“.", "notesEn": "Turn-of-the-century novel just before 1901: 'Cultur', 'Caffee', 'Epheu' (Efeu), 'studiren' (studieren), and 'Schloß'.", "raw": "Vor dem alten Herrenhaus rankte sich dichter Epheu an der Mauer empor, und auf der Terrasse stand schon der Caffee bereit. Man sprach über moderne Cultur, über das Leben im Schloß und über junge Leute, die in Berlin studiren wollten, ohne daß ihnen je der Muth verloren ging.", "norm": "Vor dem alten Herrenhaus rankte sich dichter Efeu an der Mauer empor, und auf der Terrasse stand schon der Kaffee bereit. Man sprach über moderne Kultur, über das Leben im Schloss und über junge Leute, die in Berlin studieren wollten, ohne dass ihnen je der Mut verloren ging.", "pairs": [{"raw": "Epheu", "norm": "Efeu", "glyph": "ph", "ruleDe": "„Epheu“ war ein altdeutsches Wort, das fälschlich mit griechischem „ph“ geschrieben wurde — 1901 wurde es zu „Efeu“!", "ruleEn": "'Epheu' (ivy) was mistakenly spelled with Greek 'ph' until the 1901 reform simplified it to 'Efeu'!"}, {"raw": "Caffee", "norm": "Kaffee", "glyph": "c", "ruleDe": "Bis 1901 schrieb man viele eingebürgerte Fremdwörter noch mit „C“ statt „K“ oder „Z“ (Caffee → Kaffee, Cultur → Kultur, Citrone → Zitrone).", "ruleEn": "Until 1901, many naturalized loanwords kept 'C' instead of 'K' or 'Z' (Caffee → Kaffee, Cultur → Kultur)."}, {"raw": "Cultur", "norm": "Kultur", "glyph": "c", "ruleDe": "Die Orthographische Konferenz 1901 ersetzte „C“ durch „K“ (Cultur → Kultur, Concert → Konzert) und „Z“ (Centrum → Zentrum).", "ruleEn": "The 1901 reform replaced 'C' with 'K' (Cultur → Kultur) and 'Z' (Centrum → Zentrum)."}, {"raw": "Schloß", "norm": "Schloss", "glyph": "ß", "ruleDe": "Nach kurzem „o“ wurde „Schloß“ erst 1996 zu „Schloss“ (im Plural schon immer „Schlösser“).", "ruleEn": "After short 'o', 'Schloß' became 'Schloss' in the 1996 reform."}, {"raw": "studiren", "norm": "studieren", "glyph": "th", "ruleDe": "Verben auf „-iren“ (studiren, regiren, spaziren) erhielten 1901 einheitlich das Dehnungs-„ie“ („-ieren“).", "ruleEn": "Verbs ending in '-iren' (studiren, regiren) were standardized to '-ieren' in 1901."}, {"raw": "Muth", "norm": "Mut", "glyph": "th", "ruleDe": "„Muth“ (Mut) verlor 1901 das stumme „h“.", "ruleEn": "'Muth' (courage) lost its silent 'h' in 1901."}]}, {"id": "ref96_001", "year": 1978, "era": "nhd_pre1996", "corpus": "Duden vor der Rechtschreibreform 1996", "author": "Zeitungs- & Schulbuchstil (BRD/DDR)", "title": "Alltagstext vor 1996 (Eszett & Dreifachkonsonant)", "orthLabelDe": "Rechtschreibung 1901–1996", "orthLabelEn": "Pre-1996 Reform Standard (1901–1996)", "notesDe": "Klassische Regeln vor 1996: „ß“ nach kurzem Vokal (daß, Fluß, muß, bißchen), gekürzte Dreifachkonsonanten (Schiffahrt) und „Delphin“.", "notesEn": "Pre-1996 spelling rules: 'ß' after short vowels (daß, Fluß, muß, bißchen), reduced triple consonants (Schiffahrt), and 'Delphin'.", "raw": "Es ist ein bißchen schade, daß die Schiffahrt auf dem großen Fluß heute ausfallen muß. Trotzdem machte die Familie ein Photo vom Delphin im Aquarium und pflückte am Ufer eine Blume mit langem Stengel.", "norm": "Es ist ein bisschen schade, dass die Schifffahrt auf dem großen Fluss heute ausfallen muss. Trotzdem machte die Familie ein Foto vom Delfin im Aquarium und pflückte am Ufer eine Blume mit langem Stängel.", "pairs": [{"raw": "bißchen", "norm": "bisschen", "glyph": "ß", "ruleDe": "Seit 1996 steht nach kurzem Vokal immer „ss“ statt „ß“: bißchen → bisschen (von „Bissen“).", "ruleEn": "Since 1996, short vowels always take 'ss' instead of 'ß': bißchen → bisschen."}, {"raw": "daß", "norm": "dass", "glyph": "ß", "ruleDe": "Die bekannteste Änderung der Reform 1996: kurzes „a“ → „dass“ statt „daß“.", "ruleEn": "The most famous 1996 change: short 'a' → 'dass' instead of 'daß'."}, {"raw": "Schiffahrt", "norm": "Schifffahrt", "glyph": "ff", "ruleDe": "Vor 1996 fielen drei gleiche Konsonanten auf zwei zusammen (Schiff + Fahrt → Schiffahrt). Seit 1996 bleiben alle drei erhalten: Schifffahrt!", "ruleEn": "Before 1996, triple consonants collapsed to two (Schiffahrt). Since 1996, all three stay: Schifffahrt!"}, {"raw": "Fluß", "norm": "Fluss", "glyph": "ß", "ruleDe": "Kurzes „u“ in „Fluss“ (vgl. „Flüsse“) → seit 1996 „Fluss“ statt „Fluß“.", "ruleEn": "Short 'u' in 'Fluss' → spelled 'Fluss' instead of 'Fluß' since 1996."}, {"raw": "muß", "norm": "muss", "glyph": "ß", "ruleDe": "Kurzes „u“ in „muss“ (vgl. „müssen“) → seit 1996 „muss“ statt „muß“.", "ruleEn": "Short 'u' in 'muss' → spelled 'muss' instead of 'muß' since 1996."}, {"raw": "Photo", "norm": "Foto", "glyph": "ph", "ruleDe": "Die Reform 1996 etablierte „f“ statt „ph“ in gängigen Wörtern wie Foto, Grafik und Delfin.", "ruleEn": "The 1996 reform promoted 'f' over 'ph' in common words like Foto, Grafik, and Delfin."}, {"raw": "Delphin", "norm": "Delfin", "glyph": "ph", "ruleDe": "Vor 1996 schrieb man „Delphin“ mit „ph“; heute ist „Delfin“ die Hauptvariante.", "ruleEn": "Before 1996, 'Delphin' was standard; today 'Delfin' is preferred."}, {"raw": "Stengel", "norm": "Stängel", "glyph": "æ", "ruleDe": "Stammprinzip der Reform 1996: „Stängel“ kommt von „Stange“, daher heute mit „ä“ statt „Stengel“!", "ruleEn": "Stem-consistency rule of 1996: 'Stängel' derives from 'Stange', so 'e' became 'ä'!"}]}, {"id": "ref96_002", "year": 1988, "era": "nhd_pre1996", "corpus": "Duden vor der Rechtschreibreform 1996", "author": "Schul- & Jugendbuchstil (1980er)", "title": "Sommerferien vor 1996 (Rechtschreib-Klassiker)", "orthLabelDe": "Rechtschreibung 1901–1996", "orthLabelEn": "Pre-1996 Reform Standard (1901–1996)", "notesDe": "Typische 1980er-Rechtschreibung mit „läßt“, „verläßlich“, „Nuß“, „Kuß“, „behende“ und „Telephon“.", "notesEn": "Typical 1980s German spelling with 'läßt', 'verläßlich', 'Nuß', 'behende', and 'Telephon'.", "raw": "Die Großmutter knackt eine Nuß und läßt die Kinder wissen, daß sie am Telephon eine gute Nachricht erhalten hat. Beherzt und behende springen alle auf, weil das Wetter verläßlich schön bleibt.", "norm": "Die Großmutter knackt eine Nuss und lässt die Kinder wissen, dass sie am Telefon eine gute Nachricht erhalten hat. Beherzt und behände springen alle auf, weil das Wetter verlässlich schön bleibt.", "pairs": [{"raw": "Nuß", "norm": "Nuss", "glyph": "ß", "ruleDe": "Kurzes „u“ (Nüsse) → seit 1996 „Nuss“ statt „Nuß“.", "ruleEn": "Short 'u' (Nüsse) → 'Nuss' instead of 'Nuß' since 1996."}, {"raw": "läßt", "norm": "lässt", "glyph": "ß", "ruleDe": "Kurzes „ä“ in „lässt“ (von „lassen“) → seit 1996 „ss“ statt „ß“.", "ruleEn": "Short 'ä' in 'lässt' → 'ss' instead of 'ß' since 1996."}, {"raw": "Telephon", "norm": "Telefon", "glyph": "ph", "ruleDe": "„Telephon“ und „Mikrophon“ wurden im Zuge der Vereinfachung zu „Telefon“ und „Mikrofon“.", "ruleEn": "'Telephon' was simplified to 'Telefon'."}, {"raw": "behende", "norm": "behände", "glyph": "æ", "ruleDe": "Stammprinzip 1996: „behände“ gehört zu „Hand“ (bei der Hand) → heute mit „ä“ statt „behende“.", "ruleEn": "1996 stem rule: 'behände' connects to 'Hand' → spelled with 'ä' instead of 'behende'."}, {"raw": "verläßlich", "norm": "verlässlich", "glyph": "ß", "ruleDe": "Kurzes „ä“ → seit 1996 „verlässlich“ statt „verläßlich“.", "ruleEn": "Short 'ä' → 'verlässlich' instead of 'verläßlich' since 1996."}, {"raw": "daß", "norm": "dass", "glyph": "ß", "ruleDe": "Kurzes „a“ in der Konjunktion → bis 1996 „daß“, heute immer „dass“.", "ruleEn": "Short 'a' in the conjunction → spelled 'daß' until 1996, now always 'dass'."}]}], "dialects": [{"id": "d_bay_1", "region": "bairisch", "quote": "Im Winta fliagn de truckana Bladl in da Luft umanand.", "standard": "Im Winter fliegen die trockenen Blätter in der Luft herum.", "source": "Wenker-Satz Nr. 1 (Deutscher Sprachatlas · Bairisch)", "clueDe": "Typisch bairisch: „-a“ statt „-er“ (Winta), „Bladl“ (Blättchen mit -l-Verkleinerung) und „umanand“ (herum).", "clueEn": "Classic Bavarian: '-a' for '-er' (Winta), '-l' diminutive (Bladl = leaves), and 'umanand' (around)."}, {"id": "d_bay_2", "region": "bairisch", "quote": "Servus! I hob koa Zeit net, geh ma schnell auf a Semmel!", "standard": "Hallo! Ich habe keine Zeit, gehen wir schnell ein Brötchen holen!", "source": "Alltagssprache Bayern (AdA)", "clueDe": "„I hob“ (ich habe), „koa“ (keine), doppelte Verneinung („koa … net“) und „Semmel“ (Brötchen).", "clueEn": "'I hob' (ich habe), 'koa' (keine), Bavarian double negation ('koa … net'), and 'Semmel' (bread roll)."}, {"id": "d_schw_1", "region": "schwaebisch", "quote": "Schaffe, schaffe, Häusle baue! Hasch du s'Mädle scho gseha?", "standard": "Arbeiten, arbeiten, ein Häuschen bauen! Hast du das Mädchen schon gesehen?", "source": "Schwäbische Redensart & Alltagssprache", "clueDe": "Typisch schwäbisch: Verkleinerung auf „-le“ (Häusle, Mädle), „sch“ statt „st“ (hasch, isch) und „schaffe“ (arbeiten).", "clueEn": "Classic Swabian: '-le' diminutives (Häusle, Mädle), 'sch' for 'st' (hasch), and 'schaffe' (to work)."}, {"id": "d_schw_2", "region": "schwaebisch", "quote": "Des isch aber a guats Weckle — mogsch au noch a Stückle?", "standard": "Das ist aber ein gutes Brötchen — möchtest du auch noch ein Stückchen?", "source": "Alltagssprache Württemberg (AdA)", "clueDe": "„isch“ (ist), „Weckle“ (Brötchen) und „Stückle“ (Stückchen) verraten sofort den Südwesten (Schwaben).", "clueEn": "'isch' (ist), 'Weckle' (bread roll), and 'Stückle' immediately identify Swabia in southwest Germany."}, {"id": "d_ber_1", "region": "berlinisch", "quote": "Ick gloobe, det is janz jut jelofen, wa? Gib ma noch ne Schrippe!", "standard": "Ich glaube, das ist ganz gut gelaufen, oder? Gib mir noch ein Brötchen!", "source": "Berliner Alltagssprache (AdA)", "clueDe": "Berliner Erkennungszeichen: „ick“ (ich), „det“ (das), „j“ statt „g“ (janz jut jelofen), „wa?“ und „Schrippe“ (Brötchen)!", "clueEn": "Berlin signatures: 'ick' (ich), 'det' (das), 'j' for 'g' (janz jut jelofen), 'wa?', and 'Schrippe' (bread roll)."}, {"id": "d_ber_2", "region": "berlinisch", "quote": "Wat kiekste denn so? Ick hab doch janischt jemacht!", "standard": "Was schaust du denn so? Ich habe doch gar nichts gemacht!", "source": "Berliner Stadtdialekt", "clueDe": "„wat“ (was), „kieken“ (schauen/gucken), „ick“ und „janischt“ (gar nichts) sind unverwechselbar Berlinisch.", "clueEn": "'wat' (was), 'kieken' (to look), 'ick', and 'janischt' (nothing at all) are unmistakably Berlinisch."}, {"id": "d_koel_1", "region": "koelsch", "quote": "Et hätt noch immer joot jejange! Wat wellste maache?", "standard": "Es ist noch immer gut gegangen! Was willst du machen?", "source": "Kölsches Grundgesetz (§ 3)", "clueDe": "Rheinisch / Kölsch: „et“ (es), „wat“ (was), weiches „j“ für „g“ (joot jejange) und „hätt“ (hat/ist).", "clueEn": "Ripuarian / Kölsch: 'et' (es), 'wat' (was), soft 'j' for 'g' (joot jejange), and the famous Cologne motto."}, {"id": "d_koel_2", "region": "koelsch", "quote": "Jiv mer ens e Röggelche un verzäll mer, wat passiert es!", "standard": "Gib mir mal ein Roggenbrötchen und erzähl mir, was passiert ist!", "source": "Rheinische Alltagssprache", "clueDe": "„ens“ (mal), „verzällen“ (erzählen) und das rheinische „Röggelche“ sind typisch für Köln und das Rheinland.", "clueEn": "'ens' (once/just), 'verzällen' (to tell), and 'Röggelche' (rye roll) are classic Cologne/Rhineland."}, {"id": "d_plat_1", "region": "plattdeutsch", "quote": "Moin! Dat is en moi Wedder vundaag, wi gaht na de See.", "standard": "Hallo! Das ist ein schönes Wetter heute, wir gehen ans Meer.", "source": "Niederdeutsch / Plattdeutsch (Norddeutschland)", "clueDe": "Nördlich der Benrather Linie (Plattdeutsch): unverschobenes „dat“ (das), „Wedder“ (Wetter), „wi“ (wir) und „Moin“!", "clueEn": "North of the Benrath Line (Low German): unshifted 'dat' (das), 'Wedder' (Wetter), 'wi' (wir), and 'Moin'!"}, {"id": "d_plat_2", "region": "plattdeutsch", "quote": "De Appel fallt nich wiet vun'n Stamm, seggt mien Oma jümmers.", "standard": "Der Apfel fällt nicht weit vom Stamm, sagt meine Oma immer.", "source": "Plattdeutsches Sprichwort (Wenker-Gebiet Nord)", "clueDe": "Unverschobenes „p“ in „Appel“ (statt „Apfel“), langes „î“ in „wiet / mien“ und „jümmers“ (immer) — klassisches Platt!", "clueEn": "Unshifted 'p' in 'Appel' (vs. High German 'Apfel'), 'wiet/mien', and 'jümmers' (always) mark Low German."}, {"id": "d_sach_1", "region": "saechsisch", "quote": "Nu gugge ma da! Das is ja e scheenes Wedder heute, gibste mir ma ne Bemme?", "standard": "Nun schau mal da! Das ist ja ein schönes Wetter heute, gibst du mir mal eine Brotscheibe?", "source": "Obersächsische Alltagssprache (AdA)", "clueDe": "Sächsisch: weiche Konsonanten („gugge“, „Wedder“), entrundetes „ee“ statt „ö“ („scheenes“), „Nu“ (Ja/Nun) und „Bemme“ (Stulle/Brotscheibe).", "clueEn": "Saxon: softened stops ('gugge', 'Wedder'), unrounded 'ee' for 'ö' ('scheenes'), 'Nu', and 'Bemme' (slice of bread)."}, {"id": "d_ch_1", "region": "schweizerdeutsch", "quote": "Grüezi! Chasch mer bitte es Gipfeli und es Weggli geh? Merci vilmal!", "standard": "Guten Tag! Kannst du mir bitte ein Croissant und ein Milchbrötchen geben? Vielen Dank!", "source": "Schweizerdeutsch / Hochalemannisch (AdA)", "clueDe": "Unverwechselbar Schweiz: „Grüezi“, raues anlautendes „ch“ („Chasch“ = kannst), „-li“-Verkleinerung („Gipfeli“, „Weggli“) und „vilmal“.", "clueEn": "Unmistakably Swiss German: 'Grüezi', guttural initial 'ch' ('Chasch'), '-li' diminutives ('Gipfeli', 'Weggli')."}, {"id": "d_ch_2", "region": "schweizerdeutsch", "quote": "Im Winter flüüged die trochne Bletter i de Luft ume.", "standard": "Im Winter fliegen die trockenen Blätter in der Luft herum.", "source": "Wenker-Satz Nr. 1 (Schweizerdeutsch / Alemannisch)", "clueDe": "Alemannische Verbendung „-ed“ im Plural („flüüged“), „trochne“ (trockene) und „i de Luft ume“.", "clueEn": "Alemannic plural verb ending '-ed' ('flüüged'), 'trochne' (dry), and 'ume' (around)."}, {"id": "d_at_1", "region": "oesterreichisch", "quote": "Servas! Hol ma bitte Paradeiser, Erdäpfel und a Kipferl beim Greißler!", "standard": "Hallo! Hol mir bitte Tomaten, Kartoffeln und ein Hörnchen beim kleinen Laden!", "source": "Österreichisches Deutsch / Wienerisch (AdA)", "clueDe": "Klassische Austriazismen: „Paradeiser“ (Tomaten), „Erdäpfel“ (Kartoffeln), „Kipferl“ (Hörnchen) und „Greißler“ (Tante-Emma-Laden).", "clueEn": "Classic Austrian vocabulary: 'Paradeiser' (tomatoes), 'Erdäpfel' (potatoes), 'Kipferl', and 'Greißler' (corner shop)."}, {"id": "d_at_2", "region": "oesterreichisch", "quote": "Des is echt leiwand! Schau ma am Samstag auf a Melange und Marillenknödel.", "standard": "Das ist echt toll! Gehen wir am Samstag auf einen Milchkaffee und Aprikosenknödel.", "source": "Wiener Alltagssprache (AdA)", "clueDe": "„leiwand“ (toll/großartig), „Melange“ (Wiener Kaffee) und „Marillen“ (Aprikosen) gehören nach Wien / Österreich!", "clueEn": "'leiwand' (awesome), 'Melange' (Viennese coffee), and 'Marillen' (apricots) point straight to Vienna/Austria."}], "regionalMatch": [{"term": "Semmel", "std": "Brötchen", "region": "Bayern / Österreich"}, {"term": "Schrippe", "std": "Brötchen", "region": "Berlin"}, {"term": "Weckle", "std": "Brötchen", "region": "Schwaben"}, {"term": "Paradeiser", "std": "Tomate", "region": "Österreich"}, {"term": "Erdäpfel", "std": "Kartoffeln", "region": "Österreich / Süd"}, {"term": "Marille", "std": "Aprikose", "region": "Österreich"}, {"term": "Gipfeli", "std": "Croissant", "region": "Schweiz"}, {"term": "Bemme", "std": "Brotscheibe", "region": "Sachsen"}, {"term": "Sonnabend", "std": "Samstag", "region": "Nord / Ost"}, {"term": "Moin", "std": "Hallo / Guten Tag", "region": "Norddeutschland"}, {"term": "Grüezi", "std": "Guten Tag", "region": "Schweiz"}, {"term": "kieken", "std": "schauen / gucken", "region": "Berlin / Nord"}, {"term": "schaffe", "std": "arbeiten", "region": "Schwaben"}, {"term": "verzällen", "std": "erzählen", "region": "Köln / Rheinland"}, {"term": "leiwand", "std": "toll / super", "region": "Wien / Österreich"}, {"term": "Pfannkuchen (Berlin)", "std": "Berliner / Krapfen", "region": "Berlin / Ost"}, {"term": "Velo", "std": "Fahrrad", "region": "Schweiz"}, {"term": "Trottoir", "std": "Bürgersteig", "region": "Schweiz / Südwest"}, {"term": "Sackerl", "std": "Tüte", "region": "Österreich"}, {"term": "Möhre / Wurzel", "std": "Karotte", "region": "Nord / Mittel"}]}</script>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // ==================== 1. BILINGUAL I18N (DE / EN) ====================
+    const I18N = {
+      de: {
+        appTitle: 'SCHRIFTSCHATZ · Deutsch-Puzzlespiel',
+        appSub: 'Historische Epochen, Rechtschreibreformen & Dialekte nach',
+        hudScore: 'Punkte',
+        tabGlyph: 'Buchstaben-Detektiv',
+        tabModernize: 'Rechtschreibreform',
+        tabEra: 'Zeitreise-Detektiv',
+        tabDialect: 'Dialekt-Kompass',
+        tabCodex: 'Kodex & Korpus',
+        fltAll: 'Alle Epochen',
+        fltPre1901: 'Vor 1901 (th, C)',
+        fltPre1996: 'Vor 1996 (ß, ph)',
+        fltFnhd: 'Frühnhd. (v, ey, ff)',
+        fltMhd: 'Mhd. & Ahd. (î, æ, z)',
+        toggleModernHint: 'Heutiges Wort',
+        modernFormLabel: 'Heutige Schreibweise:',
+        glyphKeys: 'Wähle das historische Zeichen (Tasten 1–9, 0)',
+        btnReveal: 'Lösung zeigen',
+        btnOpenInCodex: 'Text im Korpus lesen',
+        btnNext: 'Nächstes Rätsel →',
+        modGuided: 'Geführt (markiert)',
+        modExpert: 'Experte (selbst finden)',
+        modType: 'Tippen',
+        modHint: 'Klicke ein altes Wort an, um es zu modernisieren',
+        modChooseFor: 'Wähle die heutige Schreibweise für:',
+        btnCheck: 'Prüfen',
+        btnSolveAll: 'Alle lösen',
+        btnNextPassage: 'Nächster Text →',
+        btnXray: 'Sprach-Röntgen',
+        eraPrompt: 'Bestimme die historische Epoche und das ungefähre Entstehungsjahr',
+        eraTimelineLabel: 'Geschätztes Entstehungs- / Druckjahr:',
+        btnSubmitGuess: 'Diagnose prüfen',
+        btnNextExcerpt: 'Nächste Quelle →',
+        dtabQuiz: '🗺 Welcher Dialekt? (D-A-CH Karte)',
+        dtabBingo: '🥨 Brötchen-Bingo (Regional-Match)',
+        dialectPrompt: 'Klicke auf die Karte oder eine Region: Wo spricht man so?',
+        btnNextDialect: 'Nächster Dialekt →',
+        bingoInstruction: 'Verbinde jedes regionale Wort mit seiner hochdeutschen Bedeutung!',
+        colRegional: 'Regional / Dialekt (AdA)',
+        colStandard: 'Standarddeutsch (Hochdeutsch)',
+        btnNewBoard: 'Neue Runde ↻',
+        codexLetters: 'Historischer Kodex (10)',
+        codexReader: 'Parallel-Korpus (814–1988)',
+        btnHighlightDiff: 'Unterschiede markieren',
+        btnPracticeDoc: 'Diesen Text üben',
+        paneRaw: 'Historisches Original',
+        paneNorm: 'Modernes Standarddeutsch',
+        paneModernTag: 'Nach 1996',
+        footerCorpus: 'Korpus-Vorbilder:',
+        correctMsg: 'Volltreffer!',
+        wrongMsg: 'Fast — schau dir die historische Regel an:',
+        revealedMsg: 'Lösung aufgedeckt',
+        hardcoreBonus: 'Ohne Tipp (+50%)',
+        normalMode: 'Mit Tipp',
+        alreadyModernToast: 'Dieses Wort hat sich nicht verändert!',
+        modCompleteTitle: 'Text modernisiert!',
+        eraExact: 'Meisterhafte Datierung!',
+        eraClose: 'Sehr nah dran!',
+        eraMiss: 'Andere historische Epoche',
+        selectEraFirst: 'Wähle zuerst eine Epoche aus.',
+        dialectRight: 'Genau richtig erkannt!',
+        dialectWrong: 'Nicht ganz — das war:',
+        sealUnlocked: 'Kodex-Siegel freigeschaltet:',
+        unlockedSeal: 'Siegel frei',
+        lockedSeal: 'Löse 2 Rätsel',
+        ranks: ['Schreiberling', 'Geselle', 'Buchdrucker', 'Sprachmeister', 'Akademie'],
+        mistakesWord: 'Fehler'
+      },
+      en: {
+        appTitle: 'SCHRIFTSCHATZ · German Orthography & Dialect Puzzle',
+        appSub: 'Historical periods, spelling reforms & dialects inspired by',
+        hudScore: 'Score',
+        tabGlyph: 'Letter Detective',
+        tabModernize: 'Spelling Reform',
+        tabEra: 'Time-Travel Sleuth',
+        tabDialect: 'Dialect Compass',
+        tabCodex: 'Codex & Corpus',
+        fltAll: 'All Eras',
+        fltPre1901: 'Pre-1901 (th, C)',
+        fltPre1996: 'Pre-1996 (ß, ph)',
+        fltFnhd: 'Early NHG (v, ey, ff)',
+        fltMhd: 'MHG & OHG (î, æ, z)',
+        toggleModernHint: 'Modern Word',
+        modernFormLabel: 'Modern Standard German:',
+        glyphKeys: 'Pick the historical grapheme (keys 1–9, 0)',
+        btnReveal: 'Reveal Answer',
+        btnOpenInCodex: 'Read in Corpus',
+        btnNext: 'Next Puzzle →',
+        modGuided: 'Guided (highlighted)',
+        modExpert: 'Expert (spot them)',
+        modType: 'Typing Mode',
+        modHint: 'Click an archaic word to modernize its spelling',
+        modChooseFor: 'Choose modern spelling for:',
+        btnCheck: 'Check',
+        btnSolveAll: 'Solve All',
+        btnNextPassage: 'Next Text →',
+        btnXray: 'Orthography X-Ray',
+        eraPrompt: 'Identify the historical period and approximate year of this text',
+        eraTimelineLabel: 'Estimated year of composition / print:',
+        btnSubmitGuess: 'Submit Diagnosis',
+        btnNextExcerpt: 'Next Source →',
+        dtabQuiz: '🗺 Which Dialect? (D-A-CH Map)',
+        dtabBingo: '🥨 Roll-Name Bingo (Regional Match)',
+        dialectPrompt: 'Click the map or a region card: Where is this spoken?',
+        btnNextDialect: 'Next Dialect →',
+        bingoInstruction: 'Match each regional German word with its Standard German meaning!',
+        colRegional: 'Regional / Dialect (AdA)',
+        colStandard: 'Standard German (Hochdeutsch)',
+        btnNewBoard: 'New Round ↻',
+        codexLetters: 'Historical Codex (10)',
+        codexReader: 'Parallel Corpus (814–1988)',
+        btnHighlightDiff: 'Highlight Diffs',
+        btnPracticeDoc: 'Practice This Text',
+        paneRaw: 'Historical Original',
+        paneNorm: 'Modern Standard German',
+        paneModernTag: 'Post-1996',
+        footerCorpus: 'Corpus Traditions:',
+        correctMsg: 'Spot on!',
+        wrongMsg: 'Not quite — check the historical rule:',
+        revealedMsg: 'Answer revealed',
+        hardcoreBonus: 'No Hint (+50%)',
+        normalMode: 'Hint On',
+        alreadyModernToast: 'That word stayed the same in modern German!',
+        modCompleteTitle: 'Passage Modernized!',
+        eraExact: 'Master Historian!',
+        eraClose: 'Very Close!',
+        eraMiss: 'Different Historical Period',
+        selectEraFirst: 'Select a historical period first.',
+        dialectRight: 'Spot on!',
+        dialectWrong: 'Not quite — that was:',
+        sealUnlocked: 'Codex Seal Unlocked:',
+        unlockedSeal: 'Seal Unlocked',
+        lockedSeal: 'Solve 2 puzzles',
+        ranks: ['Apprentice', 'Scribe', 'Typesetter', 'Linguist', 'Academy'],
+        mistakesWord: 'mistakes'
+      }
+    };
+
+    // ==================== 2. HISTORICAL GRAPHEMES, ERAS & REGIONS ====================
+    const GRAPHEMES = [
+      { id: 'th', disp: 'th', key: '1', retired: '1901', sound: 't', nameDe: 'Dehnungs-th', nameEn: 'Silent th',
+        subs: ['Th', 'th', 'hr', 'ir'],
+        ruleDe: 'Vor der II. Orthographischen Konferenz 1901 schrieb man in vielen deutschen Wörtern „th“ (Thür → Tür, Thal → Tal, Thier → Tier, Muth → Mut, Rath → Rat).',
+        ruleEn: 'Before the 1901 spelling conference, many native German words carried silent h after t (Thür → Tür, Thal → Tal, Muth → Mut).' },
+      { id: 'ß', disp: 'ß', key: '2', retired: '1996', sound: 'ss / s', nameDe: 'Kurzvokal-ß', nameEn: 'Short-vowel ß',
+        subs: ['ß'],
+        ruleDe: 'Bis zur Rechtschreibreform 1996 stand nach kurzen Vokalen am Wort- oder Silbenende „ß“ (daß → dass, Fluß → Fluss, muß → muss, bißchen → bisschen, wußte → wusste).',
+        ruleEn: 'Until the 1996 reform, ß appeared after short vowels at syllable/word ends (daß → dass, Fluß → Fluss, muß → muss, wußte → wusste).' },
+      { id: 'ey', disp: 'ey / y', key: '3', retired: 'ca. 1800', sound: 'ei / i', nameDe: 'Frühnhd. ey', nameEn: 'Early NHG ey/y',
+        subs: ['ey', 'y'],
+        ruleDe: 'Im 16.–18. Jahrhundert schrieb man „ei“ oft als „ey“ (bey → bei, seyn → sein, frey → frei) und „i“ gelegentlich als „y“ (yhm → ihm).',
+        ruleEn: 'In the 16th–18th centuries, "ei" was often spelled "ey" (bey → bei, seyn → sein) and "i" sometimes as "y" (yhm → ihm).' },
+      { id: 'v', disp: 'v', key: '4', retired: 'ca. 1650', sound: 'u / f', nameDe: 'Anlaut-v', nameEn: 'Initial v (u/f)',
+        subs: ['V', 'v'],
+        ruleDe: 'Im Mittel- und Frühneuhochdeutschen stand „v“ am Wortanfang sowohl für „u“ (vnd → und, vns → uns) als auch für „f“ (vil → viel, vant → fand).',
+        ruleEn: 'In Middle & Early New High German, initial "v" represented both "u" (vnd → und) and "f" (vil → viel, vant → fand).' },
+      { id: 'æ', disp: 'æ / œ', key: '5', retired: 'ca. 1350', sound: 'ä / ö', nameDe: 'Umlaut / Stamm', nameEn: 'MHG æ / œ / ä',
+        subs: ['æ', 'œ', 'e'],
+        ruleDe: 'Im Mittelhochdeutschen bezeichneten „æ“ und „œ“ lange Umlaute (mæren → Mären, hœren → hören). 1996 vereinheitlichte das Stammprinzip auch Stengel → Stängel, behende → behände.',
+        ruleEn: 'Middle High German marked long umlauts with æ and œ (mæren, hœren). In 1996, stem consistency also updated Stengel → Stängel.' },
+      { id: 'î', disp: 'î / û', key: '6', retired: 'ca. 1450', sound: 'ei / au', nameDe: 'Mhd. Langvokal', nameEn: 'MHG Long î / û',
+        subs: ['î', 'û'],
+        ruleDe: 'Vor der neuhochdeutschen Diphthongierung sprach man langes „î“ statt „ei“ (mîne → meine, strîten → streiten, zît → Zeit) und „û“ statt „au“ (ûf → auf, hûs → Haus).',
+        ruleEn: 'Before New High German diphthongization, long î/û stood where modern German has ei/au (mîne → meine, ûf → auf).' },
+      { id: 'c', disp: 'C / ck', key: '7', retired: '1901', sound: 'k / z', nameDe: 'Fremdwort-C', nameEn: 'Pre-1901 C / ck',
+        subs: ['ck', 'C', 'c'],
+        ruleDe: 'Vor 1901 schrieb man eingebürgerte Fremdwörter oft mit „C“ (Cultur → Kultur, Caffee → Kaffee, Citrone → Zitrone) und früher „ck“ nach Konsonant (marckt → Markt).',
+        ruleEn: 'Before 1901, naturalized loans kept C (Cultur → Kultur, Caffee → Kaffee), and early prints wrote ck after consonants (marckt → Markt).' },
+      { id: 'ph', disp: 'ph', key: '8', retired: '1901/1996', sound: 'f', nameDe: 'Griech. ph', nameEn: 'Greek ph → f',
+        subs: ['Ph', 'ph'],
+        ruleDe: '„Epheu“ wurde schon 1901 zu „Efeu“; 1996 vereinfachte die Reform Alltagswörter wie Photo → Foto, Delphin → Delfin und Telephon → Telefon.',
+        ruleEn: 'Epheu became Efeu in 1901, and the 1996 reform simplified everyday words like Photo → Foto, Delphin → Delfin, Telephon → Telefon.' },
+      { id: 'ff', disp: 'ff / nn', key: '9', retired: '1650/1996', sound: 'f / fff', nameDe: 'Konsonanten', nameEn: 'Consonant Rules',
+        subs: ['ff', 'nn'],
+        ruleDe: 'Im Frühneuhochdeutschen häufte man Endkonsonanten (auff → auf, inn → in). 1996 wiederum führte man alle drei Konsonanten bei Zusammensetzungen wieder ein (Schiffahrt → Schifffahrt).',
+        ruleEn: 'Early NHG doubled final consonants (auff → auf, inn → in). Conversely, 1996 restored triple consonants in compounds (Schiffahrt → Schifffahrt).' },
+      { id: 'z', disp: 'z / uu', key: '0', retired: 'ca. 1350', sound: 'ß / w / sch', nameDe: 'Mhd. z / Ahd.', nameEn: 'MHG z / OHG uu',
+        subs: ['uu', 'sc', 'z', 'gg', 'gi', 'D'],
+        ruleDe: 'Im Mittelhochdeutschen stand „z“ für heutiges „ß/s“ (daz → das/dass, saz → saß, grôzer → großer); im Althochdeutschen schrieb man „uu“ für „w“ (uuas → war) und „sc“ für „sch“.',
+        ruleEn: 'MHG "z" became modern "ß/s" (daz → das, saz → saß); Old High German wrote "uu" for "w" (uuas → war) and "sc" for "sch".' }
+    ];
+    const GRAPHEME_MAP = Object.fromEntries(GRAPHEMES.map(g => [g.id, g]));
+    const normalizeGlyphBucket = (g) => (g === 'uu' || g === 'sc') ? 'z' : g;
+
+    const ERAS = [
+      { id: 'ahd', span: '750–1050', min: 750, max: 1050, nameDe: 'Althochdeutsch (ReA)', nameEn: 'Old High German (ReA)',
+        clueDe: 'Volle Endvokale (-a, -o, -u), „uu“ für w, „sc“ für sch, keine Großschreibung.',
+        clueEn: 'Full unstressed endings (-a, -o, -u), "uu" for w, "sc" for sch, no noun caps.' },
+      { id: 'mhd', span: '1050–1350', min: 1050, max: 1350, nameDe: 'Mittelhochdeutsch (ReM)', nameEn: 'Middle High German (ReM)',
+        clueDe: 'Langvokale î / û / æ / œ (mîn, ûf, mæren), „daz / saz“, „vil“, Kleinschreibung.',
+        clueEn: 'Long vowels î/û/æ/œ (mîn, ûf, mæren), "daz/saz", "vil", lowercase nouns.' },
+      { id: 'fnhd', span: '1350–1670', min: 1350, max: 1670, nameDe: 'Frühneuhochdeutsch (ReF)', nameEn: 'Early New High German (ReF)',
+        clueDe: '„vnd“ (und), „bey / seyn“, „auff / inn“, „marckt“, entstehende Großschreibung.',
+        clueEn: '"vnd" (und), "bey/seyn", "auff/inn", "marckt", emerging capitalization.' },
+      { id: 'nhd_pre1901', span: '1700–1901', min: 1700, max: 1901, nameDe: 'Neuhochdeutsch vor 1901 (DTA)', nameEn: 'Classical NHG Pre-1901 (DTA)',
+        clueDe: '„Thür / Thal / Thier / Muth“, „Cultur / Caffee“, „Epheu“, „studiren“, „daß“.',
+        clueEn: '"Thür/Thal/Thier/Muth", "Cultur/Caffee", "Epheu", "studiren", "daß".' },
+      { id: 'nhd_pre1996', span: '1901–1996', min: 1901, max: 1996, nameDe: 'Vor der Reform 1996', nameEn: 'Pre-1996 Reform Standard',
+        clueDe: 'Modernes Deutsch, aber noch „daß / Fluß / muß / bißchen“, „Schiffahrt“, „Delphin“, „Stengel“.',
+        clueEn: 'Modern German but still "daß/Fluß/muß/bißchen", "Schiffahrt", "Delphin", "Stengel".' }
+    ];
+
+    const REGIONS = [
+      { id: 'plattdeutsch', nameDe: 'Plattdeutsch', nameEn: 'Low German (Platt)', area: 'Norddeutschland' },
+      { id: 'berlinisch', nameDe: 'Berlinerisch', nameEn: 'Berlinisch', area: 'Berlin / Brandenburg' },
+      { id: 'koelsch', nameDe: 'Kölsch / Rheinisch', nameEn: 'Kölsch / Rhineland', area: 'Köln / Rheinland' },
+      { id: 'saechsisch', nameDe: 'Sächsisch', nameEn: 'Saxon (Sächsisch)', area: 'Sachsen' },
+      { id: 'schwaebisch', nameDe: 'Schwäbisch', nameEn: 'Swabian (Schwäbisch)', area: 'Baden-Württemberg' },
+      { id: 'bairisch', nameDe: 'Bairisch', nameEn: 'Bavarian (Bairisch)', area: 'Bayern' },
+      { id: 'schweizerdeutsch', nameDe: 'Schweizerdeutsch', nameEn: 'Swiss German', area: 'Schweiz' },
+      { id: 'oesterreichisch', nameDe: 'Österreichisch', nameEn: 'Austrian German', area: 'Österreich / Wien' }
+    ];
+    const REGION_MAP = Object.fromEntries(REGIONS.map(r => [r.id, r]));
+
+    // ==================== 3. LOAD DATA & STATE ====================
+    const BUNDLE = JSON.parse(document.getElementById('german-corpus-data').textContent);
+    const DOCS = BUNDLE.docs;
+    const DIALECTS = BUNDLE.dialects;
+    const REGIONAL_MATCH = BUNDLE.regionalMatch;
+
+    const STORAGE_KEY = 'schriftschatz_german_v1';
+    let state = { score: 0, streak: 0, glyphProgress: {}, lang: 'de', theme: 'dark', sound: true };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      state = { ...state, ...saved, glyphProgress: { ...(saved.glyphProgress || {}) } };
+    } catch (_) {}
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
+
+    let audioCtx = null;
+    function playTone(kind) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        if (kind === 'click') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
+          gain.gain.setValueAtTime(0.055, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now); osc.stop(now + 0.055);
+        } else if (kind === 'good') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.08); osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.085, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.35);
+        } else {
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(210, now); osc.frequency.linearRampToValueAtTime(155, now + 0.18);
+          gain.gain.setValueAtTime(0.055, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now); osc.stop(now + 0.22);
+        }
+      } catch (_) {}
+    }
+
+    function t(k) { return I18N[state.lang][k] || k; }
+    function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2700);
+    }
+
+    function awardPoints(pts, glyphIds = []) {
+      state.score += pts; state.streak += 1;
+      for (const gid of glyphIds) {
+        const b = normalizeGlyphBucket(gid);
+        const prev = state.glyphProgress[b] || 0;
+        state.glyphProgress[b] = prev + 1;
+        if (prev < 2 && state.glyphProgress[b] >= 2 && GRAPHEME_MAP[b]) {
+          const g = GRAPHEME_MAP[b];
+          showToast(`⚜ ${t('sealUnlocked')} ${g.disp} (${state.lang === 'de' ? g.nameDe : g.nameEn})`);
+        }
+      }
+      saveState(); updateHUD();
+    }
+
+    function breakStreak() { state.streak = 0; saveState(); updateHUD(); }
+
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = state.score;
+      document.getElementById('hud-streak').textContent = state.streak;
+      const seals = GRAPHEMES.filter(g => (state.glyphProgress[g.id] || 0) >= 2).length;
+      document.getElementById('hud-seals').textContent = `${seals}/${GRAPHEMES.length}`;
+      const ranks = I18N[state.lang].ranks;
+      const rIdx = state.score >= 2000 ? 4 : state.score >= 900 ? 3 : state.score >= 400 ? 2 : state.score >= 120 ? 1 : 0;
+      document.getElementById('hud-rank').textContent = ranks[rIdx];
+    }
+
+    // ==================== 4. BUILD PUZZLE POOLS ====================
+    const ALL_GLYPH_PUZZLES = [];
+    for (const doc of DOCS) {
+      for (const pair of doc.pairs) {
+        const bucket = normalizeGlyphBucket(pair.glyph);
+        const gDef = GRAPHEME_MAP[bucket];
+        let matchSub = null;
+        for (const sub of gDef.subs) {
+          if (pair.raw.includes(sub)) { matchSub = sub; break; }
+        }
+        if (!matchSub) continue;
+        ALL_GLYPH_PUZZLES.push({ doc, pair, bucket, matchSub });
+      }
+    }
+    // Lead with friendly pre-1901 / pre-1996 / MHG classics mixed cleanly
+    const GLYPH_DECK = shuffle(ALL_GLYPH_PUZZLES);
+    const MOD_DOCS = shuffle(DOCS.filter(d => d.pairs.length >= 3));
+    const ERA_DECK = shuffle(DOCS);
+    const DIALECT_DECK = shuffle(DIALECTS);
+
+    // ==================== 5. MODE 1: BUCHSTABEN-DETEKTIV ====================
+    let glyphFilter = 'all';
+    let glyphDocFilter = null;
+    let glyphShowHint = true;
+    let glyphList = [];
+    let glyphIdx = 0;
+    let glyphState = null;
+
+    function refreshGlyphList(reset = true) {
+      glyphList = GLYPH_DECK.filter(p => {
+        if (glyphDocFilter && p.doc.id !== glyphDocFilter) return false;
+        if (glyphFilter === 'all') return true;
+        if (glyphFilter === 'mhd') return p.doc.era === 'mhd' || p.doc.era === 'ahd';
+        return p.doc.era === glyphFilter;
+      });
+      if (!glyphList.length) { glyphDocFilter = null; glyphList = GLYPH_DECK.slice(); }
+      glyphIdx = reset ? 0 : (glyphIdx % glyphList.length);
+      loadGlyphPuzzle();
+    }
+
+    function loadGlyphPuzzle() {
+      const item = glyphList[glyphIdx];
+      if (!item) return;
+      glyphState = { item, resolved: false, mistakes: 0, filled: null };
+      renderGlyphPuzzle(true);
+    }
+
+    function renderGlyphPuzzle(resetFb = false) {
+      if (!glyphState) return;
+      const { item, resolved, filled } = glyphState;
+      const { doc, pair, matchSub } = item;
+
+      document.getElementById('glyph-counter').textContent = `${glyphIdx + 1} / ${glyphList.length}`;
+      const badge = document.getElementById('glyph-difficulty-badge');
+      badge.textContent = glyphShowHint ? t('normalMode') : t('hardcoreBonus');
+      badge.className = glyphShowHint ? 'chip' : 'chip gold';
+
+      document.getElementById('glyph-meta-chips').innerHTML = `
+        <span class="chip gold">${doc.year}</span>
+        <span class="chip">${escapeHtml(doc.author)}</span>
+        <span class="chip">${escapeHtml(doc.title)}</span>
+        <span class="chip mono">${escapeHtml(doc.corpus)}</span>
+        ${glyphDocFilter ? `<button class="filter-pill active" id="clr-doc-flt" style="padding:2px 8px;">✕ ${doc.id}</button>` : ''}
+      `;
+      const clr = document.getElementById('clr-doc-flt');
+      if (clr) clr.onclick = () => { glyphDocFilter = null; refreshGlyphList(true); };
+
+      const subIdx = pair.raw.indexOf(matchSub);
+      const shownSlot = filled ? (resolved ? matchSub : filled) : '?';
+      const slotCls = resolved ? 'glyph-slot correct' : 'glyph-slot';
+      const maskedWord = `<span class="target-word-wrap">${escapeHtml(pair.raw.slice(0, subIdx))}<span class="${slotCls}" id="active-slot-box">${escapeHtml(shownSlot)}</span>${escapeHtml(pair.raw.slice(subIdx + matchSub.length))}</span>`;
+
+      const pos = doc.raw.indexOf(pair.raw);
+      const sentEl = document.getElementById('glyph-sentence');
+      if (pos !== -1) {
+        sentEl.innerHTML = escapeHtml(doc.raw.slice(0, pos)) + maskedWord + escapeHtml(doc.raw.slice(pos + pair.raw.length));
+      } else {
+        sentEl.innerHTML = `${escapeHtml(doc.raw)}<div style="margin-top:8px;">${maskedWord}</div>`;
+      }
+
+      document.getElementById('glyph-modern-word').textContent = glyphShowHint ? pair.norm : '• • • • •';
+
+      const pal = document.getElementById('glyph-palette');
+      pal.innerHTML = GRAPHEMES.map(g => `
+        <button class="glyph-tile" data-gid="${g.id}" ${resolved ? 'disabled' : ''}>
+          <span class="key-hint">${g.key}</span>
+          <span class="big-char">${g.disp}</span>
+          <span class="char-name">${state.lang === 'de' ? g.nameDe : g.nameEn}</span>
+          <span class="char-val">${g.sound} · ${g.retired}</span>
+        </button>
+      `).join('');
+      pal.querySelectorAll('.glyph-tile').forEach(b => {
+        b.onclick = () => chooseGrapheme(b.dataset.gid);
+      });
+
+      if (resetFb) document.getElementById('glyph-feedback').className = 'feedback-box';
+    }
+
+    function chooseGrapheme(gid) {
+      if (!glyphState || glyphState.resolved) return;
+      const { item } = glyphState;
+      const fb = document.getElementById('glyph-feedback');
+      document.getElementById('glyph-fb-pair').innerHTML = `<span class="old">${escapeHtml(item.pair.raw)}</span><span>→</span><span class="new">${escapeHtml(item.pair.norm)}</span>`;
+      document.getElementById('glyph-fb-rule').textContent = state.lang === 'de' ? item.pair.ruleDe : item.pair.ruleEn;
+
+      if (gid === item.bucket) {
+        glyphState.resolved = true;
+        glyphState.filled = item.matchSub;
+        const pts = Math.round((glyphState.mistakes === 0 ? 30 : 15) * (glyphShowHint ? 1 : 1.5));
+        awardPoints(pts, [item.bucket]);
+        playTone('good');
+        fb.className = 'feedback-box show good';
+        document.getElementById('glyph-fb-title').textContent = `✓ ${t('correctMsg')} (+${pts})`;
+        renderGlyphPuzzle(false);
+      } else {
+        glyphState.mistakes += 1;
+        breakStreak();
+        playTone('bad');
+        fb.className = 'feedback-box show bad';
+        document.getElementById('glyph-fb-title').textContent = `✗ ${t('wrongMsg')}`;
+        const box = document.getElementById('active-slot-box');
+        if (box) {
+          box.classList.add('wrong');
+          box.textContent = GRAPHEME_MAP[gid].disp;
+          setTimeout(() => { if (!glyphState.resolved) { box.classList.remove('wrong'); box.textContent = '?'; } }, 460);
+        }
+      }
+    }
+
+    function revealGlyph() {
+      if (!glyphState || glyphState.resolved) return;
+      const { item } = glyphState;
+      glyphState.resolved = true;
+      glyphState.filled = item.matchSub;
+      breakStreak();
+      const fb = document.getElementById('glyph-feedback');
+      fb.className = 'feedback-box show';
+      document.getElementById('glyph-fb-title').textContent = t('revealedMsg');
+      document.getElementById('glyph-fb-pair').innerHTML = `<span class="old">${escapeHtml(item.pair.raw)}</span><span>→</span><span class="new">${escapeHtml(item.pair.norm)}</span>`;
+      document.getElementById('glyph-fb-rule').textContent = state.lang === 'de' ? item.pair.ruleDe : item.pair.ruleEn;
+      renderGlyphPuzzle(false);
+    }
+
+    // ==================== 6. MODE 2: RECHTSCHREIBREFORM ====================
+    let modIdx = 0, modGuided = true, modTyping = false, modState = null;
+
+    function makeGermanDistractors(raw, norm) {
+      const s = new Set();
+      const add = w => { if (w && w.toLowerCase() !== norm.toLowerCase()) s.add(w); };
+      add(raw);
+      if (norm.includes('ss')) add(norm.replace('ss', 'ß'));
+      if (norm.includes('ß')) add(norm.replace('ß', 'ss'));
+      if (norm.includes('fff')) add(norm.replace('fff', 'ff'));
+      if (norm.includes('ä')) add(norm.replace('ä', 'e'));
+      if (norm.includes('f') && raw.toLowerCase().includes('ph')) add(norm.replace(/f/i, 'ph'));
+      if (norm.startsWith('T') || norm.startsWith('t')) add(norm[0] + 'h' + norm.slice(1));
+      if (norm.includes('K')) add(norm.replace('K', 'C'));
+      if (norm.includes('ie')) add(norm.replace('ie', 'i'));
+      if (norm.includes('ei')) add(norm.replace('ei', 'ey'));
+      if (norm.endsWith('t')) add(norm + 'h');
+      add(norm + 'e');
+      add(norm.slice(0, -1) + 's');
+      add(norm + 'en');
+      add(norm.slice(0, -1) + 't');
+      return shuffle([norm, ...Array.from(s).slice(0, 3)]);
+    }
+
+    function loadModernize() {
+      const doc = MOD_DOCS[modIdx % MOD_DOCS.length];
+      // Tokenize raw text keeping separators and map words that appear in doc.pairs
+      const pairByRaw = new Map();
+      for (const p of doc.pairs) if (!pairByRaw.has(p.raw)) pairByRaw.set(p.raw, p);
+      const tokens = [];
+      let last = 0;
+      const re = /[A-Za-zÄÖÜäöüßæœîûôâê]+/g;
+      let wordIdx = 0;
+      const targets = new Map();
+      for (const m of doc.raw.matchAll(re)) {
+        if (m.index > last) tokens.push({ type: 'sep', text: doc.raw.slice(last, m.index) });
+        const w = m[0];
+        if (pairByRaw.has(w)) targets.set(wordIdx, pairByRaw.get(w));
+        tokens.push({ type: 'word', text: w, wIdx: wordIdx++ });
+        last = m.index + w.length;
+      }
+      if (last < doc.raw.length) tokens.push({ type: 'sep', text: doc.raw.slice(last) });
+
+      modState = { doc, tokens, targets, fixed: new Set(), selected: null, mistakes: 0, done: false };
+      document.getElementById('mod-dock').style.display = 'none';
+      document.getElementById('mod-feedback').className = 'feedback-box';
+      renderModernize();
+    }
+
+    function renderModernize() {
+      if (!modState) return;
+      const { doc, tokens, targets, fixed, selected, mistakes } = modState;
+      document.getElementById('mod-meta-chips').innerHTML = `
+        <span class="chip gold">${doc.year}</span>
+        <span class="chip">${escapeHtml(doc.author)}</span>
+        <span class="chip">${escapeHtml(doc.title)}</span>
+      `;
+      document.getElementById('mod-progress-label').textContent = `${fixed.size} / ${targets.size}`;
+      document.getElementById('mod-mistakes-label').textContent = `${mistakes} ${t('mistakesWord')}`;
+      document.getElementById('mod-progress-bar').style.width = `${targets.size ? Math.round((fixed.size / targets.size) * 100) : 0}%`;
+
+      const el = document.getElementById('mod-passage');
+      el.innerHTML = tokens.map(tok => {
+        if (tok.type === 'sep') return escapeHtml(tok.text);
+        const pair = targets.get(tok.wIdx);
+        const isFixed = fixed.has(tok.wIdx);
+        let cls = 'word-tok';
+        if (isFixed) cls += ' fixed';
+        else if (pair) cls += ' needs-fix' + (modGuided ? ' guided' : '');
+        if (selected === tok.wIdx && !isFixed) cls += ' selected';
+        return `<span class="${cls}" data-widx="${tok.wIdx}">${escapeHtml(isFixed && pair ? pair.norm : tok.text)}</span>`;
+      }).join('');
+
+      el.querySelectorAll('.word-tok').forEach(span => {
+        span.onclick = () => {
+          if (modState.done) return;
+          const wi = Number(span.dataset.widx);
+          if (modState.fixed.has(wi)) return;
+          const pair = modState.targets.get(wi);
+          if (!pair) { playTone('click'); showToast(t('alreadyModernToast')); return; }
+          playTone('click');
+          modState.selected = wi;
+          renderModernize();
+          openModDock(wi, pair);
+        };
+      });
+    }
+
+    function openModDock(wi, pair) {
+      const dock = document.getElementById('mod-dock');
+      dock.style.display = 'block';
+      document.getElementById('mod-selected-raw').textContent = pair.raw;
+      document.getElementById('mod-rule-tag').textContent = `${GRAPHEME_MAP[normalizeGlyphBucket(pair.glyph)].disp}`;
+      const ch = document.getElementById('mod-choices');
+      const tw = document.getElementById('mod-type-wrap');
+      if (modTyping) {
+        ch.style.display = 'none'; tw.style.display = 'flex';
+        const inp = document.getElementById('mod-type-input'); inp.value = ''; inp.focus();
+      } else {
+        tw.style.display = 'none'; ch.style.display = 'grid';
+        const opts = makeGermanDistractors(pair.raw, pair.norm);
+        ch.innerHTML = opts.map(o => `<button class="choice-btn" data-opt="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('');
+        ch.querySelectorAll('.choice-btn').forEach(b => {
+          b.onclick = () => checkModChoice(wi, pair, b.dataset.opt, b);
+        });
+      }
+    }
+
+    function checkModChoice(wi, pair, chosen, btnEl) {
+      if (chosen.trim().toLowerCase() === pair.norm.toLowerCase()) {
+        playTone('good');
+        if (btnEl) btnEl.classList.add('correct');
+        modState.fixed.add(wi);
+        modState.selected = null;
+        awardPoints(modGuided ? 15 : 25, [pair.glyph]);
+        renderModernize();
+        if (modState.fixed.size >= modState.targets.size) finishModernize(false);
+        else if (modGuided) {
+          for (const [k, p] of modState.targets.entries()) {
+            if (!modState.fixed.has(k)) { modState.selected = k; renderModernize(); openModDock(k, p); return; }
+          }
+        } else { document.getElementById('mod-dock').style.display = 'none'; }
+      } else {
+        playTone('bad');
+        modState.mistakes += 1;
+        breakStreak();
+        if (btnEl) { btnEl.classList.add('wrong'); btnEl.disabled = true; }
+        renderModernize();
+      }
+    }
+
+    function finishModernize(auto) {
+      modState.done = true;
+      for (const k of modState.targets.keys()) modState.fixed.add(k);
+      document.getElementById('mod-dock').style.display = 'none';
+      renderModernize();
+      const fb = document.getElementById('mod-feedback');
+      fb.className = 'feedback-box show good';
+      const bonus = (!auto && modState.mistakes === 0) ? 40 : 0;
+      if (bonus) awardPoints(bonus);
+      document.getElementById('mod-fb-title').textContent = `✓ ${t('modCompleteTitle')}`;
+      document.getElementById('mod-fb-xp').textContent = bonus ? `+${bonus} Bonus!` : String(modState.doc.year);
+      document.getElementById('mod-fb-summary').innerHTML = `<strong>Standarddeutsch:</strong> ${escapeHtml(modState.doc.norm)}`;
+    }
+
+    // ==================== 7. MODE 3: ZEITREISE-DETEKTIV ====================
+    let eraIdx = 0, eraXray = false, eraSel = null, eraSub = false;
+
+    function loadEra() {
+      const doc = ERA_DECK[eraIdx % ERA_DECK.length];
+      eraSel = null; eraSub = false; eraXray = false;
+      document.getElementById('btn-era-xray').classList.remove('active');
+      document.getElementById('era-counter').textContent = `${(eraIdx % ERA_DECK.length) + 1} / ${ERA_DECK.length}`;
+      document.getElementById('era-hidden-id').textContent = 'KORPUS · ???';
+      document.getElementById('era-year-slider').value = 1812;
+      document.getElementById('era-year-slider').disabled = false;
+      document.getElementById('era-year-val').textContent = '1812';
+      document.getElementById('era-feedback').className = 'feedback-box';
+      document.getElementById('btn-era-submit').style.display = 'inline-flex';
+      document.getElementById('btn-era-next').style.display = 'none';
+      renderEraExcerpt(); renderEraOptions();
+    }
+
+    function renderEraExcerpt() {
+      const doc = ERA_DECK[eraIdx % ERA_DECK.length];
+      const el = document.getElementById('era-excerpt');
+      const census = document.getElementById('era-census-chips');
+      if (!eraXray) { el.textContent = doc.raw; census.innerHTML = ''; return; }
+
+      let html = escapeHtml(doc.raw)
+        .replace(/\b(Th[a-zäöüß]+|[A-Za-zäöüß]+th\b)/g, '<span class="xray-th">$1</span>')
+        .replace(/([A-Za-zäöüß]*ß[A-Za-zäöüß]*)/g, '<span class="xray-ss">$1</span>')
+        .replace(/([A-Za-zäöüß]*[îûæœôâ][A-Za-zäöüß]*|\bdaz\b|\bsaz\b|\buuas\b|\bscein\b)/gi, '<span class="xray-mhd">$1</span>')
+        .replace(/\b(vnd|bey|seyn|auff|inn|yhm|Cultur|Caffee|Epheu|Delphin|Photo|Schiffahrt)\b/g, '<span class="xray-fnhd">$1</span>');
+      el.innerHTML = html;
+
+      const tags = [];
+      if (/\bTh|th\b/.test(doc.raw)) tags.push('<span class="chip gold mono">th</span>');
+      if (/ß/.test(doc.raw)) tags.push('<span class="chip crimson mono">ß</span>');
+      if (/[îûæœô]|\bdaz\b|\buuas\b/.test(doc.raw)) tags.push('<span class="chip violet mono">î/æ/z/uu</span>');
+      if (/\b(vnd|bey|seyn|auff|inn)\b/.test(doc.raw)) tags.push('<span class="chip cyan mono">vnd/ey/ff</span>');
+      if (/\b(Cultur|Caffee|Epheu|Delphin|Photo)\b/.test(doc.raw)) tags.push('<span class="chip gold mono">C/ph</span>');
+      census.innerHTML = tags.join('');
+    }
+
+    function renderEraOptions() {
+      const doc = ERA_DECK[eraIdx % ERA_DECK.length];
+      const grid = document.getElementById('era-options');
+      grid.innerHTML = ERAS.map(e => {
+        let cls = 'era-card';
+        if (eraSel === e.id) cls += ' selected';
+        if (eraSub) {
+          if (e.id === doc.era) cls += ' correct';
+          else if (eraSel === e.id) cls += ' wrong';
+        }
+        return `<button class="${cls}" data-era="${e.id}" ${eraSub ? 'disabled' : ''}>
+          <div class="era-span">${e.span}</div>
+          <div class="era-name">${state.lang === 'de' ? e.nameDe : e.nameEn}</div>
+          <div class="era-clue">${state.lang === 'de' ? e.clueDe : e.clueEn}</div>
+        </button>`;
+      }).join('');
+      grid.querySelectorAll('.era-card').forEach(b => {
+        b.onclick = () => {
+          if (eraSub) return;
+          playTone('click');
+          eraSel = b.dataset.era;
+          const eObj = ERAS.find(x => x.id === eraSel);
+          if (eObj) {
+            const mid = Math.round((eObj.min + eObj.max) / 2);
+            document.getElementById('era-year-slider').value = mid;
+            document.getElementById('era-year-val').textContent = String(mid);
+          }
+          renderEraOptions();
+        };
+      });
+    }
+
+    function submitEra() {
+      if (!eraSel) { showToast(t('selectEraFirst')); return; }
+      const doc = ERA_DECK[eraIdx % ERA_DECK.length];
+      const guessY = Number(document.getElementById('era-year-slider').value);
+      const diff = Math.abs(guessY - doc.year);
+      const right = eraSel === doc.era;
+      eraSub = true; eraXray = true;
+      document.getElementById('btn-era-xray').classList.add('active');
+      document.getElementById('era-year-slider').disabled = true;
+      document.getElementById('era-hidden-id').textContent = `${doc.corpus} · ${doc.year}`;
+      document.getElementById('btn-era-submit').style.display = 'none';
+      document.getElementById('btn-era-next').style.display = 'inline-flex';
+
+      const yearPts = Math.max(0, Math.round(60 - diff * 0.4));
+      const total = (right ? 60 : 0) + yearPts;
+      if (right) { playTone('good'); awardPoints(total); }
+      else { playTone('bad'); breakStreak(); if (yearPts) { state.score += yearPts; saveState(); updateHUD(); } }
+
+      const fb = document.getElementById('era-feedback');
+      fb.className = `feedback-box show ${right ? 'good' : 'bad'}`;
+      document.getElementById('era-fb-title').textContent = right ? (diff <= 30 ? `★ ${t('eraExact')}` : `✓ ${t('eraClose')}`) : `✗ ${t('eraMiss')}`;
+      document.getElementById('era-fb-points').textContent = `+${total} XP (±${diff} J.)`;
+      document.getElementById('era-fb-details').innerHTML = `
+        <strong>${escapeHtml(doc.author)}</strong> — <em>${escapeHtml(doc.title)}</em> (${doc.year})<br>
+        <span class="chip gold" style="margin-top:6px;">${escapeHtml(state.lang === 'de' ? doc.orthLabelDe : doc.orthLabelEn)}</span><br>
+        <span style="display:inline-block; margin-top:6px;">${escapeHtml(state.lang === 'de' ? doc.notesDe : doc.notesEn)}</span>
+      `;
+      renderEraExcerpt(); renderEraOptions();
+    }
+
+    // ==================== 8. MODE 4: DIALEKT-KOMPASS & BRÖTCHEN-BINGO ====================
+    let dialIdx = 0, dialAnswered = false, dialPicked = null;
+
+    function loadDialect() {
+      const q = DIALECT_DECK[dialIdx % DIALECT_DECK.length];
+      dialAnswered = false; dialPicked = null;
+      document.getElementById('dialect-counter').textContent = `${(dialIdx % DIALECT_DECK.length) + 1} / ${DIALECT_DECK.length}`;
+      document.getElementById('dialect-quote').textContent = `„${q.quote}“`;
+      document.getElementById('dialect-source-chip').textContent = 'Wenker / AdA · ???';
+      document.getElementById('dialect-feedback').className = 'feedback-box';
+      document.getElementById('btn-dialect-next').style.display = 'none';
+      renderDialectControls();
+    }
+
+    function renderDialectControls() {
+      const q = DIALECT_DECK[dialIdx % DIALECT_DECK.length];
+      // Update SVG map regions
+      document.querySelectorAll('#dach-map .map-region').forEach(g => {
+        const rid = g.dataset.region;
+        g.classList.remove('correct', 'wrong');
+        if (dialAnswered) {
+          if (rid === q.region) g.classList.add('correct');
+          else if (rid === dialPicked) g.classList.add('wrong');
+        }
+      });
+
+      const grid = document.getElementById('dialect-region-btns');
+      grid.innerHTML = REGIONS.map(r => {
+        let cls = 'region-btn';
+        if (dialAnswered) {
+          if (r.id === q.region) cls += ' correct';
+          else if (r.id === dialPicked) cls += ' wrong';
+        }
+        return `<button class="${cls}" data-reg="${r.id}" ${dialAnswered ? 'disabled' : ''}>
+          <strong>${state.lang === 'de' ? r.nameDe : r.nameEn}</strong>
+          <span>${r.area}</span>
+        </button>`;
+      }).join('');
+      grid.querySelectorAll('.region-btn').forEach(b => {
+        b.onclick = () => guessDialect(b.dataset.reg);
+      });
+    }
+
+    function guessDialect(rid) {
+      if (dialAnswered) return;
+      const q = DIALECT_DECK[dialIdx % DIALECT_DECK.length];
+      dialAnswered = true; dialPicked = rid;
+      const right = rid === q.region;
+      const regObj = REGION_MAP[q.region];
+      const regName = state.lang === 'de' ? regObj.nameDe : regObj.nameEn;
+
+      if (right) { playTone('good'); awardPoints(35); }
+      else { playTone('bad'); breakStreak(); }
+
+      const fb = document.getElementById('dialect-feedback');
+      fb.className = `feedback-box show ${right ? 'good' : 'bad'}`;
+      document.getElementById('dialect-source-chip').textContent = q.source;
+      document.getElementById('dialect-fb-title').textContent = right ? `✓ ${t('dialectRight')} (${regName} · +35)` : `✗ ${t('dialectWrong')} ${regName}`;
+      document.getElementById('dialect-fb-std').textContent = q.standard;
+      document.getElementById('dialect-fb-clue').textContent = state.lang === 'de' ? q.clueDe : q.clueEn;
+      document.getElementById('btn-dialect-next').style.display = 'inline-flex';
+      renderDialectControls();
+    }
+
+    document.querySelectorAll('#dach-map .map-region').forEach(g => {
+      g.onclick = () => guessDialect(g.dataset.region);
+    });
+
+    // Mode 4B: Regional Brötchen-Bingo Match
+    let bingoPairs = [], bingoLeft = [], bingoRight = [], bingoSelL = null, bingoSelR = null, bingoSolved = new Set(), bingoCombo = 1;
+
+    function startBingo() {
+      const pool = shuffle(REGIONAL_MATCH);
+      const chosen = [], usedStd = new Set();
+      for (const p of pool) {
+        if (usedStd.has(p.std)) continue;
+        usedStd.add(p.std); chosen.push(p);
+        if (chosen.length === 6) break;
+      }
+      bingoPairs = chosen;
+      bingoLeft = chosen.map((p, i) => ({ ...p, pid: i }));
+      bingoRight = shuffle(chosen.map((p, i) => ({ ...p, pid: i })));
+      bingoSelL = null; bingoSelR = null; bingoSolved = new Set();
+      renderBingo();
+    }
+
+    function renderBingo() {
+      document.getElementById('bingo-combo').textContent = `Combo ×${bingoCombo}`;
+      document.getElementById('bingo-cleared').textContent = `${bingoSolved.size} / ${bingoPairs.length}`;
+      const lEl = document.getElementById('bingo-left'), rEl = document.getElementById('bingo-right');
+      lEl.innerHTML = bingoLeft.map(x => `<button class="match-tile ${bingoSolved.has(x.pid) ? 'matched' : ''} ${bingoSelL === x.pid ? 'selected' : ''}" data-bl="${x.pid}" ${bingoSolved.has(x.pid) ? 'disabled' : ''}>
+        <span>${escapeHtml(x.term)}</span>
+        <span class="chip mono" style="font-size:0.68rem;">${escapeHtml(x.region)}</span>
+      </button>`).join('');
+      rEl.innerHTML = bingoRight.map(x => `<button class="match-tile ${bingoSolved.has(x.pid) ? 'matched' : ''} ${bingoSelR === x.pid ? 'selected' : ''}" data-br="${x.pid}" ${bingoSolved.has(x.pid) ? 'disabled' : ''}>
+        <span>${escapeHtml(x.std)}</span>
+      </button>`).join('');
+      lEl.querySelectorAll('[data-bl]').forEach(b => b.onclick = () => pickBingo('l', Number(b.dataset.bl)));
+      rEl.querySelectorAll('[data-br]').forEach(b => b.onclick = () => pickBingo('r', Number(b.dataset.br)));
+    }
+
+    function pickBingo(side, pid) {
+      if (bingoSolved.has(pid)) return;
+      playTone('click');
+      if (side === 'l') bingoSelL = pid; else bingoSelR = pid;
+      if (bingoSelL !== null && bingoSelR !== null) {
+        if (bingoSelL === bingoSelR) {
+          const item = bingoPairs[pid];
+          bingoSolved.add(pid);
+          const pts = 10 * bingoCombo;
+          awardPoints(pts);
+          bingoCombo = Math.min(8, bingoCombo + 1);
+          playTone('good');
+          const lm = document.getElementById('bingo-last-match');
+          lm.style.display = 'inline-flex';
+          lm.textContent = `${item.term} (${item.region}) = ${item.std} (+${pts})`;
+          bingoSelL = null; bingoSelR = null; renderBingo();
+          if (bingoSolved.size === bingoPairs.length) setTimeout(startBingo, 600);
+        } else {
+          playTone('bad'); bingoCombo = 1; breakStreak();
+          const lb = document.querySelector(`[data-bl="${bingoSelL}"]`), rb = document.querySelector(`[data-br="${bingoSelR}"]`);
+          if (lb) lb.classList.add('wrong'); if (rb) rb.classList.add('wrong');
+          bingoSelL = null; bingoSelR = null;
+          setTimeout(renderBingo, 340);
+        }
+      } else renderBingo();
+    }
+
+    // ==================== 9. MODE 5: CODEX & PARALLEL CORPUS ====================
+    let readerDiffOn = true;
+
+    function renderCodexLetters() {
+      const grid = document.getElementById('codex-grid');
+      grid.innerHTML = GRAPHEMES.map(g => {
+        const cnt = state.glyphProgress[g.id] || 0;
+        const unlocked = cnt >= 2;
+        const seenEx = new Set();
+        const exs = ALL_GLYPH_PUZZLES.filter(p => {
+          if (p.bucket !== g.id) return false;
+          const k = p.pair.raw.toLowerCase();
+          if (seenEx.has(k)) return false;
+          seenEx.add(k);
+          return true;
+        }).slice(0, 4);
+        return `<div class="codex-card ${unlocked ? 'unlocked' : ''}">
+          <div class="codex-top">
+            <div class="codex-char">${g.disp}</div>
+            <div>
+              <div style="font-weight:700;">${state.lang === 'de' ? g.nameDe : g.nameEn}</div>
+              <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--muted);">${g.sound} · bis ${g.retired}</div>
+              <span class="chip ${unlocked ? 'emerald' : ''}" style="font-size:0.7rem; padding:2px 7px; margin-top:4px;">
+                ${unlocked ? `⚜ ${t('unlockedSeal')} (${cnt})` : `${t('lockedSeal')} (${cnt}/2)`}
+              </span>
+            </div>
+          </div>
+          <p class="codex-desc">${state.lang === 'de' ? g.ruleDe : g.ruleEn}</p>
+          <div class="codex-examples">
+            ${exs.map(e => `<span class="chip" style="font-family:var(--font-serif);">${escapeHtml(e.pair.raw)} → ${escapeHtml(e.pair.norm)}</span>`).join('')}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderCorpusSelect() {
+      const sel = document.getElementById('corpus-select');
+      const prev = sel.value;
+      sel.innerHTML = DOCS.map(d => `<option value="${d.id}">${d.year} · ${escapeHtml(d.author)} — ${escapeHtml(d.title)}</option>`).join('');
+      if (prev && DOCS.some(d => d.id === prev)) sel.value = prev;
+      renderReaderDoc();
+    }
+
+    function renderReaderDoc() {
+      const doc = DOCS.find(d => d.id === document.getElementById('corpus-select').value) || DOCS[0];
+      document.getElementById('reader-meta-chips').innerHTML = `
+        <span class="chip gold">${doc.year}</span>
+        <span class="chip mono">${escapeHtml(doc.corpus)}</span>
+        <span class="chip">${escapeHtml(doc.author)}</span>
+        <span class="chip emerald">Public Domain</span>
+      `;
+      document.getElementById('reader-notes').textContent = state.lang === 'de' ? doc.notesDe : doc.notesEn;
+      document.getElementById('pane-raw-orth').textContent = state.lang === 'de' ? doc.orthLabelDe : doc.orthLabelEn;
+
+      const rawEl = document.getElementById('pane-raw-body'), normEl = document.getElementById('pane-norm-body');
+      if (!readerDiffOn) { rawEl.textContent = doc.raw; normEl.textContent = doc.norm; return; }
+      const rawSet = new Set(doc.pairs.map(p => p.raw));
+      const normSet = new Set(doc.pairs.map(p => p.norm));
+      const hi = (txt, set, cls) => txt.replace(/[A-Za-zÄÖÜäöüßæœîûôâê]+/g, m => set.has(m) ? `<span class="${cls}">${escapeHtml(m)}</span>` : escapeHtml(m));
+      rawEl.innerHTML = hi(doc.raw, rawSet, 'diff-old');
+      normEl.innerHTML = hi(doc.norm, normSet, 'diff-new');
+    }
+
+    // ==================== 10. WIRING & INIT ====================
+    let currentMode = 'glyph';
+    function switchMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.querySelectorAll('.mode-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${mode}`));
+      if (mode === 'codex') { renderCodexLetters(); renderReaderDoc(); }
+      if (mode === 'dialect' && !bingoPairs.length) startBingo();
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
+      });
+      document.getElementById('btn-lang').textContent = state.lang === 'de' ? 'DE / EN' : 'EN / DE';
+      document.getElementById('btn-sound').textContent = state.sound ? '🔊' : '🔇';
+      document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('footer-stats-summary').textContent = state.lang === 'de'
+        ? `${DOCS.length} Texte (814–1988) · ${ALL_GLYPH_PUZZLES.length} Rätsel · ${DIALECTS.length} Dialekte · ${REGIONAL_MATCH.length} Regionalwörter`
+        : `${DOCS.length} texts (814–1988) · ${ALL_GLYPH_PUZZLES.length} puzzles · ${DIALECTS.length} dialects · ${REGIONAL_MATCH.length} regional terms`;
+      updateHUD();
+      renderGlyphPuzzle(false);
+      renderModernize();
+      renderEraOptions();
+      renderDialectControls();
+      renderCodexLetters();
+      renderCorpusSelect();
+    }
+
+    document.querySelectorAll('.mode-tab').forEach(b => b.onclick = () => { playTone('click'); switchMode(b.dataset.mode); });
+    document.getElementById('btn-lang').onclick = () => { state.lang = state.lang === 'de' ? 'en' : 'de'; saveState(); applyI18n(); };
+    document.getElementById('btn-sound').onclick = () => { state.sound = !state.sound; saveState(); document.getElementById('btn-sound').textContent = state.sound ? '🔊' : '🔇'; };
+    document.getElementById('btn-theme').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = state.theme; saveState(); document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀️' : '🌙'; };
+
+    // Mode 1 events
+    document.querySelectorAll('#glyph-filters .filter-pill').forEach(b => {
+      b.onclick = () => {
+        playTone('click');
+        document.querySelectorAll('#glyph-filters .filter-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        glyphFilter = b.dataset.filter;
+        refreshGlyphList(true);
+      };
+    });
+    document.getElementById('btn-glyph-clue').onclick = () => { glyphShowHint = !glyphShowHint; document.getElementById('btn-glyph-clue').classList.toggle('active', glyphShowHint); renderGlyphPuzzle(false); };
+    document.getElementById('btn-glyph-reveal').onclick = revealGlyph;
+    document.getElementById('btn-glyph-next').onclick = () => { playTone('click'); glyphIdx = (glyphIdx + 1) % glyphList.length; loadGlyphPuzzle(); };
+    document.getElementById('btn-glyph-open-doc').onclick = () => {
+      if (!glyphState) return;
+      switchMode('codex');
+      document.querySelector('[data-codex-tab="reader"]').click();
+      document.getElementById('corpus-select').value = glyphState.item.doc.id;
+      renderReaderDoc();
+    };
+
+    // Mode 2 events
+    document.getElementById('btn-mod-guided').onclick = () => { modGuided = true; document.getElementById('btn-mod-guided').classList.add('active'); document.getElementById('btn-mod-expert').classList.remove('active'); renderModernize(); };
+    document.getElementById('btn-mod-expert').onclick = () => { modGuided = false; document.getElementById('btn-mod-expert').classList.add('active'); document.getElementById('btn-mod-guided').classList.remove('active'); renderModernize(); };
+    document.getElementById('btn-mod-type').onclick = () => { modTyping = !modTyping; document.getElementById('btn-mod-type').classList.toggle('active', modTyping); if (modState && modState.selected !== null) openModDock(modState.selected, modState.targets.get(modState.selected)); };
+    document.getElementById('btn-mod-type-submit').onclick = () => {
+      if (!modState || modState.selected === null) return;
+      checkModChoice(modState.selected, modState.targets.get(modState.selected), document.getElementById('mod-type-input').value, null);
+    };
+    document.getElementById('mod-type-input').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-mod-type-submit').click(); });
+    document.getElementById('btn-mod-solve-all').onclick = () => finishModernize(true);
+    document.getElementById('btn-mod-next').onclick = () => { playTone('click'); modIdx = (modIdx + 1) % MOD_DOCS.length; loadModernize(); };
+
+    // Mode 3 events
+    document.getElementById('btn-era-xray').onclick = () => { eraXray = !eraXray; document.getElementById('btn-era-xray').classList.toggle('active', eraXray); renderEraExcerpt(); };
+    document.getElementById('era-year-slider').oninput = e => { document.getElementById('era-year-val').textContent = e.target.value; };
+    document.getElementById('btn-era-submit').onclick = submitEra;
+    document.getElementById('btn-era-next').onclick = () => { playTone('click'); eraIdx = (eraIdx + 1) % ERA_DECK.length; loadEra(); };
+
+    // Mode 4 events
+    document.querySelectorAll('[data-dtab]').forEach(b => {
+      b.onclick = () => {
+        playTone('click');
+        document.querySelectorAll('[data-dtab]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const tab = b.dataset.dtab;
+        document.getElementById('dialect-quiz-view').style.display = tab === 'quiz' ? 'block' : 'none';
+        document.getElementById('dialect-bingo-view').style.display = tab === 'bingo' ? 'block' : 'none';
+        if (tab === 'bingo' && !bingoPairs.length) startBingo();
+      };
+    });
+    document.getElementById('btn-dialect-next').onclick = () => { playTone('click'); dialIdx = (dialIdx + 1) % DIALECT_DECK.length; loadDialect(); };
+    document.getElementById('btn-bingo-new').onclick = () => { playTone('click'); startBingo(); };
+
+    // Mode 5 events
+    document.querySelectorAll('[data-codex-tab]').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('[data-codex-tab]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const tab = b.dataset.codexTab;
+        document.getElementById('codex-letters-view').style.display = tab === 'letters' ? 'block' : 'none';
+        document.getElementById('codex-reader-view').style.display = tab === 'reader' ? 'block' : 'none';
+        if (tab === 'reader') renderReaderDoc();
+      };
+    });
+    document.getElementById('corpus-select').onchange = renderReaderDoc;
+    document.getElementById('btn-reader-diff').onclick = () => { readerDiffOn = !readerDiffOn; document.getElementById('btn-reader-diff').classList.toggle('active', readerDiffOn); renderReaderDoc(); };
+    document.getElementById('btn-practice-doc').onclick = () => {
+      glyphDocFilter = document.getElementById('corpus-select').value;
+      glyphFilter = 'all';
+      document.querySelectorAll('#glyph-filters .filter-pill').forEach(x => x.classList.toggle('active', x.dataset.filter === 'all'));
+      switchMode('glyph');
+      refreshGlyphList(true);
+    };
+
+    // Keyboard shortcuts 1–9, 0 & Enter in Mode 1
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (currentMode === 'glyph') {
+        const g = GRAPHEMES.find(x => x.key === e.key);
+        if (g && glyphState && !glyphState.resolved) chooseGrapheme(g.id);
+        else if (e.key === 'Enter' && glyphState && glyphState.resolved) document.getElementById('btn-glyph-next').click();
+      }
+    });
+
+    document.documentElement.dataset.theme = state.theme;
+    applyI18n();
+    refreshGlyphList(true);
+    loadModernize();
+    loadEra();
+    loadDialect();
+  })();
+  </script>
+<script>
+  /* Exit link to the Хрумки page: shown only on the published site, hidden when the file is opened locally. */
+  (function () {
+    try {
+      if (/\.github\.io$/.test(location.hostname)) document.getElementById('xpy-exit').style.display = 'block';
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>
