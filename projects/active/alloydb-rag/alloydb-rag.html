@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlloyDB RAG Advisor — Materials &amp; CALPHAD Literature Q&amp;A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1018;
+      --bg-card: rgba(17, 24, 39, 0.84);
+      --bg-alt: rgba(30, 41, 59, 0.55);
+      --ink: #e8edf5;
+      --muted: #9aa7bd;
+      --subtle: #6e7d96;
+      --border: rgba(148, 163, 184, 0.16);
+      --copper: #e07a38;     /* sintered magnet / copper coil */
+      --cobalt: #4ea8de;     /* synchrotron / XRD trace */
+      --good: #34d399;
+      --bad: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.68;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Lab blueprint grid + subtle metallurgical glow */
+    .lab-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        radial-gradient(ellipse at 14% 18%, rgba(224, 122, 56, 0.09) 0%, transparent 45%),
+        radial-gradient(ellipse at 86% 72%, rgba(78, 168, 222, 0.08) 0%, transparent 48%);
+      background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+    }
+
+    /* Fixed subtle SVG lab equipment watermarks (VSM loop + XRD peaks + Crystal lattice) */
+    .bg-instrument {
+      position: fixed; z-index: 0; pointer-events: none; opacity: 0.14;
+    }
+    .bg-vsm { top: 8%; right: -2%; width: 390px; }
+    .bg-xrd { bottom: 4%; left: -1%; width: 460px; opacity: 0.12; }
+    .bg-lattice { top: 44%; left: 3%; width: 220px; opacity: 0.09; }
+
+    /* Floating formula margin notes */
+    .formula-float {
+      position: fixed; z-index: 0; pointer-events: none;
+      font-family: "JetBrains Mono", monospace; font-size: 0.76rem;
+      color: rgba(154, 167, 189, 0.22); letter-spacing: 0.02em;
+    }
+    .f1 { top: 22%; left: 3.5%; }
+    .f2 { top: 62%; right: 3.5%; text-align: right; }
+    .f3 { bottom: 14%; right: 4%; text-align: right; }
+
+    .wrap { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top bar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      font-size: 0.86rem; flex-wrap: wrap; gap: 12px;
+    }
+    .back-link {
+      color: var(--muted); text-decoration: none;
+      font-family: "JetBrains Mono", monospace; font-size: 0.82rem;
+    }
+    .back-link:hover { color: var(--copper); }
+    .nav-pills { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-pills a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav-pills a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 0.76rem;
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--copper);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+      line-height: 1.13; font-weight: 700; margin-bottom: 18px; max-width: 820px;
+    }
+    .subtitle {
+      font-size: 1.08rem; color: var(--muted); max-width: 720px; margin-bottom: 28px;
+    }
+
+    /* Formula strip */
+    .formula-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px; margin-bottom: 34px;
+    }
+    .eq-chip {
+      background: var(--bg-alt); border: 1px solid var(--border);
+      border-left: 2px solid var(--cobalt); border-radius: 6px;
+      padding: 10px 13px; font-family: "JetBrains Mono", monospace; font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+    .eq-chip span { display: block; font-size: 0.68rem; color: var(--subtle); margin-bottom: 3px; text-transform: uppercase; }
+
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 38px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+      border-radius: 6px; font-size: 0.88rem; font-weight: 600; text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--copper); color: #0b1018; }
+    .btn-primary:hover { background: #ec8b4c; }
+    .btn-ghost { background: var(--bg-card); color: var(--ink); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px;
+    }
+    .kpi {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 16px 18px; backdrop-filter: blur(6px);
+    }
+    .kpi-val {
+      font-family: "Playfair Display", serif; font-size: 1.9rem; font-weight: 700; line-height: 1.1;
+    }
+    .kpi-val span {
+      font-family: "JetBrains Mono", monospace; font-size: 0.92rem; color: var(--copper); font-weight: 500;
+    }
+    .kpi-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+    /* Sections */
+    section { padding: 54px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.75rem; font-weight: 600; margin-bottom: 8px;
+    }
+    .sec-sub { color: var(--muted); font-size: 0.96rem; max-width: 720px; margin-bottom: 24px; }
+    code {
+      font-family: "JetBrains Mono", monospace; font-size: 0.82em;
+      background: rgba(148, 163, 184, 0.14); padding: 2px 6px; border-radius: 4px; color: #f1f5f9;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 4px;
+      background: var(--bg-alt); border: 1px solid var(--border);
+      padding: 4px; border-radius: 8px; margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; font-family: inherit;
+    }
+    .tab-btn.active { background: rgba(224, 122, 56, 0.18); color: #fff; border: 1px solid rgba(224, 122, 56, 0.35); }
+
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 24px; backdrop-filter: blur(8px);
+    }
+    .bar-row {
+      display: grid; grid-template-columns: 220px 1fr 1fr; gap: 16px; align-items: center;
+      padding: 13px 0; border-bottom: 1px solid var(--border);
+    }
+    .bar-row:last-child { border-bottom: none; }
+    .model-name { font-weight: 600; font-size: 0.94rem; }
+    .model-meta { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; color: var(--subtle); }
+    .metric-top {
+      display: flex; justify-content: space-between;
+      font-family: "JetBrains Mono", monospace; font-size: 0.77rem; color: var(--muted); margin-bottom: 5px;
+    }
+    .track { height: 8px; background: rgba(148, 163, 184, 0.15); border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 99px; }
+    .fill-good { background: var(--good); }
+    .fill-copper { background: var(--copper); }
+    .fill-cobalt { background: var(--cobalt); }
+
+    .caveat {
+      margin-top: 16px; padding: 13px 15px; border-radius: 6px;
+      background: rgba(15, 23, 42, 0.7); border-left: 3px solid var(--copper);
+      font-size: 0.85rem; color: var(--muted);
+    }
+
+    /* Evidence cases */
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .case-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 22px; backdrop-filter: blur(6px);
+    }
+    .tag {
+      display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+      padding: 3px 8px; border-radius: 4px; margin-bottom: 10px;
+    }
+    .tag-bad { background: rgba(248, 113, 113, 0.14); color: var(--bad); border: 1px solid rgba(248, 113, 113, 0.3); }
+    .tag-good { background: rgba(52, 211, 153, 0.14); color: var(--good); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .case-card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+    .case-card p { font-size: 0.9rem; color: var(--muted); }
+    .quote {
+      margin-top: 12px; padding: 12px 14px; border-radius: 6px;
+      background: rgba(11, 16, 24, 0.85); border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace; font-size: 0.77rem; color: #e2e8f0;
+    }
+
+    /* Pipeline */
+    .pipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .pipe-step {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 16px;
+    }
+    .step-num { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--cobalt); margin-bottom: 6px; }
+    .pipe-step h4 { font-size: 0.93rem; margin-bottom: 4px; }
+    .pipe-step p { font-size: 0.82rem; color: var(--muted); }
+
+    /* Code */
+    .code-wrap { position: relative; }
+    pre {
+      background: #06090f; border: 1px solid var(--border); border-radius: 8px;
+      padding: 18px 20px; overflow-x: auto;
+      font-family: "JetBrains Mono", monospace; font-size: 0.82rem; color: #e2e8f0;
+    }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(30, 41, 59, 0.9); color: var(--ink);
+      border: 1px solid var(--border); border-radius: 5px;
+      padding: 4px 10px; font-family: "JetBrains Mono", monospace; font-size: 0.74rem; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--copper); color: var(--copper); }
+
+    /* Corpus Table */
+    table {
+      width: 100%; border-collapse: collapse; font-size: 0.88rem;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    th {
+      background: rgba(30, 41, 59, 0.65); color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    td a { color: var(--cobalt); text-decoration: none; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; }
+    td a:hover { text-decoration: underline; color: var(--copper); }
+
+    footer {
+      padding: 34px 0 50px; color: var(--subtle); font-size: 0.84rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .bar-row, .split-2 { grid-template-columns: 1fr; }
+      .bg-instrument, .formula-float { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Blueprint grid + subtle lab instruments (VSM, XRD, Lattice) -->
+  <div class="lab-grid"></div>
+
+  <!-- VSM M(H) Hysteresis Loop + BHmax quadrant -->
+  <svg class="bg-instrument bg-vsm" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="20" y1="130" x2="300" y2="130" stroke="#4ea8de" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="160" y1="15" x2="160" y2="245" stroke="#4ea8de" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="85" y="55" width="75" height="75" fill="rgba(224,122,56,0.18)" stroke="#e07a38" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M 35 210 C 75 210, 92 200, 102 130 C 112 60, 135 44, 285 44" stroke="#e07a38" stroke-width="2.2"/>
+    <path d="M 285 44 C 245 44, 228 56, 218 130 C 208 204, 185 210, 35 210" stroke="#4ea8de" stroke-width="2.2"/>
+    <text x="108" y="88" fill="#e07a38" font-family="JetBrains Mono, monospace" font-size="11">BHmax</text>
+    <text x="275" y="122" fill="#9aa7bd" font-family="JetBrains Mono, monospace" font-size="10">H</text>
+    <text x="166" y="26" fill="#9aa7bd" font-family="JetBrains Mono, monospace" font-size="10">M</text>
+  </svg>
+
+  <!-- XRD Diffraction Pattern -->
+  <svg class="bg-instrument bg-xrd" viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline points="10,132 55,131 62,126 67,48 72,127 80,131 122,130 128,84 134,130 165,131 172,22 179,130 220,131 226,95 232,131 278,131 284,60 290,131 350,131 356,102 362,131 410,132"
+              stroke="#4ea8de" stroke-width="1.8" stroke-linejoin="round"/>
+    <line x1="10" y1="133" x2="410" y2="133" stroke="#9aa7bd" stroke-width="1"/>
+    <text x="176" y="18" fill="#e07a38" font-family="JetBrains Mono, monospace" font-size="10">(hkl)</text>
+    <text x="366" y="146" fill="#9aa7bd" font-family="JetBrains Mono, monospace" font-size="10">2θ (°)</text>
+  </svg>
+
+  <!-- Tetragonal unit cell wireframe -->
+  <svg class="bg-instrument bg-lattice" viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="35" y="45" width="85" height="135" stroke="#9aa7bd" stroke-width="1.2"/>
+    <rect x="65" y="25" width="85" height="135" stroke="#9aa7bd" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="35" y1="45" x2="65" y2="25" stroke="#9aa7bd" stroke-width="1.2"/>
+    <line x1="120" y1="45" x2="150" y2="25" stroke="#9aa7bd" stroke-width="1.2"/>
+    <line x1="35" y1="180" x2="65" y2="160" stroke="#9aa7bd" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="120" y1="180" x2="150" y2="160" stroke="#9aa7bd" stroke-width="1.2"/>
+    <circle cx="35" cy="45" r="4" fill="#e07a38"/>
+    <circle cx="120" cy="45" r="4" fill="#e07a38"/>
+    <circle cx="78" cy="112" r="5" fill="#4ea8de"/>
+    <circle cx="150" cy="160" r="4" fill="#e07a38"/>
+  </svg>
+
+  <!-- Subtle physics/CALPHAD margin formulas -->
+  <div class="formula-float f1">H_int = H_applied − N·M</div>
+  <div class="formula-float f2">ΔΔG = ΔG_f^SISSO − ΔG*_f,median</div>
+  <div class="formula-float f3">2d·sin(θ) = nλ · λ = 0.738012 Å</div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../alloy-lab-database/alloy-lab-database.html">← Back to Alloy Lab Database</a>
+      <nav class="nav-pills">
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#evidence">Evidence Discipline</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#corpus">Zenodo Corpus</a>
+      </nav>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="eyebrow">Alloy Lab Database · Scientific RAG Benchmark</div>
+      <h1>AlloyDB RAG Advisor: asking local &amp; cloud models about real lab data.</h1>
+      <p class="subtitle">
+        A retrieval-augmented literature advisor over my seven open Zenodo drafts (nine files) on alloy synthesis,
+        XRD/VSM/SEM characterization, CALPHAD binary ensembles, and SISSO screening—tested across
+        32 logged RAGAS runs and cross-family judges.
+      </p>
+
+      <div class="formula-strip">
+        <div class="eq-chip"><span>Stage 1 · Mixing Enthalpy</span>Ω_ij = 4 × ΔH_AB^mix</div>
+        <div class="eq-chip"><span>Stage 2 · VSM Shearing</span>H_int = H_applied − N·M</div>
+        <div class="eq-chip"><span>Stage 2 · SRM 660b XRD</span>a = 4.1568 Å vs 4.15691(8) Å</div>
+        <div class="eq-chip"><span>Stage 5 · SISSO Margin</span>ΔΔG = ΔG_f^SISSO − ΔG*_median</div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#benchmarks">Explore the 4-model benchmark</a>
+        <a class="btn btn-ghost" href="#quickstart">Run locally with Ollama + Streamlit</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val">0.96 <span>faithfulness</span></div>
+          <div class="kpi-lbl">Claude Haiku 5.5 on v2 (Gemini judge)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">0.85 <span>factual recall</span></div>
+          <div class="kpi-lbl">Up from 0.70 with no reranker (+0.15)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">0.83–0.90 <span>ctx recall</span></div>
+          <div class="kpi-lbl">Local hybrid + reranker finds the passages</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">32 <span>logged runs</span></div>
+          <div class="kpi-lbl">Final and development runs, scored by Haiku, Gemini &amp; Sonnet judges</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENCHMARKS -->
+    <section id="benchmarks">
+      <h2>Measured Benchmarks</h2>
+      <p class="sec-sub">
+        Tested on 14 multi-paper questions (<code>v2</code>: T1–T14) spanning cross-document synthesis and false-premise traps. Switch tabs to inspect generator comparisons, reranker ablations, and judge calibration.
+      </p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('models', this)">Local vs. Cloud (Same Pipeline)</button>
+        <button class="tab-btn" onclick="showTab('reranker', this)">Reranker Ablation (Part 6)</button>
+        <button class="tab-btn" onclick="showTab('judges', this)">Cross-Judge Calibration</button>
+      </div>
+
+      <div class="panel" id="bench-panel"></div>
+    </section>
+
+    <!-- EVIDENCE DISCIPLINE -->
+    <section id="evidence">
+      <h2>Why Retrieval Alone Isn't Enough</h2>
+      <p class="sec-sub">
+        With <code>2e4 + bge-reranker-v2-m3</code>, every model received 83%–90% of the ground-truth context.
+        The real gap for 3B–9B local models is staying bound to the retrieved excerpts instead of answering from memory.
+      </p>
+
+      <div class="split-2">
+        <div class="case-card">
+          <span class="tag tag-bad">Live UI · EuroLLM 9B (9 chunks retrieved)</span>
+          <h3>Ignored its 9 chunks &amp; invented an acronym</h3>
+          <p>
+            Asked <em>"What is SISSO"</em> with the AlloyDB excerpts sitting right in context, EuroLLM 9B dropped all citations and fabricated a definition from parametric memory:
+          </p>
+          <div class="quote">
+            "SISSO (Sequential Iterative Selection of the most Relevant Subset of descriptors Operating On Top of SMILES)..."
+          </div>
+          <p style="margin-top:10px; font-size:0.84rem;">
+            Actual term in Stage 5: <strong>Sure Independence Screening and Sparsifying Operator</strong>. On T14 (untrained ML model), EuroLLM also invented an accuracy of <code>0.58</code>.
+          </p>
+        </div>
+
+        <div class="case-card">
+          <span class="tag tag-good">Same Pipeline · Claude Haiku 5.5</span>
+          <h3>Cited exact drafts &amp; refused false premises</h3>
+          <p>
+            On trap questions T13 (non-existent hysteresisgraph confirmation &amp; unrun frozen SISSO verdicts) and T14 (untrained ML model), Haiku cited the source files and abstained cleanly:
+          </p>
+          <div class="quote">
+            "No closed-circuit hysteresisgraph BH_max value confirmed the 332.6 kJ/m³ result... The SISSO overlay was not run for the frozen table." (AlloyDBStage2.md; AlloyDBStage5.md)
+          </div>
+          <p style="margin-top:10px; font-size:0.84rem;">
+            Result: <strong>0.96 faithfulness</strong> and <strong>0.85 factual recall</strong> across T1–T14, with <strong>Apertus 8B (Switzerland)</strong> leading the local models at <strong>0.49 factual recall</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section id="pipeline">
+      <h2>Pipeline Architecture</h2>
+      <p class="sec-sub">
+        Built with LlamaIndex, exposed via an interactive Streamlit app (<code>app.py</code>) supporting custom PDF/Markdown uploads, optional text cleaning, local/cloud switching, and optional live faithfulness checks.
+      </p>
+
+      <div class="pipe-grid">
+        <div class="pipe-step">
+          <div class="step-num">01 / INGEST</div>
+          <h4>Markdown + SectionTagger</h4>
+          <p>Splits by heading first, attaches doc titles &amp; section paths, chunks at 512 / 50 tokens.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="step-num">02 / EMBED</div>
+          <h4>bge-small-en-v1.5</h4>
+          <p>Matches the 512-token chunk size so no tail text is silently truncated.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="step-num">03 / RETRIEVE</div>
+          <h4>Hybrid Dense + BM25</h4>
+          <p>Reciprocal Rank Fusion (pool 20) catches semantic concepts and exact IDs like <code>GHSERBB</code>.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="step-num">04 / RERANK + SPLIT</div>
+          <h4>bge-reranker-v2-m3</h4>
+          <p>Multilingual cross-encoder + round-robin interleaved query decomposition (up to 9 chunks).</p>
+        </div>
+        <div class="pipe-step">
+          <div class="step-num">05 / GENERATE</div>
+          <h4>Ollama or Claude</h4>
+          <p>Swap between local models (Llama 3.2, Apertus 8B, EuroLLM 9B) and Claude Haiku/Sonnet.</p>
+        </div>
+      </div>
+
+      <figure style="margin-top: 22px; background: #0f1420; border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+        <img src="screens/architecture.png" alt="AlloyDB RAG Advisor Architecture Diagram" style="width: 100%; height: auto; display: block; border-radius: 6px;" />
+        <figcaption style="margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--muted); text-align: center;">
+          End-to-end AlloyDB RAG &amp; RAGAS evaluation flow (<code>2e4 + bge-reranker-v2-m3</code>) across Querying, Indexing, and Evaluation lanes.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- QUICKSTART -->
+    <section id="quickstart">
+      <h2>Run Locally (No API Key Required)</h2>
+      <p class="sec-sub">
+        Start the Streamlit UI on your machine and upload any PDF, Markdown, or text file—or add <code>.md</code> files to <code>data/</code>.
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre>python3.12 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install -r requirements.txt
+ollama pull llama3.2        # or thalhath/apertus:8b
+streamlit run app.py        # sidebar: Upload PDF / MD / TXT + Local (Ollama)</pre>
+      </div>
+      <p class="sec-sub" style="margin-top:14px;">
+        The first start downloads the embedding model (about 130 MB) and, by default, the reranker (over 2 GB; pick the lighter MiniLM reranker or Off in the sidebar for a quick test). <code>ollama pull llama3.2</code> is about 2 GB.
+        Code, README and result tables: <a style="color:var(--cobalt);" href="https://github.com/iliya-radulov/alloydb-rag-advisor" target="_blank" rel="noopener">github.com/iliya-radulov/alloydb-rag-advisor</a> (MIT licence for the code; the drafts are CC BY 4.0 on Zenodo).
+      </p>
+    </section>
+
+    <!-- CORPUS -->
+    <section id="corpus">
+      <h2>Source Corpus (Zenodo Drafts)</h2>
+      <p class="sec-sub">
+        Questions and ground truths come from Iliya Radulov's AlloyDB research drafts on Zenodo (not bundled in the public code repository).
+      </p>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table>
+        <thead>
+          <tr><th>Draft</th><th>Filename in Results</th><th>Zenodo DOI</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AlloyDB Stage 1 — Composition Screening</td><td><code>AlloyDBStage1.md</code></td><td><a href="https://doi.org/10.5281/zenodo.23156552" target="_blank" rel="noopener">10.5281/zenodo.23156552</a></td></tr>
+          <tr><td>AlloyDB Stage 2 — Characterization Pipelines</td><td><code>AlloyDBStage2.md</code></td><td><a href="https://doi.org/10.5281/zenodo.23499416" target="_blank" rel="noopener">10.5281/zenodo.23499416</a></td></tr>
+          <tr><td>AlloyDB Stage 3 — RAG Advisor &amp; CALPHAD</td><td><code>AlloyDBStage3.md</code></td><td><a href="https://doi.org/10.5281/zenodo.23666936" target="_blank" rel="noopener">10.5281/zenodo.23666936</a></td></tr>
+          <tr><td>Nd2Fe14B Binary CALPHAD Ensemble + S1/S2</td><td><code>AlloyDBStage4.md</code>, <code>S1</code>, <code>S2</code></td><td><a href="https://doi.org/10.5281/zenodo.24039883" target="_blank" rel="noopener">10.5281/zenodo.24039883</a></td></tr>
+          <tr><td>Pre-Registered Ensemble Protocol (v1.1)</td><td><code>AlloyDBStage4A.md</code></td><td><a href="https://doi.org/10.5281/zenodo.24633246" target="_blank" rel="noopener">10.5281/zenodo.24633246</a></td></tr>
+          <tr><td>La–Fe–Si Reconstruction (v1.1)</td><td><code>AlloyDBStage4B.md</code></td><td><a href="https://doi.org/10.5281/zenodo.24633066" target="_blank" rel="noopener">10.5281/zenodo.24633066</a></td></tr>
+          <tr><td>Stage 5 Screening Technical Note (v1.1)</td><td><code>AlloyDBStage5.md</code></td><td><a href="https://doi.org/10.5281/zenodo.24633281" target="_blank" rel="noopener">10.5281/zenodo.24633281</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Iliya Angelov Radulov · AlloyDB RAG Advisor · <a style="color:var(--cobalt);text-decoration:none;" href="https://github.com/iliya-radulov/alloydb-rag-advisor" target="_blank" rel="noopener">Code on GitHub</a></span>
+      <span>LlamaIndex · RAGAS · Streamlit · Ollama</span>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {
+      models: {
+        rows: [
+          { name: "Claude Haiku 5.5", meta: "cloud · 2e4 + bge-reranker-v2-m3", m1Label: "Factual Recall", m1: 0.85, c1: "fill-good", m2Label: "Faithfulness", m2: 0.96, c2: "fill-cobalt" },
+          { name: "Apertus 8B (Switzerland)", meta: "local Ollama · EPFL / ETH Zurich", m1Label: "Factual Recall", m1: 0.49, c1: "fill-copper", m2Label: "Faithfulness", m2: 0.79, c2: "fill-cobalt" },
+          { name: "Llama 3.2 3B", meta: "local Ollama · Meta baseline", m1Label: "Factual Recall", m1: 0.35, c1: "fill-copper", m2Label: "Faithfulness", m2: 0.92, c2: "fill-cobalt" },
+          { name: "EuroLLM 9B (EU)", meta: "local Ollama · EuroLLM consortium", m1Label: "Factual Recall", m1: 0.30, c1: "fill-copper", m2Label: "Faithfulness", m2: 0.68, c2: "fill-cobalt" }
+        ],
+        note: "All 4 models graded by gemini-3.5-flash-lite on v2 (14 questions, one run each). Context recall was 0.83–0.90 across all four. Note: v2 was also used for retrieval tuning, and local runs used LOCAL_CONTEXT_WINDOW=8000 (close to 9×512-token chunks + prompt)."
+      },
+      reranker: {
+        rows: [
+          { name: "BAAI/bge-reranker-v2-m3", meta: "multilingual · Part 6 winner (default)", m1Label: "Factual Recall", m1: 0.85, c1: "fill-good", m2Label: "Context Recall", m2: 0.88, c2: "fill-cobalt" },
+          { name: "BAAI/bge-reranker-base", meta: "~1.1 GB cross-encoder", m1Label: "Factual Recall", m1: 0.79, c1: "fill-copper", m2Label: "Context Recall", m2: 0.88, c2: "fill-cobalt" },
+          { name: "ms-marco-MiniLM-L-6-v2", meta: "~90 MB lightweight baseline", m1Label: "Factual Recall", m1: 0.72, c1: "fill-copper", m2Label: "Context Recall", m2: 0.77, c2: "fill-cobalt" },
+          { name: "No reranker", meta: "Hybrid Dense + BM25 only", m1Label: "Factual Recall", m1: 0.70, c1: "fill-copper", m2Label: "Context Recall", m2: 0.73, c2: "fill-cobalt" }
+        ],
+        note: "2e4 pipeline with Claude Haiku 5.5 generator on v2 (T1–T14), graded by gemini-3.5-flash-lite. Switching from MiniLM to bge-reranker-v2-m3 lifted T10 (0.33 → 1.00) and T14 (0.43 → 0.75). Caution: v2 was also used to tune this retrieval setup, so this is a development comparison, not a held-out test."
+      },
+      judges: {
+        rows: [
+          { name: "Claude Sonnet 5.5", meta: "flagship cross-model judge", m1Label: "Factual Recall", m1: 0.69, c1: "fill-good", m2Label: "Faithfulness", m2: 0.96, c2: "fill-cobalt" },
+          { name: "Gemini 3.5 Flash Lite", meta: "cross-family independent judge", m1Label: "Factual Recall", m1: 0.69, c1: "fill-good", m2Label: "Faithfulness", m2: 0.98, c2: "fill-cobalt" },
+          { name: "Claude Haiku 5.5", meta: "same-model self-grading (baseline)", m1Label: "Factual Recall", m1: 0.72, c1: "fill-copper", m2Label: "Faithfulness", m2: 0.94, c2: "fill-cobalt" }
+        ],
+        note: "Exact same 14 saved responses from frozen run v2_final_1 (2e3 + MiniLM) re-graded via evaluate.py --rescore. Cross-family Gemini (0.691) and flagship Sonnet (0.686) agree to 0.005 on factual recall, so Haiku's own faithfulness grade is not inflated (it is slightly lower, 0.94 against 0.96 and 0.98). This holds for this frozen run only: on other configurations the judges differ by up to 0.12 in answer correctness."
+      }
+    };
+
+    function showTab(key, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const panel = document.getElementById("bench-panel");
+      const d = DATA[key];
+      panel.innerHTML = d.rows.map(r => `
+        <div class="bar-row">
+          <div>
+            <div class="model-name">${r.name}</div>
+            <div class="model-meta">${r.meta}</div>
+          </div>
+          <div>
+            <div class="metric-top"><span>${r.m1Label}</span><strong>${r.m1.toFixed(2)}</strong></div>
+            <div class="track"><div class="fill ${r.c1}" style="width:${r.m1 * 100}%"></div></div>
+          </div>
+          <div>
+            <div class="metric-top"><span>${r.m2Label}</span><strong>${r.m2.toFixed(2)}</strong></div>
+            <div class="track"><div class="fill ${r.c2}" style="width:${r.m2 * 100}%"></div></div>
+          </div>
+        </div>
+      `).join("") + `<div class="caveat">${d.note}</div>`;
+    }
+
+    function copyCode(btn) {
+      navigator.clipboard.writeText(btn.nextElementSibling.innerText);
+      btn.innerText = "Copied";
+      setTimeout(() => btn.innerText = "Copy", 1500);
+    }
+
+    showTab("models");
+  </script>
+  <script data-goatcounter="https://iliya-radulov.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
