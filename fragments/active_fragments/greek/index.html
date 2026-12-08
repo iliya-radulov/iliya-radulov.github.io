@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Μορφές · Greek Word-Family Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Μ</div>
+        <div class="brand-text">
+          <h1>Μορφές <span class="brand-sub" data-i18n="brandSub">Greek Word-Family Lab</span></h1>
+          <p class="brand-tagline" data-i18n="brandTagline">Build Greek meaning from roots, prefixes &amp; endings · 100% offline</p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="App modes">
+        <button class="mode-tab active" data-mode="explore" role="tab" aria-selected="true">
+          <span class="tab-icon">◈</span> <span data-i18n="tabExplore">Diagram</span>
+        </button>
+        <button class="mode-tab" data-mode="builder" role="tab" aria-selected="false">
+          <span class="tab-icon">⊞</span> <span data-i18n="tabBuilder">Builder</span>
+        </button>
+        <button class="mode-tab" data-mode="practice" role="tab" aria-selected="false">
+          <span class="tab-icon">★</span> <span data-i18n="tabGames">Games</span>
+        </button>
+        <button class="mode-tab" data-mode="manage" role="tab" aria-selected="false">
+          <span class="tab-icon">＋</span> <span data-i18n="tabPacks">Packs</span>
+        </button>
+      </nav>
+
+      <div class="topbar-controls">
+        <div class="segmented-control" title="Interface & translation language">
+          <span class="seg-label" data-i18n="langLabel">Lang:</span>
+          <button class="seg-btn active" data-lang="en">EN</button>
+          <button class="seg-btn" data-lang="bg">БГ</button>
+        </div>
+        <div class="segmented-control" title="Phonetic reading helper">
+          <span class="seg-label" data-i18n="readingLabel">Reading:</span>
+          <button class="seg-btn" data-phonetic="off" data-i18n="readingOff">Off</button>
+          <button class="seg-btn active" data-phonetic="latin">Latin</button>
+          <button class="seg-btn" data-phonetic="bg">БГ</button>
+        </div>
+        <button class="btn btn-sm btn-traps" id="btn-open-traps" title="Greek vs Cyrillic/Latin letter traps">
+          <span>Α↔А</span> <span data-i18n="trapsBtn">Traps</span>
+        </button>
+        <div class="stat-pill" title="Discovered compounds">
+          <span class="stat-dot"></span>
+          <span id="header-progress">0 / 0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Family Strip (visible in Explore & Builder) -->
+    <section class="family-bar" id="family-bar">
+      <div class="family-bar-inner">
+        <span class="bar-label" data-i18n="wordFamilies">Word Families</span>
+        <div class="family-pills" id="family-pills"></div>
+        <select class="pack-filter" id="pack-filter" aria-label="Filter by pack">
+          <option value="all">All Packs</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- ==================== EXPLORE / DIAGRAM MODE ==================== -->
+      <section class="view active" id="view-explore">
+        <!-- Live Breakdown Stage -->
+        <div class="word-stage" id="explore-stage">
+          <div class="stage-top">
+            <div class="particle-strip" id="explore-particles" role="group" aria-label="Grammar particle"></div>
+            <div class="stage-badges" id="explore-badges"></div>
+          </div>
+
+          <div class="stage-main">
+            <div class="morpheme-formula" id="explore-formula"></div>
+            <div class="combined-word-row">
+              <div class="combined-greek" id="explore-greek"></div>
+              <div class="combined-phonetic" id="explore-phonetic"></div>
+            </div>
+            <div class="meaning-row">
+              <div class="meaning-real" id="explore-meaning"></div>
+              <div class="meaning-literal" id="explore-literal"></div>
+            </div>
+            <p class="insight-note" id="explore-note"></p>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Diagram -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div>
+              <h2 data-i18n="diagramTitle">Family Map</h2>
+              <p class="muted" data-i18n="diagramSubtitle">Click any prefix on the left and any ending or derived word on the right to see how the root transforms.</p>
+            </div>
+            <div class="segmented-control compact">
+              <button class="seg-btn active" data-right-panel="endings" data-i18n="rightEndings">Verb Endings</button>
+              <button class="seg-btn" data-right-panel="derived" data-i18n="rightDerived">Derived Words</button>
+            </div>
+          </div>
+
+          <div class="diagram-canvas-wrap" id="diagram-wrap">
+            <svg class="diagram-lines" id="diagram-svg" aria-hidden="true"></svg>
+            <div class="diagram-grid">
+              <div class="diagram-col col-prefixes">
+                <div class="col-title">
+                  <span class="dot dot-prefix"></span> <span data-i18n="colPrefixes">Front · Prefixes</span>
+                </div>
+                <div class="node-stack" id="diagram-prefixes"></div>
+              </div>
+
+              <div class="diagram-col col-root">
+                <div class="col-title">
+                  <span class="dot dot-root"></span> <span data-i18n="colRoot">Core · Root</span>
+                </div>
+                <div class="root-hub" id="diagram-root"></div>
+              </div>
+
+              <div class="diagram-col col-right">
+                <div class="col-title" id="diagram-right-title">
+                  <span class="dot dot-ending"></span> <span data-i18n="colEndings">Back · Endings</span>
+                </div>
+                <div class="node-stack" id="diagram-right"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BUILDER / SANDBOX MODE ==================== -->
+      <section class="view" id="view-builder">
+        <div class="builder-layout">
+          <div class="builder-board">
+            <div class="board-header">
+              <div>
+                <h2 data-i18n="builderTitle">Block Builder Sandbox</h2>
+                <p class="muted" data-i18n="builderSubtitle">Snap pieces together to discover real Greek words and phrases.</p>
+              </div>
+              <div class="board-actions">
+                <button class="btn btn-ghost" id="btn-builder-random" data-i18n="btnRandom">🎲 Random Valid</button>
+                <button class="btn btn-ghost" id="btn-builder-clear" data-i18n="btnReset">↺ Reset</button>
+              </div>
+            </div>
+
+            <!-- 4 Snap Slots -->
+            <div class="slot-row" id="builder-slots">
+              <div class="snap-slot slot-particle" data-slot="particle">
+                <span class="slot-label" data-i18n="slotParticle">Particle</span>
+                <div class="slot-value" id="slot-particle">—</div>
+              </div>
+              <span class="slot-plus">+</span>
+              <div class="snap-slot slot-prefix" data-slot="prefix">
+                <span class="slot-label" data-i18n="slotPrefix">Prefix</span>
+                <div class="slot-value" id="slot-prefix">—</div>
+              </div>
+              <span class="slot-plus">+</span>
+              <div class="snap-slot slot-root" data-slot="root">
+                <span class="slot-label" data-i18n="slotRoot">Root</span>
+                <div class="slot-value" id="slot-root">—</div>
+              </div>
+              <span class="slot-plus">+</span>
+              <div class="snap-slot slot-ending" data-slot="ending">
+                <span class="slot-label" data-i18n="slotEnding">Ending</span>
+                <div class="slot-value" id="slot-ending">—</div>
+              </div>
+            </div>
+
+            <!-- Result Banner -->
+            <div class="builder-result" id="builder-result"></div>
+
+            <!-- Tile Trays -->
+            <div class="tray-grid">
+              <div class="tile-tray">
+                <h3><span class="dot dot-particle"></span> <span data-i18n="trayParticle">1. Particle (optional)</span></h3>
+                <div class="tile-list" id="tray-particles"></div>
+              </div>
+              <div class="tile-tray">
+                <h3><span class="dot dot-prefix"></span> <span data-i18n="trayPrefix">2. Prefix (meaning shift)</span></h3>
+                <div class="tile-list" id="tray-prefixes"></div>
+              </div>
+              <div class="tile-tray">
+                <h3><span class="dot dot-root"></span> <span data-i18n="trayRoot">3. Root (core idea)</span></h3>
+                <div class="tile-list" id="tray-roots"></div>
+              </div>
+              <div class="tile-tray">
+                <h3><span class="dot dot-ending"></span> <span data-i18n="trayEnding">4. Ending (who?)</span></h3>
+                <div class="tile-list" id="tray-endings"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discovery Log Sidebar -->
+          <aside class="discovery-panel">
+            <div class="panel-header">
+              <h3 data-i18n="discoveredTitle">Discovered Words</h3>
+              <span class="pill-count" id="discovery-count">0 / 0</span>
+            </div>
+            <p class="muted small" data-i18n="discoveredSub">Build valid prefix + root combinations to unlock them in your collection.</p>
+            <div class="discovery-list" id="discovery-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== PRACTICE / MINI-GAMES MODE ==================== -->
+      <section class="view" id="view-practice">
+        <div class="practice-header">
+          <div class="game-picker" role="tablist">
+            <button class="game-card-btn active" data-game="build">
+              <span class="game-badge" data-i18n="game1Badge">Game 1</span>
+              <strong data-i18n="game1Title">Build the Meaning</strong>
+              <small data-i18n="game1Sub">Assemble blocks to match the prompt</small>
+            </button>
+            <button class="game-card-btn" data-game="decode">
+              <span class="game-badge" data-i18n="game2Badge">Game 2</span>
+              <strong data-i18n="game2Title">Decode the Compound</strong>
+              <small data-i18n="game2Sub">Guess a compound's meaning from its parts</small>
+            </button>
+            <button class="game-card-btn" data-game="endings">
+              <span class="game-badge" data-i18n="game3Badge">Game 3</span>
+              <strong data-i18n="game3Title">Ending Sprint</strong>
+              <small data-i18n="game3Sub">Match who is doing the action</small>
+            </button>
+          </div>
+
+          <div class="score-bar">
+            <div class="score-box">
+              <span class="score-label" data-i18n="scoreLabel">Score</span>
+              <strong id="game-score">0</strong>
+            </div>
+            <div class="score-box">
+              <span class="score-label" data-i18n="streakLabel">Streak</span>
+              <strong id="game-streak">0</strong>
+            </div>
+            <div class="score-box">
+              <span class="score-label" data-i18n="bestLabel">Best</span>
+              <strong id="game-best">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-arena" id="game-arena"></div>
+      </section>
+
+      <!-- ==================== PACKS & WEEKLY UPDATES MODE ==================== -->
+      <section class="view" id="view-manage">
+        <div class="manage-grid">
+          <!-- Left: Loaded Packs + Import/Export -->
+          <div class="manage-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 data-i18n="packsTitle">Loaded Word Packs</h2>
+                  <p class="muted small" data-i18n="packsSub">Toggle which weekly packs appear in the Diagram, Builder, and Games.</p>
+                </div>
+                <div class="btn-row">
+                  <label class="btn btn-primary file-btn">
+                    <span data-i18n="btnImportJson">↑ Import JSON</span>
+                    <input type="file" id="input-import-json" accept=".json" hidden />
+                  </label>
+                  <button class="btn btn-ghost" id="btn-export-json" data-i18n="btnExportAll">↓ Export All</button>
+                </div>
+              </div>
+              <div class="pack-list" id="pack-list"></div>
+            </div>
+
+            <div class="card">
+              <h3 data-i18n="pasteTitle">Quick JSON Paste</h3>
+              <p class="muted small" data-i18n="pasteSub">Paste a weekly pack JSON (or a single word family JSON) below to add it instantly.</p>
+              <textarea id="paste-json" class="code-input" rows="7" placeholder='{ "id": "week-02", "name": "Week 2 · Daily Verbs", "families": [ ... ] }'></textarea>
+              <div class="btn-row space-between">
+                <button class="btn btn-ghost" id="btn-load-template" data-i18n="btnLoadTemplate">Insert Example Template</button>
+                <button class="btn btn-primary" id="btn-paste-import" data-i18n="btnAddJson">Add from JSON</button>
+              </div>
+              <p class="status-msg" id="import-status"></p>
+            </div>
+          </div>
+
+          <!-- Right: Visual Add Word Family Form -->
+          <div class="manage-col">
+            <div class="card">
+              <h2 data-i18n="formTitle">Add a New Word Family</h2>
+              <p class="muted small" data-i18n="formSub">Create a new root family directly here—saved locally in your browser.</p>
+
+              <form id="family-form" class="family-form">
+                <div class="form-row">
+                  <label>
+                    <span data-i18n="labelPackName">Pack / Week Name</span>
+                    <input type="text" id="f-pack" value="My Custom Pack" required />
+                  </label>
+                  <label>
+                    <span data-i18n="labelConj">Ending Pattern</span>
+                    <select id="f-conj">
+                      <option value="typeA">-ω / -εις / -ει (standard, e.g. μένω)</option>
+                      <option value="typeB1">-άω / -άς / -άει (e.g. μιλάω)</option>
+                      <option value="typeB2">-ώ / -είς / -εί (e.g. μπορώ)</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="form-row">
+                  <label>
+                    <span data-i18n="labelStem">Greek Stem (without ending)</span>
+                    <input type="text" id="f-stem" placeholder="e.g. κάν" required />
+                  </label>
+                  <label>
+                    <span data-i18n="labelMeaning">Base Meaning (EN or БГ)</span>
+                    <input type="text" id="f-meaning" placeholder="e.g. do / правя" required />
+                  </label>
+                </div>
+
+                <label>
+                  <span data-i18n="labelNote">Optional Note (e.g. second stem or tip)</span>
+                  <input type="text" id="f-note" placeholder="e.g. Completed stem: κάν-" />
+                </label>
+
+                <div class="compounds-editor">
+                  <div class="editor-head">
+                    <strong data-i18n="labelCompounds">Prefixed Compounds</strong>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-add-compound-row" data-i18n="btnAddPrefix">+ Add Prefix</button>
+                  </div>
+                  <p class="muted small" data-i18n="compoundsHint">The base verb (no prefix) is added automatically. Add prefixes below:</p>
+                  <div id="compound-rows"></div>
+                </div>
+
+                <div class="compounds-editor">
+                  <div class="editor-head">
+                    <strong data-i18n="labelDerived">Derived Nouns / Words (optional)</strong>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-add-derived-row" data-i18n="btnAddDerived">+ Add Derived</button>
+                  </div>
+                  <div id="derived-rows"></div>
+                </div>
+
+                <div class="btn-row space-between">
+                  <button type="button" class="btn btn-ghost" id="btn-reset-progress" data-i18n="btnResetProgress">Reset Progress</button>
+                  <button type="submit" class="btn btn-primary" data-i18n="btnSaveFamily">Save Word Family</button>
+                </div>
+                <p class="status-msg" id="form-status"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Letter Traps Modal -->
+  <div class="modal-backdrop hidden" id="traps-modal" role="dialog" aria-modal="true" aria-labelledby="traps-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="traps-modal-title">Greek Letter Traps</h2>
+          <p class="muted small" id="traps-modal-sub"></p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-close-traps" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="traps-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (classic script tags so double-clicking index.html works offline with zero CORS issues) -->
+  <script src="greek-phonetics.js"></script>
+  <script src="packs/week-01.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
