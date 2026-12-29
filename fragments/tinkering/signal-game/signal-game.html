@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignalGame — Iliya Angelov Radulov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/frame.css" />
+</head>
+<body class="subpage-body">
+
+  <nav class="subpage-nav">
+    <a href="../../../index.html">🏠 Home</a>
+    <a href="../../../projects/active/active.html">⚡ Active</a>
+    <a href="../../../projects/recent/recent.html">🕓 Recent</a>
+    <a href="../../../projects/former/former.html">📁 Former</a>
+    <a href="../../../manuscripts/manuscripts.html">🗂️ Manuscripts</a>
+    <a href="../../../index.html#scientific">🔬 Scientific Background</a>
+    <a href="../../../index.html#stand">🧭 What I stand for</a>
+    <a href="../../../index.html#tinker" class="current">🛠️ What I tinker with</a>
+    <a href="../../../index.html#gallery">🖼️ Gallery</a>
+  </nav>
+
+  <a class="back-link" href="../tinkering.html">← Back to What I tinker with</a>
+
+  <div class="article-body">
+
+    <div class="eyebrow">Maker · Tinkering · Side project</div>
+
+    <h1>SignalGame</h1>
+    <p class="subtitle">A local-first RSS and article reader that strips headline spin out of the full text, filters echo-chamber reposts, and runs a deterministic game-theory bargaining solver to score outcome probabilities.</p>
+
+    <div class="abstract-box">
+      <strong>Goal:</strong> read past clickbait titles and viral LinkedIn claims by extracting what the full body text actually documents, separating costly actions from cheap talk, and checking how new evidence moves a stakeholder bargaining equilibrium.<br><br>
+      <strong>Result:</strong> ✅ A working local web app (<code>FastAPI</code> + <code>SQLite</code> + <code>NumPy</code> + local <code>Ollama</code> + <code>React</code>) with multilingual RSS/URL/post ingestion, multi-source echo filtering, a dynamic source credibility ledger, a 6-round spatial bargaining and 2×2 Nash arena, a Brier scoreboard, and a zero-server static browser demo embedded below.
+    </div>
+
+    <p><a class="deep-dive-link" href="demo/index.html">→ Open the interactive browser demo (runs 100% client-side, no server needed)</a></p>
+
+    <img src="screens/signal-game-arena.jpg" alt="SignalGame Strategic Arena showing a scenario spawned from a German YouGov poll on Friedrich Merz's leadership: spatial bargaining settles at equilibrium 29.0/100 below the 58 threshold (17% probability), alongside the 2x2 CDU vs. Friedrich Merz Nash matrix, stakeholder sliders, Strategist vs. Base-Rate Skeptic cards, and the German evidence audit log." class="site-photo">
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:-16px;">The Strategic Arena on a real German article (a YouGov survey reporting that 48% of respondents think Friedrich Merz could step down). Because an opinion poll is not a formal parliamentary move, the evidence audit log flags it as <em>Cheap Talk</em>; coalition bargaining between Merz (28), CDU (31), and SPD (29) settles at an equilibrium of 29.0/100 (97% stability, 17% probability).</p>
+
+    <h2>Why</h2>
+    <p>The project started after one too many dramatic claims on LinkedIn — headlines announcing that a draft regulation had “killed an industry forever”, followed three paragraphs later by explicit exemptions and pending ratification. Legacy wire rewrites tend to arrive already sanitized; short social posts strip out the constraints; independent blogs and specialist newsletters carry better domain mechanisms, but come with their own agendas and rumor loops.</p>
+    <p>Rather than building another sentiment counter on headlines, the idea was to force discipline at two points: first, make the NLP read the <strong>entire article body</strong> and grade how far the headline diverges from it; second, translate verified stakeholder moves into explicit game-theoretic incentives and write down a falsifiable probability that can later be checked with a Brier score.</p>
+
+    <h2>How the four-layer pipeline works</h2>
+    <div class="diagram-box">
+      <div class="diagram-col">
+        <div class="diagram-title">1 · Full-Text De-Spin</div>
+        <ul>
+          <li><code>feedparser</code> + <code>trafilatura</code> pull full body text from RSS, URLs, or pasted posts</li>
+          <li>Auto-discovers XML feeds from plain site domains (UTF-8 &amp; Cyrillic <code>windows-1251</code>)</li>
+          <li>Normalizes EN / BG / DE sources into one shared English evidence state</li>
+          <li>Scores Headline Spin (<code>0–100</code>) and tags signal costliness</li>
+        </ul>
+      </div>
+      <div class="diagram-col">
+        <div class="diagram-title">2 · Clustering &amp; Anti-Echo</div>
+        <ul>
+          <li>Average-link TF-IDF + entity/compound similarity (default <code>0.13</code>)</li>
+          <li>Tags each article as Primary Breaker, Independent, or Derivative Echo</li>
+          <li>Echoes get <code>0×</code> extra Arena weight; independent sources add diminishing log boost</li>
+        </ul>
+      </div>
+      <div class="diagram-col">
+        <div class="diagram-title">3 · Game-Theory Arena</div>
+        <ul>
+          <li>One-click <em>Spawn Scenario</em> extracts a <code>0–100</code> axis and 3–6 real actors</li>
+          <li>6-round expected-utility spatial bargaining (Bueno de Mesquita / KTAB style)</li>
+          <li>Top-rival 2×2 <em>Compromise vs. Hardline</em> pure &amp; mixed Nash solver</li>
+        </ul>
+      </div>
+      <div class="diagram-col">
+        <div class="diagram-title">4 · Forecast &amp; Brier Ledger</div>
+        <ul>
+          <li>Anchors probability to <code>75%</code> game equilibrium + <code>25%</code> historical base rate</li>
+          <li>Pairs a <em>Stakeholder Strategist</em> against a <em>Base-Rate Skeptic</em></li>
+          <li>Grades resolved outcomes via Brier score <code>(p − outcome)²</code> and credits sources</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Exact weights and scoring rules</h2>
+    <p>To prevent LLM theater — multi-agent chats confidently inventing 95% probabilities from a single loud blog post — all numerical state updates pass through deterministic damping and math:</p>
+    <table>
+      <tr><th>Mechanism</th><th>Formula / Rule</th><th>Purpose</th></tr>
+      <tr><td>Signal costliness multiplier</td><td><code>1.00×</code> Costly Action · <code>0.65×</code> Mixed · <code>0.25×</code> Cheap Talk</td><td>Signed filings, budgets, and shipped data move actors four times more than rhetoric</td></tr>
+      <tr><td>Multi-source corroboration</td><td><code>min(1.65, 1 + 0.28 · ln(N_indep))</code>; Derivative Echo = <code>0.00×</code></td><td>Five copycat blogs repeating one rumor count once, never five times</td></tr>
+      <tr><td>Actor bargaining weight</td><td><code>w_i = leverage_i · salience_i · (0.5 + 0.5 · credibility_i)</code></td><td>Discounts high-salience bluffers with poor follow-through</td></tr>
+      <tr><td>Source credibility score</td><td><code>42%</code> Headline Honesty + <code>38%</code> Evidence Depth + <code>20%</code> Originality <code>± 3.5%</code> per resolved hit/miss</td><td>Grades feeds empirically from their full text and forecast track record</td></tr>
+      <tr><td>Forecast &amp; Brier benchmark</td><td><code>p = 0.75 · p_eq + 0.25 · p_base ± 0.15</code>; Brier <code>(p − o)²</code></td><td><code>0.000</code> perfect · <code>≤ 0.090</code> sharp hit · <code>0.250</code> 50/50 coin-flip baseline</td></tr>
+    </table>
+
+    <h2>What broke along the way (and what fixed it)</h2>
+    <ol>
+      <li><strong>Everything was classified as “cheap talk” on day one</strong> — the first extraction prompt defined costly actions narrowly around legislation and court filings, so local <code>qwen2.5:7b</code> dutifully labeled an empirical study of 115 Chinese EV traction motors and a software 1.0 release as cheap talk. Widening the rubric to include empirical datasets, shipped releases, and documented operations fixed the false positives.</li>
+      <li><strong>Feedspot directory traps and silent Cyrillic failures</strong> — pasting links from RSS directory pages failed because they sit behind commercial signup redirects rather than serving XML, and several Bulgarian outlets either blocked custom bot <code>User-Agent</code> strings or declared encodings inside the XML prolog. Switching to raw-byte <code>feedparser.parse(resp.content)</code>, browser headers, and automatic <code>&lt;link rel="alternate"&gt;</code> discovery lets you type a plain domain like <code>dnevnik.bg</code> or <code>mediapool.bg</code> directly.</li>
+      <li><strong>The 9-point equilibrium offset caught during family UX testing</strong> — my daughter tested an early build and pointed out that the diagrams needed inline legends and clearer labels rather than forcing a user to guess. Right after adding wider <code>[Actor (Pwr 82%)]</code> badges beside each stakeholder circle, a screenshot showed circles at <code>57</code> and <code>54</code> sitting visually to the <em>left</em> of the <code>53.1</code> equilibrium line: CSS <code>translate(-50%, -50%)</code> was centering the combined circle-plus-label box instead of the circle center. Anchoring a zero-width coordinate wrapper at <code>left: pos%</code> put every circle back on its exact tick mark.</li>
+    </ol>
+
+    <h2>Run it locally</h2>
+    <p>By default the app talks to a local <strong>Ollama</strong> daemon at zero API cost (with an optional OpenAI-compatible API switch in the UI, and a deterministic Unicode heuristic fallback if Ollama is offline):</p>
+    <pre><code>git clone https://github.com/iliya-radulov/signal-game.git
+cd signal-game
+
+# Optional but recommended: local LLM for full de-spin and cross-source comparison
+ollama serve
+ollama pull qwen2.5:7b
+
+# One-command launcher (FastAPI on :8000 + React/Vite on :5173)
+./start.sh
+
+# Backend test suite (11 unit &amp; end-to-end API tests)
+cd backend &amp;&amp; .venv/bin/pytest -v</code></pre>
+
+    <h2>Status and limits</h2>
+    <table>
+      <tr><th>Aspect</th><th>Status</th></tr>
+      <tr><td>Full-text RSS / URL / pasted-post de-spin (multilingual → English state)</td><td>✅ works locally with Ollama, optional cloud API, or offline fallback</td></tr>
+      <tr><td>Multi-source story clustering, spin spread &amp; <code>0×</code> echo-chamber filter</td><td>✅ works; average-link clustering rebuilds in &lt;25 ms</td></tr>
+      <tr><td>6-round spatial bargaining, 2×2 Nash matrix, Brier scoreboard &amp; LinkedIn/Markdown export</td><td>✅ works in both full local stack and static browser demo</td></tr>
+      <tr><td>Release &amp; archival</td><td>✅ v1.0.0, 29 December 2026, MIT licence, archived on Zenodo</td></tr>
+      <tr><td>Paywalled / heavy JS news portals</td><td>⚠️ <code>trafilatura</code> cannot read hard paywalls; those require pasting the text manually</td></tr>
+      <tr><td>1D policy axis &amp; referee bias</td><td>⚠️ compresses multi-issue horse-trading onto one <code>0–100</code> scale, and translating non-English text into English can subtly shift LLM stance extraction (a planned follow-up calibration topic)</td></tr>
+    </table>
+
+    <h2>Get it</h2>
+    <p><a href="https://github.com/iliya-radulov/signal-game">SignalGame on GitHub</a> (MIT licence) · <a href="demo/index.html">Interactive browser demo</a>. Archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.25750963">all versions, DOI 10.5281/zenodo.25750963</a> (always resolves to the latest) · <a href="https://doi.org/10.5281/zenodo.25750964">version 1.0.0, DOI 10.5281/zenodo.25750964</a>.</p>
+    <p><strong>AI disclosure &amp; citation:</strong> Concept, requirements, iterative testing, and validation by Iliya A. Radulov (with UX feedback from my daughter as test user); architecture, code, tests, and documentation co-developed with AI coding assistance (Google Gemini via Antigravity). Cite as: Radulov, I. A. <em>SignalGame: De-Spin News Reader &amp; Game-Theory Forecasting Engine</em>, version 1.0.0. Zenodo, 29 December 2026. <a href="https://doi.org/10.5281/zenodo.25750964">https://doi.org/10.5281/zenodo.25750964</a></p>
+
+  </div>
+
+  <footer class="frame-footer">
+    <span><em>Part of <a href="../tinkering.html">What I tinker with</a>.</em></span>
+    <span><a href="https://iliya-radulov.github.io/">Iliya Angelov Radulov → portfolio</a></span>
+  </footer>
+<script data-goatcounter="https://iliya-radulov.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
