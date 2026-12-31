@@ -1,0 +1,2868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚙️ CyberInk v2 · Punk Color & Mechanical Contour Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    :root {
+      --bg: #10111c;
+      --panel: #191a2c;
+      --card: #22243c;
+      --card-dark: #141526;
+      --border: #35385c;
+      --border-soft: #2a2c4a;
+      --text: #eef0f8;
+      --muted: #9fa3c7;
+      --accent: #7c6df0;
+      --accent-hover: #9284ff;
+      --punk: #ec4899;
+      --punk-hover: #f472b6;
+      --cyber: #14b8a6;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 18px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .app {
+      width: 100%;
+      max-width: 1480px;
+      background: var(--panel);
+      border-radius: 26px;
+      padding: 22px 26px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 650;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #2b2855;
+      color: #c7c0ff;
+      border: 1px solid #554ea8;
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+    .badge.punk {
+      background: rgba(236, 72, 153, 0.18);
+      color: #f9a8d4;
+      border-color: rgba(236, 72, 153, 0.5);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Workspace */
+    .workspace {
+      background: var(--card-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stage-tabs {
+      display: inline-flex;
+      background: #21233d;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .stage-tabs button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .stage-tabs button:hover {
+      color: #fff;
+    }
+    .stage-tabs button.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(124, 109, 240, 0.4);
+    }
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      min-height: 500px;
+      max-height: 73vh;
+      background: radial-gradient(circle at 50% 50%, #1f213a 0%, #0e0f1c 100%);
+      border: 1px solid #2b2d4c;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 14px;
+    }
+    .canvas-stage.dragover {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+    #main-canvas {
+      max-width: 100%;
+      max-height: calc(73vh - 28px);
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+      touch-action: none;
+    }
+    #main-canvas.draw-cursor {
+      cursor: crosshair;
+    }
+    .sub-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #1d1f37;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 9px 14px;
+      min-height: 46px;
+      font-size: 0.82rem;
+    }
+    .sub-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+    .stats-bar strong {
+      color: var(--text);
+    }
+
+    /* Controls Sidebar */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .section.punk-card {
+      border-color: rgba(236, 72, 153, 0.42);
+      background: linear-gradient(180deg, rgba(236, 72, 153, 0.08) 0%, var(--card) 42%);
+    }
+    .section-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #c9c6f2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-pill {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(124, 109, 240, 0.2);
+      color: #cfcaff;
+      border: 1px solid rgba(124, 109, 240, 0.45);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .step-pill.punk {
+      background: rgba(236, 72, 153, 0.22);
+      color: #fbcfe8;
+      border-color: rgba(236, 72, 153, 0.55);
+    }
+    .swatch-strip {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 2px 0;
+    }
+    .swatch-dot {
+      flex: 1;
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .upload-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px dashed #5d56a8;
+      background: rgba(124, 109, 240, 0.1);
+      color: #ded9ff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .upload-label:hover {
+      background: rgba(124, 109, 240, 0.2);
+      border-color: var(--accent-hover);
+    }
+    .demo-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .demo-chip {
+      background: #2b2d4e;
+      border: 1px solid #414472;
+      color: #dcdff7;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .demo-chip:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.btn {
+      background: #2e3054;
+      color: var(--text);
+      border: 1px solid #454878;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button.btn:hover:not(:disabled) {
+      background: #393c68;
+      border-color: #5d619c;
+    }
+    button.btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    button.btn.primary {
+      background: var(--accent);
+      border-color: #988bff;
+      color: #fff;
+    }
+    button.btn.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+    button.btn.punk {
+      background: #be185d;
+      border-color: #f472b6;
+      color: #fdf2f8;
+    }
+    button.btn.punk:hover:not(:disabled) {
+      background: #db2777;
+    }
+    button.btn.cyber {
+      background: #0f766e;
+      border-color: #2dd4bf;
+      color: #f0fdfa;
+    }
+    button.btn.cyber:hover:not(:disabled) {
+      background: #115e59;
+    }
+    button.btn.small {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+    button.btn.active-tool {
+      background: var(--accent);
+      border-color: #afa4ff;
+      color: #fff;
+    }
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #d7d9f0;
+    }
+    .control-head span.val {
+      color: #c2baff;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.79rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+    .punk-card input[type="range"] {
+      accent-color: var(--punk);
+    }
+    select {
+      background: #16182c;
+      color: var(--text);
+      border: 1px solid #41446e;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      width: 100%;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #dfe1f4;
+    }
+    .toggle-row label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      user-select: none;
+    }
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .punk-card input[type="checkbox"] {
+      accent-color: var(--punk);
+    }
+    .busy-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 14, 26, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    .busy-overlay.show {
+      display: flex;
+    }
+    .busy-pill {
+      background: #232544;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header-row">
+      <div class="title-wrap">
+        <h1>⚙️ CyberInk Mechanical Studio</h1>
+        <span class="badge punk">v2 · Punk Color Splash</span>
+        <span class="badge">Offline · Contour → Cyberpunk Ink</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn punk" id="btn-reroll-colors" title="Randomize punk color fills without changing the mechanical parts">🎨 Reroll Colors</button>
+        <button class="btn" id="btn-reroll" title="Generate a fresh mechanical arrangement along the same contours">🎲 Reroll Parts</button>
+        <button class="btn cyber" id="btn-export-svg" title="Download crisp vector SVG with punk fills & ink strokes">📐 Export SVG</button>
+        <button class="btn primary" id="btn-export-png" title="Download high-resolution PNG illustration">🖼 Export PNG</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- LEFT WORKSPACE -->
+      <div class="workspace">
+        <div class="toolbar-row">
+          <div class="stage-tabs" id="stage-tabs">
+            <button data-view="contour">① Contour Only</button>
+            <button data-view="cyber" class="active">② Cyberpunk Drawing</button>
+            <button data-view="split">🌗 Split Compare</button>
+          </div>
+          <div class="sub-group">
+            <button class="btn small" id="btn-export-contour-svg" title="Download only the clean Stage 1 contour lines as SVG">✏️ Contour SVG</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="drop-zone">
+          <canvas id="main-canvas"></canvas>
+          <div class="busy-overlay" id="busy-overlay">
+            <div class="busy-pill" id="busy-text">Assembling mechanical parts…</div>
+          </div>
+        </div>
+
+        <!-- Sub-toolbar for Stage 1 Contour Editing -->
+        <div class="sub-toolbar" id="toolbar-contour" style="display:none;">
+          <div class="sub-group">
+            <span style="font-weight:600;color:#c9c6f2;">Contour Tools:</span>
+            <button class="btn small active-tool" id="tool-view">👁 View</button>
+            <button class="btn small" id="tool-draw" title="Sketch extra contour lines to turn into pipes & pistons">✏️ Draw Line</button>
+            <button class="btn small" id="tool-erase" title="Erase unwanted background edges">🧹 Erase</button>
+            <label id="eraser-size-wrap" style="display:none;align-items:center;gap:5px;">
+              Radius
+              <input type="range" id="ctrl-eraser" min="6" max="50" value="18" style="width:75px;">
+            </label>
+            <button class="btn small" id="btn-undo-contour" disabled>↩ Undo</button>
+            <button class="btn small" id="btn-reset-contour">↻ Re-extract</button>
+          </div>
+          <div class="sub-group">
+            <label style="display:flex;align-items:center;gap:6px;">
+              Photo Ghost
+              <input type="range" id="ctrl-ghost" min="0" max="75" value="18" style="width:90px;">
+            </label>
+          </div>
+        </div>
+
+        <!-- Sub-toolbar for Stage 2 Cyberpunk / Split View -->
+        <div class="sub-toolbar" id="toolbar-cyber">
+          <div class="sub-group" id="split-slider-wrap" style="display:none;">
+            <span style="font-weight:600;color:#c9c6f2;">Split Position:</span>
+            <input type="range" id="ctrl-split" min="5" max="95" value="48" style="width:170px;">
+            <select id="ctrl-split-left" style="width:auto;padding:4px 8px;">
+              <option value="contour" selected>Left: Stage 1 Contour</option>
+              <option value="photo">Left: Original Photo</option>
+            </select>
+          </div>
+          <div class="sub-group" id="cyber-quick-hint">
+            <span style="color:#b7badb;">Tip: Hit <strong>🎨 Reroll Colors</strong> to shuffle punk fills instantly, or set <strong>Color Splash = 0%</strong> for pure ink.</span>
+          </div>
+          <div class="sub-group">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="chk-paper-grain" checked>
+              Gallery paper texture
+            </label>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <span>Canvas: <strong id="stat-size">—</strong></span>
+          <span>Contours: <strong id="stat-contours">—</strong></span>
+          <span>Mechanical Parts: <strong id="stat-parts">—</strong></span>
+          <span>Colored Parts: <strong id="stat-colored">—</strong></span>
+        </div>
+      </div>
+
+      <!-- RIGHT CONTROLS -->
+      <div class="controls">
+        <!-- Photo & Demos -->
+        <div class="section">
+          <div class="section-title">
+            <span>Source Picture</span>
+          </div>
+          <label class="upload-label" for="file-input">
+            📷 Upload Picture (or Drop Here)
+          </label>
+          <input type="file" id="file-input" accept="image/*" style="display:none;">
+          <div class="demo-row">
+            <span>Demos:</span>
+            <button class="demo-chip" data-demo="moto">🏍️ Motorcycle</button>
+            <button class="demo-chip" data-demo="plane">✈️ Biplane</button>
+            <button class="demo-chip" data-demo="car">🚗 Vintage Car</button>
+            <button class="demo-chip" data-demo="skull">🦾 Cyber Skull</button>
+          </div>
+        </div>
+
+        <!-- NEW IN V2: Punk Color Splash -->
+        <div class="section punk-card">
+          <div class="section-title">
+            <span>🎨 Punk Color Splash</span>
+            <span class="step-pill punk">New in v2</span>
+          </div>
+          <div class="control-row">
+            <div class="control-head"><span>Punk Palette</span></div>
+            <select id="ctrl-punk-palette">
+              <option value="acidZine" selected>Acid Punk Zine (Hot Pink · Cyan · Hazard Yellow)</option>
+              <option value="toxicGraffiti">Toxic Graffiti (Acid Lime · Riot Rose · Orange)</option>
+              <option value="anarchyPrint">Anarchy Screenprint (Crimson · Warning Yellow · Cyan)</option>
+              <option value="rustRiot">Rust &amp; Riot (Oxide Red · Ochre · Patina Teal)</option>
+              <option value="cyberNeon">Cyberpunk 2099 (Laser Magenta · Holo Cyan · Synth)</option>
+              <option value="photoPunk">Photo-Sampled Punk Pop (Hyper-Saturated Photo)</option>
+            </select>
+            <div class="swatch-strip" id="punk-swatch-strip"></div>
+          </div>
+          <div class="control-row">
+            <div class="control-head">
+              <span>Color Splash Coverage</span>
+              <span class="val" id="val-punk-amt">45%</span>
+            </div>
+            <input type="range" id="ctrl-punk-amt" min="0" max="100" step="1" value="45">
+          </div>
+          <div class="two-col">
+            <div class="control-row">
+              <div class="control-head">
+                <span>Risograph Offset</span>
+                <span class="val" id="val-riso">1.4 px</span>
+              </div>
+              <input type="range" id="ctrl-riso" min="0" max="3.5" step="0.1" value="1.4">
+            </div>
+            <div class="control-row">
+              <div class="control-head">
+                <span>Ink Opacity</span>
+                <span class="val" id="val-punk-alpha">88%</span>
+              </div>
+              <input type="range" id="ctrl-punk-alpha" min="35" max="100" step="5" value="88">
+            </div>
+          </div>
+          <div class="toggle-row">
+            <label title="Add subtle punk spray-paint dots and zine registration crosses around colored focal hubs">
+              <input type="checkbox" id="chk-punk-splatter" checked>
+              Punk ink splatters &amp; zine marks
+            </label>
+          </div>
+        </div>
+
+        <!-- Stage 1: Contour Extraction -->
+        <div class="section">
+          <div class="section-title">
+            <span>Stage 1 · Contour Extraction</span>
+            <span class="step-pill">Step 1</span>
+          </div>
+          <div class="control-row">
+            <div class="control-head">
+              <span>Edge Sensitivity (Detail)</span>
+              <span class="val" id="val-sens">58%</span>
+            </div>
+            <input type="range" id="ctrl-sens" min="10" max="95" step="1" value="58">
+          </div>
+          <div class="control-row">
+            <div class="control-head">
+              <span>Internal Ribs in Dark Areas</span>
+              <span class="val" id="val-ribs">55%</span>
+            </div>
+            <input type="range" id="ctrl-ribs" min="0" max="100" step="5" value="55">
+          </div>
+          <div class="two-col">
+            <div class="control-row">
+              <div class="control-head">
+                <span>Smooth / Denoise</span>
+                <span class="val" id="val-blur">2</span>
+              </div>
+              <input type="range" id="ctrl-blur" min="0" max="6" step="1" value="2">
+            </div>
+            <div class="control-row">
+              <div class="control-head">
+                <span>Min Line Length</span>
+                <span class="val" id="val-minlen">16 px</span>
+              </div>
+              <input type="range" id="ctrl-minlen" min="6" max="60" step="2" value="16">
+            </div>
+          </div>
+          <div class="btn-row" style="display:flex;gap:8px;margin-top:2px;">
+            <button class="btn small" id="btn-go-contour" style="flex:1;">① Inspect Contour</button>
+            <button class="btn small primary" id="btn-go-cyber" style="flex:1.3;">② Replace with Mech →</button>
+          </div>
+        </div>
+
+        <!-- Stage 2: Mechanical / Cyberpunk Style -->
+        <div class="section">
+          <div class="section-title">
+            <span>Stage 2 · Mechanical Assemblage</span>
+            <span class="step-pill">Step 2</span>
+          </div>
+          <div class="control-row">
+            <div class="control-head"><span>Mechanical Style Preset</span></div>
+            <select id="ctrl-preset">
+              <option value="gallery" selected>Gallery Scrap-Mech Ink (Reference Style)</option>
+              <option value="biomech">Heavy Biomechanical Conduits &amp; Ribs</option>
+              <option value="clockwork">Clockwork Gears, Springs &amp; Chains</option>
+              <option value="cyberwire">High-Density Cyberpunk Wires &amp; Pistons</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <div class="control-head">
+              <span>Greeble &amp; Detail Density</span>
+              <span class="val" id="val-density">72%</span>
+            </div>
+            <input type="range" id="ctrl-density" min="15" max="100" step="1" value="72">
+          </div>
+          <div class="control-row">
+            <div class="control-head">
+              <span>Pipe &amp; Component Scale</span>
+              <span class="val" id="val-scale">1.00×</span>
+            </div>
+            <input type="range" id="ctrl-scale" min="0.55" max="1.75" step="0.05" value="1.00">
+          </div>
+          <div class="control-row">
+            <div class="control-head">
+              <span>Internal Cross-Bracing &amp; Cables</span>
+              <span class="val" id="val-brace">65%</span>
+            </div>
+            <input type="range" id="ctrl-brace" min="0" max="100" step="5" value="65">
+          </div>
+          <div class="two-col">
+            <div class="control-row">
+              <div class="control-head">
+                <span>Pen Wobble</span>
+                <span class="val" id="val-wobble">0.55</span>
+              </div>
+              <input type="range" id="ctrl-wobble" min="0" max="1.5" step="0.05" value="0.55">
+            </div>
+            <div class="control-row">
+              <div class="control-head">
+                <span>Ink Hatching</span>
+                <span class="val" id="val-hatch">70%</span>
+              </div>
+              <input type="range" id="ctrl-hatch" min="0" max="100" step="5" value="70">
+            </div>
+          </div>
+          <div class="control-row">
+            <div class="control-head">
+              <span>Ink Line Weight</span>
+              <span class="val" id="val-weight">1.25 px</span>
+            </div>
+            <input type="range" id="ctrl-weight" min="0.7" max="2.3" step="0.05" value="1.25">
+          </div>
+          <div class="control-row">
+            <div class="control-head"><span>Paper &amp; Ink Theme</span></div>
+            <select id="ctrl-theme">
+              <option value="gallery" selected>Warm Gallery Paper &amp; Technical Ink</option>
+              <option value="white">Crisp Pure White &amp; Black Ink (Plotter / Laser)</option>
+              <option value="sepia">Vintage Sepia Blueprint</option>
+              <option value="neon">Dark Cyberpunk Neon Cyan &amp; Magenta</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ============================================================
+  // 1. THEMES, PUNK PALETTES, PRESETS & STATE
+  // ============================================================
+  const THEMES = {
+    gallery: { bg: '#eae4ec', paperHi: '#f3eff5', paperEdge: '#d4ccd8', ink: '#1b1920', detail: '#2e2a35', accent: '#4a3531', dark: false },
+    white:   { bg: '#ffffff', paperHi: '#ffffff', paperEdge: '#e8e8ee', ink: '#111115', detail: '#26262e', accent: '#111115', dark: false },
+    sepia:   { bg: '#efe5d4', paperHi: '#f7efe1', paperEdge: '#d5c4a8', ink: '#2b1d14', detail: '#4a3324', accent: '#6b3e26', dark: false },
+    neon:    { bg: '#0b0e18', paperHi: '#111628', paperEdge: '#070910', ink: '#38bdf8', detail: '#22d3ee', accent: '#f43f5e', dark: true }
+  };
+
+  const PUNK_PALETTES = {
+    acidZine:      ['#ff1e6e', '#00e5ff', '#ffe600', '#a855f7', '#ff5e00'],
+    toxicGraffiti: ['#a3e635', '#f43f5e', '#fb923c', '#3b82f6', '#e879f9'],
+    anarchyPrint:  ['#e11d48', '#facc15', '#06b6d4', '#f97316', '#7c3aed'],
+    rustRiot:      ['#dc2626', '#eab308', '#14b8a6', '#ec4899', '#64748b'],
+    cyberNeon:     ['#f43f5e', '#22d3ee', '#facc15', '#c084fc', '#4ade80'],
+    photoPunk:     ['#ff1e6e', '#00e5ff', '#ffe600', '#a3e635', '#f97316'] // Fallback swatch preview
+  };
+
+  // Visual prominence multiplier per part role so focal gears/plates/pistons pop more than tiny rivets
+  const ROLE_COLOR_WEIGHT = {
+    gear: 1.45,
+    plate: 1.40,
+    gauge: 1.40,
+    piston: 1.25,
+    pipe: 1.10,
+    bellows: 1.00,
+    biomech: 1.15,
+    spring: 0.85,
+    cable: 1.20,
+    flange: 0.72,
+    greeble: 1.05,
+    chain: 0.65
+  };
+
+  const PRESET_WEIGHTS = {
+    // [pipe, twinPipe, bellows, piston, spring, biomech, plate]
+    gallery:   { mods: [0.28, 0.16, 0.17, 0.14, 0.09, 0.08, 0.08], gearBoost: 1.0, cableBoost: 1.0 },
+    biomech:   { mods: [0.24, 0.12, 0.24, 0.08, 0.06, 0.20, 0.06], gearBoost: 0.65, cableBoost: 1.25 },
+    clockwork: { mods: [0.18, 0.12, 0.10, 0.16, 0.18, 0.06, 0.20], gearBoost: 1.85, cableBoost: 0.8 },
+    cyberwire: { mods: [0.20, 0.26, 0.14, 0.18, 0.10, 0.06, 0.06], gearBoost: 0.9, cableBoost: 1.75 }
+  };
+
+  const state = {
+    sourceCanvas: null,
+    sourceName: 'motorcycle',
+    W: 820,
+    H: 600,
+    grayMap: null,
+    rgbMap: null,        // Uint8ClampedArray(W*H*4) for photo-sampled punk colors
+    photoCanvas: null,
+
+    // Stage 1 parameters
+    sensitivity: 58,
+    darkRibs: 55,
+    blurRadius: 2,
+    minContourLen: 16,
+    contours: [],
+    contourUndo: [],
+    contourTool: 'view',
+    eraserRadius: 18,
+    ghostOpacity: 18,
+
+    // Stage 2 parameters
+    preset: 'gallery',
+    density: 72,
+    partScale: 1.0,
+    crossBrace: 65,
+    wobble: 0.55,
+    hatching: 70,
+    lineWeight: 1.25,
+    theme: 'gallery',
+    paperGrain: true,
+    seed: 20261229,
+
+    // NEW IN V2: Punk Color parameters
+    punkPalette: 'acidZine',
+    punkAmount: 45,      // 0..100 %
+    risoOffset: 1.4,     // 0..3.5 px screenprint misregistration
+    punkAlpha: 88,       // 35..100 %
+    punkSplatter: true,
+    colorSeed: 808077,
+
+    // Display list produced by Stage 2
+    sceneItems: [],
+    splatters: [],       // Punk spray dots & zine registration crosses
+    partCount: 0,
+    coloredCount: 0,
+    strokeCount: 0,
+
+    // Offscreen caches
+    contourRenderCanvas: null,
+    cyberRenderCanvas: null,
+
+    // View mode
+    activeView: 'cyber',
+    splitPos: 48,
+    splitLeft: 'contour',
+
+    // Pointer state
+    isDrawing: false,
+    currentStroke: [],
+    lastErasePt: null
+  };
+
+  // ============================================================
+  // 2. DETERMINISTIC PRNG, COLOR HELPERS & HAND-INK WOBBLE
+  // ============================================================
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0, l = (max + min) * 0.5;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+      else if (max === g) h = ((b - r) / d + 2) / 6;
+      else h = ((r - g) / d + 4) / 6;
+    }
+    return [h, s, l];
+  }
+
+  function hslToHex(h, s, l) {
+    const hue2rgb = (p, q, t) => {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    const r = Math.round(hue2rgb(p, q, h + 1 / 3) * 255);
+    const g = Math.round(hue2rgb(p, q, h) * 255);
+    const b = Math.round(hue2rgb(p, q, h - 1 / 3) * 255);
+    const hx = v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0');
+    return '#' + hx(r) + hx(g) + hx(b);
+  }
+
+  function penNoise(s, phase) {
+    return 0.6 * Math.sin(s * 0.17 + phase) + 0.4 * Math.sin(s * 0.43 + phase * 2.3);
+  }
+
+  function inkifyPolyline(pts, wobbleAmt, phase, closed = false) {
+    if (!pts || pts.length < 2) return pts;
+    if (wobbleAmt <= 0.01) {
+      return closed ? pts.concat([pts[0]]) : pts;
+    }
+    const out = [];
+    const n = closed ? pts.length : pts.length - 1;
+    let arc = 0;
+    for (let i = 0; i < n; i++) {
+      const a = pts[i];
+      const b = pts[(i + 1) % pts.length];
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const segLen = Math.hypot(dx, dy);
+      if (segLen < 1e-3) continue;
+      const nx = -dy / segLen, ny = dx / segLen;
+      const steps = Math.max(1, Math.ceil(segLen / 6.5));
+      for (let s = 0; s < steps; s++) {
+        const t = s / steps;
+        const d = penNoise(arc + t * segLen, phase) * wobbleAmt;
+        out.push([a[0] + dx * t + nx * d, a[1] + dy * t + ny * d]);
+      }
+      arc += segLen;
+    }
+    if (closed && out.length > 0) {
+      out.push([out[0][0], out[0][1]]);
+    } else if (!closed) {
+      const last = pts[pts.length - 1];
+      const prev = pts[pts.length - 2];
+      const dx = last[0] - prev[0], dy = last[1] - prev[1];
+      const L = Math.hypot(dx, dy) || 1;
+      const d = penNoise(arc, phase) * wobbleAmt;
+      out.push([last[0] + (-dy / L) * d, last[1] + (dx / L) * d]);
+    }
+    return out;
+  }
+
+  // ============================================================
+  // 3. BUILT-IN PROCEDURAL DEMO PICTURES
+  // ============================================================
+  function createDemoSource(kind) {
+    const c = document.createElement('canvas');
+    c.width = 900;
+    c.height = 640;
+    const g = c.getContext('2d');
+    g.fillStyle = '#f8f8f8';
+    g.fillRect(0, 0, c.width, c.height);
+
+    if (kind === 'moto') {
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      const drawWheel = (cx, cy, rOuter, rInner) => {
+        g.fillStyle = '#18181c';
+        g.beginPath(); g.arc(cx, cy, rOuter, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#f8f8f8';
+        g.beginPath(); g.arc(cx, cy, rInner, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = '#383842'; g.lineWidth = 10;
+        g.beginPath(); g.arc(cx, cy, (rOuter + rInner) * 0.5, 0, Math.PI * 2); g.stroke();
+        g.fillStyle = '#25252c';
+        g.beginPath(); g.arc(cx, cy, 42, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#f8f8f8';
+        g.beginPath(); g.arc(cx, cy, 18, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = '#25252c'; g.lineWidth = 5;
+        for (let a = 0; a < 8; a++) {
+          const ang = (a / 8) * Math.PI * 2;
+          g.beginPath();
+          g.moveTo(cx + Math.cos(ang) * 24, cy + Math.sin(ang) * 24);
+          g.lineTo(cx + Math.cos(ang + 0.22) * rInner, cy + Math.sin(ang + 0.22) * rInner);
+          g.stroke();
+        }
+      };
+      drawWheel(235, 430, 138, 86);
+      drawWheel(685, 425, 132, 80);
+
+      g.strokeStyle = '#1e1e24'; g.lineWidth = 22;
+      g.beginPath(); g.arc(235, 430, 152, -2.35, -0.35); g.stroke();
+      g.strokeStyle = '#191920'; g.lineWidth = 22;
+      g.beginPath(); g.moveTo(235, 430); g.lineTo(315, 145); g.stroke();
+      g.strokeStyle = '#50505c'; g.lineWidth = 12;
+      g.beginPath(); g.moveTo(255, 422); g.lineTo(332, 158); g.stroke();
+      g.strokeStyle = '#191920'; g.lineWidth = 16;
+      g.beginPath(); g.moveTo(280, 115); g.quadraticCurveTo(325, 95, 385, 130); g.stroke();
+      g.fillStyle = '#191920';
+      g.beginPath(); g.ellipse(195, 225, 30, 38, -0.1, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#dcdce4';
+      g.beginPath(); g.ellipse(185, 225, 14, 24, -0.1, 0, Math.PI * 2); g.fill();
+
+      g.fillStyle = '#22222a';
+      g.beginPath();
+      g.moveTo(325, 225);
+      g.bezierCurveTo(360, 155, 475, 155, 515, 225);
+      g.quadraticCurveTo(435, 260, 325, 245);
+      g.closePath(); g.fill();
+      g.fillStyle = '#626270';
+      g.beginPath(); g.ellipse(425, 205, 55, 18, -0.08, 0, Math.PI * 2); g.fill();
+
+      g.fillStyle = '#24242c';
+      g.beginPath(); g.roundRect(365, 275, 165, 135, 20); g.fill();
+      g.fillStyle = '#757584';
+      g.fillRect(385, 290, 52, 72);
+      g.fillRect(455, 290, 52, 72);
+
+      g.strokeStyle = '#181820'; g.lineWidth = 18;
+      g.beginPath();
+      g.moveTo(312, 185); g.lineTo(355, 415); g.lineTo(545, 418); g.lineTo(685, 425);
+      g.moveTo(515, 232); g.lineTo(675, 215); g.lineTo(625, 375);
+      g.stroke();
+
+      g.fillStyle = '#2c2c35';
+      g.beginPath();
+      g.moveTo(505, 225);
+      g.quadraticCurveTo(565, 255, 625, 210);
+      g.lineTo(725, 180);
+      g.quadraticCurveTo(750, 235, 690, 265);
+      g.quadraticCurveTo(580, 285, 505, 250);
+      g.closePath(); g.fill();
+
+      g.strokeStyle = '#40404c'; g.lineWidth = 24;
+      g.beginPath(); g.moveTo(615, 265); g.lineTo(665, 395); g.stroke();
+    } else if (kind === 'plane') {
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      g.fillStyle = '#282832';
+      g.beginPath();
+      g.moveTo(190, 415);
+      g.quadraticCurveTo(210, 320, 360, 280);
+      g.lineTo(715, 175);
+      g.lineTo(745, 235);
+      g.quadraticCurveTo(535, 355, 345, 435);
+      g.quadraticCurveTo(240, 465, 190, 415);
+      g.closePath(); g.fill();
+
+      g.fillStyle = '#1e1e28';
+      g.beginPath();
+      g.moveTo(650, 195); g.lineTo(725, 65); g.lineTo(775, 78); g.lineTo(748, 225);
+      g.closePath(); g.fill();
+      g.fillStyle = '#4c4c5a';
+      g.beginPath();
+      g.moveTo(670, 210); g.lineTo(805, 225); g.lineTo(775, 265); g.lineTo(660, 242);
+      g.closePath(); g.fill();
+
+      g.fillStyle = '#383846';
+      g.strokeStyle = '#16161e'; g.lineWidth = 10;
+      g.beginPath();
+      g.moveTo(435, 275); g.lineTo(235, 105); g.lineTo(310, 75); g.lineTo(525, 240);
+      g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#24242e';
+      g.beginPath();
+      g.moveTo(395, 320); g.lineTo(645, 505); g.lineTo(735, 455); g.lineTo(495, 275);
+      g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = '#888898'; g.lineWidth = 8;
+      g.beginPath();
+      g.moveTo(445, 310); g.lineTo(675, 475);
+      g.moveTo(285, 105); g.lineTo(465, 250);
+      g.stroke();
+
+      g.fillStyle = '#16161d';
+      g.beginPath(); g.ellipse(215, 385, 52, 68, -0.2, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#9a9aa8';
+      g.beginPath(); g.ellipse(205, 385, 24, 35, -0.2, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#1e1e26';
+      g.beginPath(); g.ellipse(152, 310, 14, 88, -0.32, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(196, 478, 14, 82, -0.32, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#1e1e26'; g.lineWidth = 14;
+      g.beginPath(); g.moveTo(360, 420); g.lineTo(395, 535); g.lineTo(435, 400); g.stroke();
+      g.fillStyle = '#1c1c24';
+      g.beginPath(); g.arc(398, 548, 42, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#f8f8f8';
+      g.beginPath(); g.arc(398, 548, 17, 0, Math.PI * 2); g.fill();
+    } else if (kind === 'car') {
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      g.fillStyle = '#2a2a34';
+      g.beginPath();
+      g.moveTo(155, 315); g.lineTo(495, 215);
+      g.quadraticCurveTo(645, 115, 735, 215);
+      g.lineTo(755, 320); g.lineTo(255, 455);
+      g.closePath(); g.fill();
+      g.fillStyle = '#7c7c8c';
+      g.beginPath(); g.roundRect(355, 225, 145, 95, 18); g.fill();
+      g.strokeStyle = '#16161d'; g.lineWidth = 13;
+      g.beginPath(); g.moveTo(485, 255); g.lineTo(435, 155); g.stroke();
+      g.beginPath(); g.ellipse(428, 145, 36, 22, -0.4, 0, Math.PI * 2); g.stroke();
+
+      const wheel34 = (cx, cy, rx, ry) => {
+        g.fillStyle = '#181820';
+        g.beginPath(); g.ellipse(cx, cy, rx, ry, -0.15, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#f8f8f8';
+        g.beginPath(); g.ellipse(cx, cy, rx * 0.64, ry * 0.64, -0.15, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#24242e';
+        g.beginPath(); g.arc(cx, cy, 24, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = '#24242e'; g.lineWidth = 7;
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          g.beginPath(); g.moveTo(cx, cy);
+          g.lineTo(cx + Math.cos(a) * rx * 0.66, cy + Math.sin(a) * ry * 0.66);
+          g.stroke();
+        }
+      };
+      wheel34(185, 275, 86, 102);
+      wheel34(335, 455, 98, 112);
+      wheel34(745, 335, 92, 108);
+    } else {
+      g.fillStyle = '#24242e';
+      g.beginPath();
+      g.arc(450, 255, 165, Math.PI * 0.88, Math.PI * 0.12, false);
+      g.lineTo(565, 425); g.lineTo(515, 515); g.lineTo(385, 515); g.lineTo(335, 425);
+      g.closePath(); g.fill();
+      g.fillStyle = '#848494';
+      g.beginPath(); g.ellipse(450, 210, 125, 78, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#121218';
+      g.beginPath(); g.roundRect(338, 255, 92, 66, 22); g.fill();
+      g.beginPath(); g.roundRect(470, 255, 92, 66, 22); g.fill();
+      g.beginPath(); g.moveTo(450, 325); g.lineTo(474, 382); g.lineTo(426, 382); g.closePath(); g.fill();
+      g.fillStyle = '#dcdce6';
+      for (let i = 0; i < 6; i++) {
+        g.fillRect(392 + i * 20, 422, 14, 42);
+      }
+      g.strokeStyle = '#1c1c24'; g.lineWidth = 26;
+      g.beginPath();
+      g.moveTo(395, 510); g.quadraticCurveTo(375, 575, 335, 615);
+      g.moveTo(450, 515); g.lineTo(450, 620);
+      g.moveTo(505, 510); g.quadraticCurveTo(525, 575, 565, 615);
+      g.stroke();
+    }
+    return c;
+  }
+
+  // ============================================================
+  // 4. STAGE 1: CANNY CONTOUR EXTRACTION + INTERNAL DARK RIBS
+  // ============================================================
+  function prepareSourceImage() {
+    const src = state.sourceCanvas;
+    if (!src) return;
+    const maxDim = 760;
+    const scale = Math.min(1, maxDim / Math.max(src.width, src.height));
+    const W = Math.max(120, Math.round(src.width * scale));
+    const H = Math.max(120, Math.round(src.height * scale));
+    state.W = W;
+    state.H = H;
+
+    const pc = document.createElement('canvas');
+    pc.width = W; pc.height = H;
+    const ctx = pc.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(src, 0, 0, W, H);
+    state.photoCanvas = pc;
+
+    const rgba = ctx.getImageData(0, 0, W, H).data;
+    state.rgbMap = new Uint8ClampedArray(rgba);
+    const gray = new Float32Array(W * H);
+    for (let i = 0; i < W * H; i++) {
+      const o = i * 4;
+      gray[i] = 0.299 * rgba[o] + 0.587 * rgba[o + 1] + 0.114 * rgba[o + 2];
+    }
+    state.grayMap = gray;
+  }
+
+  function gaussianBlurSeparable(src, W, H, radius) {
+    if (radius <= 0) return new Float32Array(src);
+    const sigma = Math.max(0.8, radius * 0.75);
+    const r = Math.ceil(sigma * 2.4);
+    const kern = new Float32Array(r * 2 + 1);
+    let sum = 0;
+    for (let i = -r; i <= r; i++) {
+      const w = Math.exp(-(i * i) / (2 * sigma * sigma));
+      kern[i + r] = w;
+      sum += w;
+    }
+    for (let i = 0; i < kern.length; i++) kern[i] /= sum;
+
+    const tmp = new Float32Array(W * H);
+    const dst = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) {
+      const row = y * W;
+      for (let x = 0; x < W; x++) {
+        let acc = 0;
+        for (let k = -r; k <= r; k++) {
+          const nx = Math.max(0, Math.min(W - 1, x + k));
+          acc += src[row + nx] * kern[k + r];
+        }
+        tmp[row + x] = acc;
+      }
+    }
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        let acc = 0;
+        for (let k = -r; k <= r; k++) {
+          const ny = Math.max(0, Math.min(H - 1, y + k));
+          acc += tmp[ny * W + x] * kern[k + r];
+        }
+        dst[y * W + x] = acc;
+      }
+    }
+    return dst;
+  }
+
+  function thinBinaryMask(edge, W, H, maxPasses = 5) {
+    const toClear = new Int32Array(W * H);
+    for (let pass = 0; pass < maxPasses; pass++) {
+      let totalRemoved = 0;
+      for (let sub = 0; sub < 2; sub++) {
+        let cnt = 0;
+        for (let y = 1; y < H - 1; y++) {
+          const row = y * W;
+          for (let x = 1; x < W - 1; x++) {
+            const idx = row + x;
+            if (!edge[idx]) continue;
+            const p2 = edge[idx - W], p3 = edge[idx - W + 1], p4 = edge[idx + 1];
+            const p5 = edge[idx + W + 1], p6 = edge[idx + W], p7 = edge[idx + W - 1];
+            const p8 = edge[idx - 1], p9 = edge[idx - W - 1];
+            const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
+            if (B < 2 || B > 6) continue;
+            const A =
+              (!p2 && p3 ? 1 : 0) + (!p3 && p4 ? 1 : 0) + (!p4 && p5 ? 1 : 0) + (!p5 && p6 ? 1 : 0) +
+              (!p6 && p7 ? 1 : 0) + (!p7 && p8 ? 1 : 0) + (!p8 && p9 ? 1 : 0) + (!p9 && p2 ? 1 : 0);
+            if (A !== 1) continue;
+            if (sub === 0) {
+              if (p2 * p4 * p6 !== 0 || p4 * p6 * p8 !== 0) continue;
+            } else {
+              if (p2 * p4 * p8 !== 0 || p2 * p6 * p8 !== 0) continue;
+            }
+            toClear[cnt++] = idx;
+          }
+        }
+        for (let i = 0; i < cnt; i++) edge[toClear[i]] = 0;
+        totalRemoved += cnt;
+      }
+      if (totalRemoved === 0) break;
+    }
+  }
+
+  function smoothAndResamplePolyline(rawPts, stepPx = 3.5) {
+    if (rawPts.length < 2) return rawPts;
+    let pts = rawPts.map(p => [p[0], p[1]]);
+    for (let it = 0; it < 2; it++) {
+      if (pts.length < 3) break;
+      const nxt = [pts[0]];
+      for (let i = 1; i < pts.length - 1; i++) {
+        nxt.push([
+          0.22 * pts[i - 1][0] + 0.56 * pts[i][0] + 0.22 * pts[i + 1][0],
+          0.22 * pts[i - 1][1] + 0.56 * pts[i][1] + 0.22 * pts[i + 1][1]
+        ]);
+      }
+      nxt.push(pts[pts.length - 1]);
+      pts = nxt;
+    }
+
+    const out = [pts[0]];
+    let carry = 0;
+    for (let i = 1; i < pts.length; i++) {
+      let ax = pts[i - 1][0], ay = pts[i - 1][1];
+      const bx = pts[i][0], by = pts[i][1];
+      let seg = Math.hypot(bx - ax, by - ay);
+      if (seg < 1e-4) continue;
+      while (carry + seg >= stepPx) {
+        const need = stepPx - carry;
+        const t = need / seg;
+        ax = ax + (bx - ax) * t;
+        ay = ay + (by - ay) * t;
+        out.push([ax, ay]);
+        seg -= need;
+        carry = 0;
+      }
+      carry += seg;
+    }
+    const last = pts[pts.length - 1];
+    const tailD = Math.hypot(last[0] - out[out.length - 1][0], last[1] - out[out.length - 1][1]);
+    if (tailD > 0.8) out.push([last[0], last[1]]);
+    return out;
+  }
+
+  function extractContoursFromPhoto() {
+    if (!state.grayMap) return;
+    const W = state.W, H = state.H, N = W * H;
+    const smooth = gaussianBlurSeparable(state.grayMap, W, H, state.blurRadius);
+
+    const mag = new Float32Array(N);
+    const dir = new Uint8Array(N);
+    let maxMag = 1;
+    for (let y = 1; y < H - 1; y++) {
+      const r0 = (y - 1) * W, r1 = y * W, r2 = (y + 1) * W;
+      for (let x = 1; x < W - 1; x++) {
+        const gx =
+          -smooth[r0 + x - 1] + smooth[r0 + x + 1] +
+          -2 * smooth[r1 + x - 1] + 2 * smooth[r1 + x + 1] +
+          -smooth[r2 + x - 1] + smooth[r2 + x + 1];
+        const gy =
+          -smooth[r0 + x - 1] - 2 * smooth[r0 + x] - smooth[r0 + x + 1] +
+           smooth[r2 + x - 1] + 2 * smooth[r2 + x] + smooth[r2 + x + 1];
+        const m = Math.hypot(gx, gy);
+        const idx = r1 + x;
+        mag[idx] = m;
+        if (m > maxMag) maxMag = m;
+        let ang = (Math.atan2(gy, gx) * 180) / Math.PI;
+        if (ang < 0) ang += 180;
+        if (ang < 22.5 || ang >= 157.5) dir[idx] = 0;
+        else if (ang < 67.5) dir[idx] = 1;
+        else if (ang < 112.5) dir[idx] = 2;
+        else dir[idx] = 3;
+      }
+    }
+
+    const nms = new Float32Array(N);
+    for (let y = 1; y < H - 1; y++) {
+      const row = y * W;
+      for (let x = 1; x < W - 1; x++) {
+        const i = row + x;
+        const m = mag[i];
+        if (m <= 0) continue;
+        let m1 = 0, m2 = 0;
+        const d = dir[i];
+        if (d === 0) { m1 = mag[i - 1]; m2 = mag[i + 1]; }
+        else if (d === 1) { m1 = mag[i - W - 1]; m2 = mag[i + W + 1]; }
+        else if (d === 2) { m1 = mag[i - W]; m2 = mag[i + W]; }
+        else { m1 = mag[i - W + 1]; m2 = mag[i + W - 1]; }
+        if (m >= m1 && m >= m2) nms[i] = m;
+      }
+    }
+
+    const sensNorm = state.sensitivity / 100;
+    const highT = maxMag * Math.max(0.035, 0.36 * Math.pow(1 - sensNorm, 1.35) + 0.025);
+    const lowT = highT * 0.42;
+
+    const edge = new Uint8Array(N);
+    const stack = new Int32Array(N);
+    let sp = 0;
+    for (let i = 0; i < N; i++) {
+      if (nms[i] >= highT) {
+        edge[i] = 1;
+        stack[sp++] = i;
+      }
+    }
+    while (sp > 0) {
+      const u = stack[--sp];
+      const ux = u % W, uy = (u - ux) / W;
+      for (let dy = -1; dy <= 1; dy++) {
+        const ny = uy + dy;
+        if (ny <= 0 || ny >= H - 1) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          if (dx === 0 && dy === 0) continue;
+          const nx = ux + dx;
+          if (nx <= 0 || nx >= W - 1) continue;
+          const v = ny * W + nx;
+          if (!edge[v] && nms[v] >= lowT) {
+            edge[v] = 1;
+            stack[sp++] = v;
+          }
+        }
+      }
+    }
+
+    if (state.darkRibs > 0) {
+      const ribStrength = state.darkRibs / 100;
+      const darkCut = 115 + ribStrength * 58;
+      const dt = new Int32Array(N);
+      for (let y = 1; y < H - 1; y++) {
+        const row = y * W;
+        for (let x = 1; x < W - 1; x++) {
+          const i = row + x;
+          if (smooth[i] < darkCut && !edge[i]) dt[i] = 9999;
+        }
+      }
+      for (let y = 1; y < H - 1; y++) {
+        const row = y * W;
+        for (let x = 1; x < W - 1; x++) {
+          const i = row + x;
+          if (!dt[i]) continue;
+          dt[i] = Math.min(dt[i], dt[i - W] + 3, dt[i - 1] + 3, dt[i - W - 1] + 4, dt[i - W + 1] + 4);
+        }
+      }
+      for (let y = H - 2; y >= 1; y--) {
+        const row = y * W;
+        for (let x = W - 2; x >= 1; x--) {
+          const i = row + x;
+          if (!dt[i]) continue;
+          dt[i] = Math.min(dt[i], dt[i + W] + 3, dt[i + 1] + 3, dt[i + W + 1] + 4, dt[i + W - 1] + 4);
+        }
+      }
+      const dtFloat = new Float32Array(N);
+      for (let i = 0; i < N; i++) dtFloat[i] = dt[i];
+      const sDt = gaussianBlurSeparable(dtFloat, W, H, 2);
+
+      const spacing = (28 - ribStrength * 14) * 3;
+      const trussPeriod = Math.round(52 - ribStrength * 22);
+      for (let y = 2; y < H - 2; y++) {
+        const row = y * W;
+        for (let x = 2; x < W - 2; x++) {
+          const i = row + x;
+          const d = sDt[i];
+          if (d < 27) continue;
+          const b0 = Math.floor(d / spacing);
+          const isIsoLoop = b0 >= 1 && (
+            Math.floor(sDt[i + 1] / spacing) !== b0 ||
+            Math.floor(sDt[i + W] / spacing) !== b0
+          );
+          const diagPhase = (x + y) % trussPeriod;
+          const isBulkhead = d >= 42 && diagPhase === 0;
+          if (isIsoLoop || isBulkhead) edge[i] = 1;
+        }
+      }
+    }
+
+    thinBinaryMask(edge, W, H, 6);
+
+    const visited = new Uint8Array(N);
+    const nOffX = [1, 1, 0, -1, -1, -1, 0, 1];
+    const nOffY = [0, 1, 1, 1, 0, -1, -1, -1];
+
+    const degree = (x, y) => {
+      let c = 0;
+      for (let k = 0; k < 8; k++) {
+        const nx = x + nOffX[k], ny = y + nOffY[k];
+        if (nx >= 0 && nx < W && ny >= 0 && ny < H && edge[ny * W + nx]) c++;
+      }
+      return c;
+    };
+
+    const rawLines = [];
+    const traceFrom = (sx, sy) => {
+      const pts = [[sx, sy]];
+      visited[sy * W + sx] = 1;
+      let cx = sx, cy = sy;
+      let prevDx = 0, prevDy = 0;
+      while (true) {
+        let bestK = -1, bestDot = -99;
+        for (let k = 0; k < 8; k++) {
+          const nx = cx + nOffX[k], ny = cy + nOffY[k];
+          if (nx < 0 || nx >= W || ny < 0 || ny >= H) continue;
+          const ni = ny * W + nx;
+          if (!edge[ni] || visited[ni]) continue;
+          const dot = prevDx * nOffX[k] + prevDy * nOffY[k];
+          if (dot > bestDot) { bestDot = dot; bestK = k; }
+        }
+        if (bestK === -1) break;
+        const nx = cx + nOffX[bestK], ny = cy + nOffY[bestK];
+        visited[ny * W + nx] = 1;
+        prevDx = nx - cx; prevDy = ny - cy;
+        cx = nx; cy = ny;
+        pts.push([cx, cy]);
+      }
+      return pts;
+    };
+
+    for (let y = 1; y < H - 1; y++) {
+      for (let x = 1; x < W - 1; x++) {
+        const i = y * W + x;
+        if (edge[i] && !visited[i] && degree(x, y) === 1) rawLines.push(traceFrom(x, y));
+      }
+    }
+    for (let y = 1; y < H - 1; y++) {
+      for (let x = 1; x < W - 1; x++) {
+        const i = y * W + x;
+        if (edge[i] && !visited[i]) rawLines.push(traceFrom(x, y));
+      }
+    }
+
+    const minL = state.minContourLen;
+    const polylines = [];
+    for (const line of rawLines) {
+      if (line.length < 3) continue;
+      let len = 0;
+      for (let i = 1; i < line.length; i++) {
+        len += Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]);
+      }
+      if (len < minL) continue;
+      const clean = smoothAndResamplePolyline(line, 3.5);
+      if (clean.length >= 3) polylines.push(clean);
+    }
+
+    state.contours = polylines;
+    state.contourUndo = [];
+  }
+
+  // ============================================================
+  // 5. STAGE 2: PROCEDURAL CYBERPUNK / MECHANICAL INK GENERATOR
+  // ============================================================
+  function buildMechanicalDrawing() {
+    const rng = mulberry32(state.seed);
+    const items = [];
+    const W = state.W, H = state.H;
+    const scale = state.partScale;
+    const density = state.density / 100;
+    const hatchProb = state.hatching / 100;
+    const wobble = state.wobble;
+    const presetCfg = PRESET_WEIGHTS[state.preset] || PRESET_WEIGHTS.gallery;
+
+    let partCount = 0;
+
+    const addPart = (z, role, fills, outers, details, closedOuters = null, accents = null) => {
+      partCount++;
+      const ph = rng() * 100;
+      const inkedFills = (fills || []).map(p => inkifyPolyline(p, wobble * 0.65, ph, true));
+      let cx = W * 0.5, cy = H * 0.5;
+      if (inkedFills.length > 0 && inkedFills[0].length > 0) {
+        const fp = inkedFills[0];
+        let sx = 0, sy = 0;
+        for (let i = 0; i < fp.length; i++) { sx += fp[i][0]; sy += fp[i][1]; }
+        cx = sx / fp.length; cy = sy / fp.length;
+      }
+      items.push({
+        z: z + rng() * 0.08,
+        role,
+        cx, cy,
+        punkColor: null,
+        risoDx: 0,
+        risoDy: 0,
+        fills: inkedFills,
+        outers: (outers || []).map((p, idx) => {
+          const isClosed = closedOuters ? !!closedOuters[idx] : true;
+          return inkifyPolyline(p, wobble, ph + idx * 1.7, isClosed);
+        }),
+        details: (details || []).map((p, idx) => inkifyPolyline(p, wobble * 0.45, ph + idx * 0.9, false)),
+        accents: (accents || []).map((p, idx) => inkifyPolyline(p, wobble * 0.5, ph + idx * 1.3, false))
+      });
+    };
+
+    const makeCirclePoly = (cx, cy, r, segs = 20) => {
+      const p = [];
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        p.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      }
+      return p;
+    };
+
+    const makeOrientedBox = (cx, cy, tx, ty, halfLen, halfWid, chamfer = 0) => {
+      const nx = -ty, ny = tx;
+      const c = Math.min(chamfer, halfLen * 0.45, halfWid * 0.45);
+      const local = c > 0.3 ? [
+        [-halfLen + c, -halfWid], [halfLen - c, -halfWid],
+        [halfLen, -halfWid + c],  [halfLen, halfWid - c],
+        [halfLen - c, halfWid],   [-halfLen + c, halfWid],
+        [-halfLen, halfWid - c],  [-halfLen, -halfWid + c]
+      ] : [
+        [-halfLen, -halfWid], [halfLen, -halfWid],
+        [halfLen, halfWid],   [-halfLen, halfWid]
+      ];
+      return local.map(([u, v]) => [cx + tx * u + nx * v, cy + ty * u + ny * v]);
+    };
+
+    const richContours = state.contours.map((pts, cIdx) => {
+      const n = pts.length;
+      const tangents = new Array(n);
+      const normals = new Array(n);
+      const curv = new Float32Array(n);
+      const cumArc = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        if (i > 0) cumArc[i] = cumArc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        const i0 = Math.max(0, i - 2), i1 = Math.min(n - 1, i + 2);
+        let dx = pts[i1][0] - pts[i0][0], dy = pts[i1][1] - pts[i0][1];
+        const L = Math.hypot(dx, dy) || 1;
+        dx /= L; dy /= L;
+        tangents[i] = [dx, dy];
+        normals[i] = [-dy, dx];
+      }
+      for (let i = 1; i < n - 1; i++) {
+        const t0 = tangents[Math.max(0, i - 2)], t1 = tangents[Math.min(n - 1, i + 2)];
+        curv[i] = Math.acos(Math.max(-1, Math.min(1, t0[0] * t1[0] + t0[1] * t1[1])));
+      }
+      return { cIdx, pts, tangents, normals, curv, cumArc, totalLen: cumArc[n - 1] };
+    });
+
+    function emitCurvedPipe(rc, i0, i1, radius, zBase, offsetN = 0) {
+      if (i1 - i0 < 2) return;
+      const left = [], right = [], details = [];
+      for (let i = i0; i <= i1; i++) {
+        const p = rc.pts[i], n = rc.normals[i];
+        const cx = p[0] + n[0] * offsetN, cy = p[1] + n[1] * offsetN;
+        left.push([cx + n[0] * radius, cy + n[1] * radius]);
+        right.push([cx - n[0] * radius, cy - n[1] * radius]);
+      }
+      const poly = left.concat(right.slice().reverse());
+      if (radius >= 3.2 && rng() < 0.75) {
+        const seam = [];
+        for (let i = i0 + 1; i <= i1 - 1; i++) {
+          const p = rc.pts[i], n = rc.normals[i];
+          seam.push([p[0] + n[0] * (offsetN + radius * 0.44), p[1] + n[1] * (offsetN + radius * 0.44)]);
+        }
+        if (seam.length >= 2) details.push(seam);
+      }
+      if (rng() < hatchProb && radius >= 2.3) {
+        for (let i = i0 + 1; i < i1; i++) {
+          const p = rc.pts[i], n = rc.normals[i];
+          const side = (n[1] * 0.8 + n[0] * 0.35 >= 0) ? 1 : -1;
+          const cx = p[0] + n[0] * offsetN, cy = p[1] + n[1] * offsetN;
+          details.push([
+            [cx + n[0] * side * radius * 0.15, cy + n[1] * side * radius * 0.15],
+            [cx + n[0] * side * radius * 0.92, cy + n[1] * side * radius * 0.92]
+          ]);
+        }
+      }
+      addPart(zBase, 'pipe', [poly], [poly], details, [true]);
+    }
+
+    function emitBellowsHose(rc, i0, i1, radius, zBase) {
+      emitCurvedPipe(rc, i0, i1, radius * 0.58, zBase - 0.05);
+      for (let i = i0 + 1; i < i1; i++) {
+        const p = rc.pts[i], t = rc.tangents[i];
+        const ring = makeOrientedBox(p[0], p[1], t[0], t[1], 1.45 * scale, radius * 1.12, 0.9 * scale);
+        const det = [];
+        if (rng() < hatchProb) {
+          const n = rc.normals[i];
+          det.push([
+            [p[0] - n[0] * radius * 0.25, p[1] - n[1] * radius * 0.25],
+            [p[0] - n[0] * radius * 0.95, p[1] - n[1] * radius * 0.95]
+          ]);
+        }
+        addPart(zBase + 0.05, 'bellows', [ring], [ring], det, [true]);
+      }
+    }
+
+    function emitPiston(ax, ay, bx, by, radius, zBase) {
+      const dx = bx - ax, dy = by - ay;
+      const L = Math.hypot(dx, dy);
+      if (L < 12) return;
+      const tx = dx / L, ty = dy / L;
+      const nx = -ty, ny = tx;
+
+      const rodR = radius * 0.48;
+      const rod = makeOrientedBox((ax + bx) * 0.5, (ay + by) * 0.5, tx, ty, L * 0.46, rodR, 0.4);
+      addPart(zBase, 'flange', [rod], [rod], [], [true]);
+
+      const cylLen = L * 0.58;
+      const cx = ax + tx * (cylLen * 0.52), cy = ay + ty * (cylLen * 0.52);
+      const cyl = makeOrientedBox(cx, cy, tx, ty, cylLen * 0.5, radius * 1.15, 1.2 * scale);
+      const cylDet = [];
+      if (rng() < hatchProb) {
+        const steps = Math.max(3, Math.floor(cylLen / 4));
+        for (let s = 1; s < steps; s++) {
+          const u = -cylLen * 0.42 + (s / steps) * cylLen * 0.84;
+          const px = cx + tx * u, py = cy + ty * u;
+          cylDet.push([
+            [px + nx * radius * 0.2, py + ny * radius * 0.2],
+            [px + nx * radius * 1.05, py + ny * radius * 1.05]
+          ]);
+        }
+      }
+      const gx = ax + tx * cylLen, gy = ay + ty * cylLen;
+      const collar = makeOrientedBox(gx, gy, tx, ty, 2.2 * scale, radius * 1.38, 0.7);
+      addPart(zBase + 0.12, 'piston', [cyl, collar], [cyl, collar], cylDet, [true, true]);
+
+      for (const [ex, ey] of [[ax, ay], [bx, by]]) {
+        const clevis = makeCirclePoly(ex, ey, radius * 0.92, 12);
+        const pin = makeCirclePoly(ex, ey, radius * 0.36, 8);
+        addPart(zBase + 0.18, 'flange', [clevis], [clevis, pin], [], [true, true]);
+      }
+    }
+
+    function emitSpring(ax, ay, bx, by, radius, zBase) {
+      const dx = bx - ax, dy = by - ay;
+      const L = Math.hypot(dx, dy);
+      if (L < 12) return;
+      const tx = dx / L, ty = dy / L;
+      const nx = -ty, ny = tx;
+      const rod = makeOrientedBox((ax + bx) * 0.5, (ay + by) * 0.5, tx, ty, L * 0.48, radius * 0.32, 0);
+      addPart(zBase - 0.05, 'flange', [rod], [rod], [], [true]);
+
+      const coils = Math.max(4, Math.floor(L / (3.8 * scale)));
+      const wireR = Math.max(1.1, 1.35 * scale);
+      for (let c = 0; c < coils; c++) {
+        const u0 = (c + 0.2) / coils * L;
+        const u1 = (c + 0.8) / coils * L;
+        const cx = ax + tx * ((u0 + u1) * 0.5), cy = ay + ty * ((u0 + u1) * 0.5);
+        const sx = tx * 0.28 + nx * 0.96, sy = ty * 0.28 + ny * 0.96;
+        const sl = Math.hypot(sx, sy);
+        const coilPoly = makeOrientedBox(cx, cy, sx / sl, sy / sl, radius * 1.18, wireR, wireR * 0.7);
+        addPart(zBase + c * 0.002, 'spring', [coilPoly], [coilPoly], [], [true]);
+      }
+    }
+
+    function emitBiomechSpine(rc, i0, i1, radius, zBase) {
+      emitCurvedPipe(rc, i0, i1, radius * 0.52, zBase - 0.04);
+      for (let i = i0; i <= i1; i += 2) {
+        const p = rc.pts[i], t = rc.tangents[i], n = rc.normals[i];
+        const w = radius * (1.15 + 0.25 * Math.sin(i * 0.9));
+        const seg = [
+          [p[0] - t[0] * 3.0 * scale + n[0] * w * 0.72, p[1] - t[1] * 3.0 * scale + n[1] * w * 0.72],
+          [p[0] + t[0] * 2.6 * scale + n[0] * w * 1.12, p[1] + t[1] * 2.6 * scale + n[1] * w * 1.12],
+          [p[0] + t[0] * 3.4 * scale,                   p[1] + t[1] * 3.4 * scale],
+          [p[0] + t[0] * 2.6 * scale - n[0] * w * 1.12, p[1] + t[1] * 2.6 * scale - n[1] * w * 1.12],
+          [p[0] - t[0] * 3.0 * scale - n[0] * w * 0.72, p[1] - t[1] * 3.0 * scale - n[1] * w * 0.72]
+        ];
+        const det = [[
+          [p[0] - t[0] * 1.5 * scale, p[1] - t[1] * 1.5 * scale],
+          [p[0] + t[0] * 2.2 * scale, p[1] + t[1] * 2.2 * scale]
+        ]];
+        addPart(zBase + (i - i0) * 0.002, 'biomech', [seg], [seg], det, [true]);
+      }
+    }
+
+    function emitArmorPlate(rc, i0, i1, halfWid, zBase) {
+      if (i1 - i0 < 3) return;
+      const top = [], bot = [], det = [];
+      const shift = (rng() - 0.5) * halfWid * 0.5;
+      for (let i = i0; i <= i1; i++) {
+        const p = rc.pts[i], n = rc.normals[i];
+        top.push([p[0] + n[0] * (halfWid + shift), p[1] + n[1] * (halfWid + shift)]);
+        bot.push([p[0] + n[0] * (-halfWid + shift), p[1] + n[1] * (-halfWid + shift)]);
+      }
+      const poly = top.concat(bot.slice().reverse());
+      const outers = [poly];
+      const closedFlags = [true];
+
+      if (rng() < 0.45) {
+        const spine = [];
+        for (let i = i0 + 1; i < i1; i++) {
+          const p = rc.pts[i], n = rc.normals[i];
+          const cx = p[0] + n[0] * shift, cy = p[1] + n[1] * shift;
+          spine.push([cx, cy]);
+          if (i % 2 === 0) {
+            det.push([
+              [cx + n[0] * halfWid * 0.42, cy + n[1] * halfWid * 0.42],
+              [cx - n[0] * halfWid * 0.42, cy - n[1] * halfWid * 0.42]
+            ]);
+          }
+        }
+        if (spine.length >= 2) det.push(spine);
+      } else {
+        for (let i = i0 + 1; i < i1; i += 3) {
+          const p = rc.pts[i], n = rc.normals[i];
+          for (const sgn of [0.68, -0.68]) {
+            const rx = p[0] + n[0] * (shift + sgn * halfWid);
+            const ry = p[1] + n[1] * (shift + sgn * halfWid);
+            outers.push(makeCirclePoly(rx, ry, Math.max(0.9, 1.05 * scale), 6));
+            closedFlags.push(true);
+          }
+          if (rng() < 0.65) {
+            const cx = p[0] + n[0] * shift, cy = p[1] + n[1] * shift;
+            det.push([
+              [cx + n[0] * halfWid * 0.35, cy + n[1] * halfWid * 0.35],
+              [cx - n[0] * halfWid * 0.35, cy - n[1] * halfWid * 0.35]
+            ]);
+          }
+        }
+      }
+      addPart(zBase, 'plate', [poly], outers, det, closedFlags);
+    }
+
+    function emitFlangeCollar(px, py, tx, ty, pipeRadius, zBase) {
+      const w = pipeRadius * (1.42 + rng() * 0.3);
+      const hLen = (2.1 + rng() * 1.4) * scale;
+      const box = makeOrientedBox(px, py, tx, ty, hLen, w, 0.9 * scale);
+      const nx = -ty, ny = tx;
+      const det = [
+        [[px + nx * w * 0.85, py + ny * w * 0.85], [px - nx * w * 0.85, py - ny * w * 0.85]]
+      ];
+      const outers = [box];
+      const flags = [true];
+      if (w >= 4.5) {
+        for (const s of [-0.62, 0.62]) {
+          outers.push(makeCirclePoly(px + nx * w * s, py + ny * w * s, 1.0 * scale, 6));
+          flags.push(true);
+        }
+      }
+      addPart(zBase, 'flange', [box], outers, det, flags);
+    }
+
+    function emitGear(cx, cy, rOuter, zBase) {
+      const teeth = Math.max(7, Math.min(20, Math.round(rOuter * 0.95)));
+      const rRoot = rOuter * 0.80;
+      const gearPoly = [];
+      for (let i = 0; i < teeth; i++) {
+        const a0 = (i / teeth) * Math.PI * 2;
+        const step = (Math.PI * 2) / teeth;
+        const ptsA = [
+          [a0, rRoot],
+          [a0 + step * 0.16, rOuter],
+          [a0 + step * 0.46, rOuter],
+          [a0 + step * 0.62, rRoot]
+        ];
+        for (const [ang, rad] of ptsA) {
+          gearPoly.push([cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad]);
+        }
+      }
+      const rimInner = makeCirclePoly(cx, cy, rRoot * 0.74, 18);
+      const hub = makeCirclePoly(cx, cy, rRoot * 0.34, 12);
+      const axle = makeCirclePoly(cx, cy, Math.max(1.2, rRoot * 0.15), 8);
+      const det = [];
+      const numSpokes = rOuter > 13 ? 5 : 4;
+      const rot = rng() * Math.PI * 2;
+      for (let s = 0; s < numSpokes; s++) {
+        const a = rot + (s / numSpokes) * Math.PI * 2;
+        det.push([
+          [cx + Math.cos(a) * rRoot * 0.34, cy + Math.sin(a) * rRoot * 0.34],
+          [cx + Math.cos(a) * rRoot * 0.74, cy + Math.sin(a) * rRoot * 0.74]
+        ]);
+      }
+      addPart(zBase, 'gear', [gearPoly], [gearPoly, rimInner, hub, axle], det, [true, true, true, true]);
+    }
+
+    function emitGaugeOrValve(px, py, nx, ny, zBase) {
+      const stemLen = (7 + rng() * 8) * scale;
+      const gx = px + nx * stemLen, gy = py + ny * stemLen;
+      const stem = makeOrientedBox((px + gx) * 0.5, (py + gy) * 0.5, nx, ny, stemLen * 0.5, 1.3 * scale, 0);
+      const rad = (4.5 + rng() * 3.8) * scale;
+      if (rng() < 0.5) {
+        const outer = makeCirclePoly(gx, gy, rad, 16);
+        const inner = makeCirclePoly(gx, gy, rad * 0.74, 14);
+        const needleA = rng() * Math.PI * 2;
+        const det = [[
+          [gx - Math.cos(needleA) * rad * 0.2, gy - Math.sin(needleA) * rad * 0.2],
+          [gx + Math.cos(needleA) * rad * 0.62, gy + Math.sin(needleA) * rad * 0.62]
+        ]];
+        addPart(zBase, 'gauge', [stem, outer], [stem, outer, inner], det, [true, true, true]);
+      } else {
+        const rim = makeCirclePoly(gx, gy, rad, 16);
+        const hub = makeCirclePoly(gx, gy, rad * 0.32, 8);
+        const det = [
+          [[gx - rad * 0.85, gy], [gx + rad * 0.85, gy]],
+          [[gx, gy - rad * 0.85], [gx, gy + rad * 0.85]]
+        ];
+        addPart(zBase, 'gauge', [stem, rim], [stem, rim, hub], det, [true, true, true]);
+      }
+    }
+
+    function emitDrapedCable(px, py, qx, qy, thickness, zBase) {
+      const dist = Math.hypot(qx - px, qy - py);
+      if (dist < 10) return;
+      const sag = Math.min(26 * scale, dist * (0.14 + rng() * 0.16));
+      const steps = Math.max(8, Math.ceil(dist / 5));
+      const center = [];
+      for (let s = 0; s <= steps; s++) {
+        const t = s / steps;
+        const x = px + (qx - px) * t;
+        const y = py + (qy - py) * t + sag * 4 * t * (1 - t);
+        center.push([x, y]);
+      }
+      const left = [], right = [];
+      for (let i = 0; i < center.length; i++) {
+        const a = center[Math.max(0, i - 1)], b = center[Math.min(center.length - 1, i + 1)];
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        const L = Math.hypot(dx, dy) || 1;
+        const nx = -dy / L, ny = dx / L;
+        left.push([center[i][0] + nx * thickness, center[i][1] + ny * thickness]);
+        right.push([center[i][0] - nx * thickness, center[i][1] - ny * thickness]);
+      }
+      const ribbon = left.concat(right.slice().reverse());
+      addPart(zBase, 'cable', [ribbon], [ribbon], [], [true], [center]);
+    }
+
+    function emitMicroGreeble(px, py, nx, ny, zBase) {
+      const kind = rng();
+      const tx = ny, ty = -nx;
+      if (kind < 0.34) {
+        const len = (5.5 + rng() * 6.5) * scale;
+        const w0 = 1.6 * scale, w1 = 3.1 * scale;
+        const p = [
+          [px + tx * w0, py + ty * w0],
+          [px + nx * len + tx * w1, py + ny * len + ty * w1],
+          [px + nx * len - tx * w1, py + ny * len - ty * w1],
+          [px - tx * w0, py - ty * w0]
+        ];
+        const lip = makeOrientedBox(px + nx * len, py + ny * len, nx, ny, 0.9 * scale, w1 * 1.08, 0.4);
+        addPart(zBase, 'greeble', [p, lip], [p, lip], [], [true, true]);
+      } else if (kind < 0.68) {
+        const len = (6 + rng() * 8) * scale;
+        const stalk = makeOrientedBox(px + nx * len * 0.5, py + ny * len * 0.5, nx, ny, len * 0.5, 0.95 * scale, 0);
+        const cap = makeOrientedBox(px + nx * len, py + ny * len, tx, ty, 3.2 * scale, 1.15 * scale, 0.4);
+        addPart(zBase, 'greeble', [stalk, cap], [stalk, cap], [], [true, true]);
+      } else if (ny > 0.45 && rng() < 0.55) {
+        const drop = (10 + rng() * 11) * scale;
+        const chain = [[px, py], [px, py + drop * 0.55]];
+        const podCy = py + drop * 0.55 + 3.8 * scale;
+        const pod = makeCirclePoly(px, podCy, 3.8 * scale, 12);
+        const cap = makeOrientedBox(px, podCy - 3.6 * scale, 1, 0, 2.8 * scale, 1.1 * scale, 0);
+        const tip = [[px, podCy + 3.8 * scale], [px, podCy + 6.0 * scale]];
+        addPart(zBase, 'gauge', [pod, cap], [pod, cap], [chain, tip], [true, true]);
+      } else {
+        const h = (3.2 + rng() * 2.5) * scale;
+        const turret = makeOrientedBox(px + nx * h * 0.5, py + ny * h * 0.5, nx, ny, h * 0.5, 2.3 * scale, 0.5);
+        addPart(zBase, 'greeble', [turret], [turret], [], [true]);
+      }
+    }
+
+    function emitSBendPipe(px, py, qx, qy, radius, zBase) {
+      const dx = qx - px, dy = qy - py;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 14) return;
+      const nx = -dy / dist, ny = dx / dist;
+      const bend = (rng() < 0.5 ? 1 : -1) * Math.min(16 * scale, dist * 0.22);
+      const steps = Math.max(8, Math.ceil(dist / 4.5));
+      const center = [];
+      for (let s = 0; s <= steps; s++) {
+        const t = s / steps;
+        const wave = Math.sin(t * Math.PI * 2) * bend;
+        center.push([px + dx * t + nx * wave, py + dy * t + ny * wave]);
+      }
+      const left = [], right = [], det = [];
+      for (let i = 0; i < center.length; i++) {
+        const a = center[Math.max(0, i - 1)], b = center[Math.min(center.length - 1, i + 1)];
+        const tx = b[0] - a[0], ty = b[1] - a[1];
+        const L = Math.hypot(tx, ty) || 1;
+        const lnx = -ty / L, lny = tx / L;
+        left.push([center[i][0] + lnx * radius, center[i][1] + lny * radius]);
+        right.push([center[i][0] - lnx * radius, center[i][1] - lny * radius]);
+        if (i > 0 && i < center.length - 1 && rng() < hatchProb) {
+          const sgn = lny >= 0 ? 1 : -1;
+          det.push([
+            [center[i][0] + lnx * sgn * radius * 0.2, center[i][1] + lny * sgn * radius * 0.2],
+            [center[i][0] + lnx * sgn * radius * 0.92, center[i][1] + lny * sgn * radius * 0.92]
+          ]);
+        }
+      }
+      const poly = left.concat(right.slice().reverse());
+      addPart(zBase, 'pipe', [poly], [poly], det, [true]);
+      const tEnd = [dx / dist, dy / dist];
+      emitFlangeCollar(px + tEnd[0] * 3 * scale, py + tEnd[1] * 3 * scale, tEnd[0], tEnd[1], radius, zBase + 0.15);
+      emitFlangeCollar(qx - tEnd[0] * 3 * scale, qy - tEnd[1] * 3 * scale, tEnd[0], tEnd[1], radius, zBase + 0.15);
+    }
+
+    // PASS A: Spatial graph for cross-bracing struts, S-pipes & draped cables
+    const cellSize = 62;
+    const cols = Math.ceil(W / cellSize), rows = Math.ceil(H / cellSize);
+    const grid = new Map();
+    const allNodes = [];
+    for (const rc of richContours) {
+      for (let i = 0; i < rc.pts.length; i += 4) {
+        const pt = rc.pts[i];
+        const node = { cIdx: rc.cIdx, i, x: pt[0], y: pt[1], nx: rc.normals[i][0], ny: rc.normals[i][1] };
+        allNodes.push(node);
+        const gk = Math.floor(pt[1] / cellSize) * cols + Math.floor(pt[0] / cellSize);
+        let bucket = grid.get(gk);
+        if (!bucket) { bucket = []; grid.set(gk, bucket); }
+        bucket.push(node);
+      }
+    }
+
+    const sampleGrayAt = (x, y) => {
+      if (!state.grayMap) return 128;
+      const ix = Math.max(0, Math.min(W - 1, Math.round(x)));
+      const iy = Math.max(0, Math.min(H - 1, Math.round(y)));
+      return state.grayMap[iy * W + ix];
+    };
+
+    const braceStrength = state.crossBrace / 100;
+    if (braceStrength > 0.02 && allNodes.length > 4) {
+      const maxStruts = Math.round(allNodes.length * 0.52 * braceStrength * density);
+      let strutsPlaced = 0;
+      for (let attempt = 0; attempt < maxStruts * 5 && strutsPlaced < maxStruts; attempt++) {
+        const a = allNodes[Math.floor(rng() * allNodes.length)];
+        const gx = Math.floor(a.x / cellSize), gy = Math.floor(a.y / cellSize);
+        let bestB = null, bestScore = Infinity;
+
+        for (let oy = -1; oy <= 1; oy++) {
+          const ny = gy + oy;
+          if (ny < 0 || ny >= rows) continue;
+          for (let ox = -1; ox <= 1; ox++) {
+            const nx = gx + ox;
+            if (nx < 0 || nx >= cols) continue;
+            const bucket = grid.get(ny * cols + nx);
+            if (!bucket) continue;
+            for (const b of bucket) {
+              if (b.cIdx === a.cIdx && Math.abs(b.i - a.i) < 15) continue;
+              const dist = Math.hypot(b.x - a.x, b.y - a.y);
+              if (dist < 14 * scale || dist > 96 * scale) continue;
+              const g1 = sampleGrayAt(a.x * 0.75 + b.x * 0.25, a.y * 0.75 + b.y * 0.25);
+              const g2 = sampleGrayAt((a.x + b.x) * 0.5, (a.y + b.y) * 0.5);
+              const g3 = sampleGrayAt(a.x * 0.25 + b.x * 0.75, a.y * 0.25 + b.y * 0.75);
+              const maxG = Math.max(g1, g2, g3);
+              if (maxG > 220 && (dist > 36 * scale || rng() > 0.12)) continue;
+              const score = dist * 0.85 + g2 * 0.2;
+              if (score < bestScore) { bestScore = score; bestB = b; }
+            }
+          }
+        }
+
+        if (bestB) {
+          strutsPlaced++;
+          const roll = rng();
+          if (roll < 0.28) {
+            emitPiston(a.x, a.y, bestB.x, bestB.y, (2.3 + rng() * 1.6) * scale, 0.45);
+          } else if (roll < 0.52) {
+            emitSBendPipe(a.x, a.y, bestB.x, bestB.y, (2.1 + rng() * 1.7) * scale, 0.55);
+          } else if (roll < 0.72) {
+            emitSpring(a.x, a.y, bestB.x, bestB.y, (2.5 + rng() * 1.4) * scale, 0.48);
+          } else {
+            const zCab = rng() < 0.48 ? 4.2 : 0.32;
+            emitDrapedCable(a.x, a.y, bestB.x, bestB.y, (1.05 + rng() * 0.85) * scale * presetCfg.cableBoost * 0.75, zCab);
+          }
+        }
+      }
+    }
+
+    // PASS B & C: Replace every contour with mechanical modules
+    const gearHubs = [];
+    const weights = presetCfg.mods;
+    const pickModuleType = () => {
+      let r = rng(), acc = 0;
+      for (let k = 0; k < weights.length; k++) {
+        acc += weights[k];
+        if (r <= acc) return k;
+      }
+      return 0;
+    };
+
+    for (const rc of richContours) {
+      const n = rc.pts.length;
+      if (n < 3) continue;
+
+      let avgGray = 120;
+      if (state.grayMap) {
+        let s = 0, c = 0;
+        for (let i = 0; i < n; i += 3) {
+          const px = Math.max(0, Math.min(W - 1, Math.round(rc.pts[i][0])));
+          const py = Math.max(0, Math.min(H - 1, Math.round(rc.pts[i][1])));
+          s += state.grayMap[py * W + px];
+          c++;
+        }
+        if (c > 0) avgGray = s / c;
+      }
+      const toneBoost = 0.82 + (1 - avgGray / 255) * 0.52;
+
+      let cursor = 0;
+      while (cursor < n - 2) {
+        const spanSteps = Math.max(3, Math.min(n - 1 - cursor, Math.round((5 + rng() * 11) * scale)));
+        const nextIdx = Math.min(n - 1, cursor + spanSteps);
+        const pA = rc.pts[cursor], pB = rc.pts[nextIdx];
+        const chordLen = Math.hypot(pB[0] - pA[0], pB[1] - pA[1]);
+
+        const baseRad = (2.3 + rng() * 2.5) * scale * toneBoost;
+        const modType = pickModuleType();
+        const zLayer = 1.8 + rng() * 0.9;
+
+        if (modType === 0) {
+          emitCurvedPipe(rc, cursor, nextIdx, baseRad, zLayer, 0);
+        } else if (modType === 1) {
+          const sep = baseRad * 0.72;
+          emitCurvedPipe(rc, cursor, nextIdx, baseRad * 0.56, zLayer - 0.05, sep);
+          emitCurvedPipe(rc, cursor, nextIdx, baseRad * 0.56, zLayer + 0.05, -sep);
+          const mid = (cursor + nextIdx) >> 1;
+          emitFlangeCollar(rc.pts[mid][0], rc.pts[mid][1], rc.tangents[mid][0], rc.tangents[mid][1], baseRad * 1.15, zLayer + 0.25);
+        } else if (modType === 2) {
+          emitBellowsHose(rc, cursor, nextIdx, baseRad * 0.95, zLayer);
+        } else if (modType === 3 && chordLen > 13) {
+          emitPiston(pA[0], pA[1], pB[0], pB[1], baseRad * 0.95, zLayer + 0.1);
+        } else if (modType === 4 && chordLen > 13) {
+          emitSpring(pA[0], pA[1], pB[0], pB[1], baseRad * 1.0, zLayer + 0.08);
+        } else if (modType === 5) {
+          emitBiomechSpine(rc, cursor, nextIdx, baseRad * 0.95, zLayer);
+        } else {
+          emitCurvedPipe(rc, cursor, nextIdx, baseRad * 0.7, zLayer - 0.2);
+          emitArmorPlate(rc, cursor, nextIdx, baseRad * 1.38, 1.25 + rng() * 0.4);
+        }
+
+        if (nextIdx < n - 1 && rng() < 0.78 * density + 0.15) {
+          const t = rc.tangents[nextIdx];
+          emitFlangeCollar(pB[0], pB[1], t[0], t[1], baseRad, 3.1);
+        }
+
+        if (rng() < density * 0.85) {
+          const gi = cursor + Math.floor((nextIdx - cursor) * rng());
+          const gp = rc.pts[gi], gn = rc.normals[gi];
+          const side = rng() < 0.5 ? 1 : -1;
+          emitMicroGreeble(
+            gp[0] + gn[0] * side * baseRad * 0.9,
+            gp[1] + gn[1] * side * baseRad * 0.9,
+            gn[0] * side, gn[1] * side,
+            4.6
+          );
+        }
+
+        if (rng() < 0.15 * density) {
+          const vi = (cursor + nextIdx) >> 1;
+          const vp = rc.pts[vi], vn = rc.normals[vi];
+          const side = vn[1] < 0 ? 1 : -1;
+          emitGaugeOrValve(vp[0], vp[1], vn[0] * side, vn[1] * side, 3.8);
+        }
+
+        cursor = nextIdx;
+      }
+
+      // PASS D: Gears at bends & endpoints
+      for (let i = 0; i < n; i += 5) {
+        const isEnd = (i === 0 || i >= n - 5);
+        const sharpBend = rc.curv[i] > 0.62;
+        const prob = (sharpBend ? 0.48 : (isEnd ? 0.24 : 0.055)) * density * presetCfg.gearBoost;
+        if (rng() < prob) {
+          const p = rc.pts[i];
+          let tooClose = false;
+          for (const gh of gearHubs) {
+            if (Math.hypot(p[0] - gh.x, p[1] - gh.y) < gh.r + 10 * scale) { tooClose = true; break; }
+          }
+          if (!tooClose) {
+            const gr = (6.5 + rng() * 9.5) * scale;
+            const gz = rng() < 0.5 ? 1.45 : 3.55;
+            emitGear(p[0], p[1], gr, gz);
+            gearHubs.push({ x: p[0], y: p[1], r: gr });
+          }
+        }
+      }
+    }
+
+    // PASS E: Drive chains connecting nearby gears
+    for (let i = 0; i < gearHubs.length; i++) {
+      for (let j = i + 1; j < gearHubs.length; j++) {
+        const a = gearHubs[i], b = gearHubs[j];
+        const dist = Math.hypot(b.x - a.x, b.y - a.y);
+        if (dist > (a.r + b.r) * 1.3 && dist < 85 * scale && rng() < 0.38 * density) {
+          const tx = (b.x - a.x) / dist, ty = (b.y - a.y) / dist;
+          const nx = -ty, ny = tx;
+          for (const sgn of [1, -1]) {
+            const p0x = a.x + nx * sgn * a.r * 0.86, p0y = a.y + ny * sgn * a.r * 0.86;
+            const p1x = b.x + nx * sgn * b.r * 0.86, p1y = b.y + ny * sgn * b.r * 0.86;
+            const span = Math.hypot(p1x - p0x, p1y - p0y);
+            const links = Math.max(3, Math.floor(span / (4.2 * scale)));
+            for (let k = 0; k <= links; k++) {
+              const t = k / links;
+              const lx = p0x + (p1x - p0x) * t, ly = p0y + (p1y - p0y) * t;
+              const linkPoly = makeOrientedBox(lx, ly, tx, ty, 2.0 * scale, 1.25 * scale, 0.5);
+              addPart(1.38, 'chain', [linkPoly], [linkPoly], [], [true]);
+            }
+          }
+          break;
+        }
+      }
+    }
+
+    items.sort((a, b) => a.z - b.z);
+    let strokeCount = 0;
+    for (const it of items) strokeCount += it.outers.length + it.details.length + it.accents.length;
+    state.sceneItems = items;
+    state.partCount = partCount;
+    state.strokeCount = strokeCount;
+
+    assignPunkColors();
+  }
+
+  // ============================================================
+  // 5B. NEW IN V2: INDEPENDENT PUNK COLOR SPLASH & SPLATTER ENGINE
+  // ============================================================
+  function samplePhotoPunkHex(cx, cy, rng, fallbackPalette) {
+    if (!state.rgbMap) return fallbackPalette[Math.floor(rng() * fallbackPalette.length)];
+    const ix = Math.max(0, Math.min(state.W - 1, Math.round(cx)));
+    const iy = Math.max(0, Math.min(state.H - 1, Math.round(cy)));
+    const o = (iy * state.W + ix) * 4;
+    const r = state.rgbMap[o], g = state.rgbMap[o + 1], b = state.rgbMap[o + 2];
+    const [h, s] = rgbToHsl(r, g, b);
+    // If photo region is nearly grayscale (like our monochrome demos), punch in vivid punk accents
+    if (s < 0.14) {
+      return fallbackPalette[Math.floor(rng() * fallbackPalette.length)];
+    }
+    const punkH = (h + (rng() - 0.5) * 0.08 + 1) % 1;
+    const punkS = 0.90 + rng() * 0.10;
+    const punkL = 0.50 + rng() * 0.12;
+    return hslToHex(punkH, punkS, punkL);
+  }
+
+  function assignPunkColors() {
+    const rng = mulberry32(state.colorSeed);
+    const amt = state.punkAmount / 100;
+    const pal = PUNK_PALETTES[state.punkPalette] || PUNK_PALETTES.acidZine;
+    const riso = state.risoOffset;
+    const isPhoto = state.punkPalette === 'photoPunk';
+
+    // Pick a slight consistent global screenprint plate drift + tiny per-color jitter
+    const plateAngle = rng() * Math.PI * 2;
+    const baseDx = Math.cos(plateAngle) * riso;
+    const baseDy = Math.sin(plateAngle) * riso;
+
+    let colored = 0;
+    const splatters = [];
+
+    for (const item of state.sceneItems) {
+      if (amt <= 0.001 || item.fills.length === 0) {
+        item.punkColor = null;
+        item.risoDx = 0;
+        item.risoDy = 0;
+        continue;
+      }
+      const roleW = ROLE_COLOR_WEIGHT[item.role] || 1.0;
+      // Curve probability so 0% = 0, 100% = 100%, and mid values favor gears/plates/pipes
+      const prob = amt >= 0.99 ? 1.0 : Math.min(0.98, amt * roleW);
+      if (rng() < prob) {
+        const col = isPhoto
+          ? samplePhotoPunkHex(item.cx, item.cy, rng, PUNK_PALETTES.acidZine)
+          : pal[Math.floor(rng() * pal.length)];
+        item.punkColor = col;
+        // Slight per-part screenprint jitter around plate drift
+        item.risoDx = riso > 0 ? baseDx + (rng() - 0.5) * riso * 0.65 : 0;
+        item.risoDy = riso > 0 ? baseDy + (rng() - 0.5) * riso * 0.65 : 0;
+        colored++;
+
+        // Occasional subtle punk ink splatters & zine cross marks near colored focal hubs
+        if (state.punkSplatter && (item.role === 'gear' || item.role === 'plate' || item.role === 'gauge') && rng() < 0.28 * amt) {
+          const count = 2 + Math.floor(rng() * 4);
+          for (let s = 0; s < count; s++) {
+            const ang = rng() * Math.PI * 2;
+            const dist = 7 + rng() * 22 * state.partScale;
+            splatters.push({
+              kind: rng() < 0.22 ? 'cross' : 'dot',
+              x: item.cx + Math.cos(ang) * dist,
+              y: item.cy + Math.sin(ang) * dist,
+              r: 1.0 + rng() * 2.4,
+              color: col
+            });
+          }
+        }
+      } else {
+        item.punkColor = null;
+        item.risoDx = 0;
+        item.risoDy = 0;
+      }
+    }
+
+    state.coloredCount = colored;
+    state.splatters = splatters;
+  }
+
+  function renderPaletteSwatches() {
+    const strip = document.getElementById('punk-swatch-strip');
+    const pal = PUNK_PALETTES[state.punkPalette] || PUNK_PALETTES.acidZine;
+    strip.innerHTML = pal.map(hex => `<span class="swatch-dot" style="background:${hex};" title="${hex}"></span>`).join('');
+  }
+
+  // ============================================================
+  // 6. CANVAS & SVG RENDERERS (WITH PUNK RISOGRAPH FILLS & SPLATTERS)
+  // ============================================================
+  function drawPaperBackground(ctx, W, H, theme, withGrain) {
+    if (withGrain && !theme.dark) {
+      const grad = ctx.createRadialGradient(W * 0.48, H * 0.45, W * 0.08, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+      grad.addColorStop(0, theme.paperHi);
+      grad.addColorStop(0.7, theme.bg);
+      grad.addColorStop(1, theme.paperEdge);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      const rng = mulberry32(99117);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(70, 55, 75, 0.045)';
+      ctx.lineWidth = 0.7;
+      for (let i = 0; i < 240; i++) {
+        const x = rng() * W, y = rng() * H;
+        const a = rng() * Math.PI * 2, l = 4 + rng() * 14;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else {
+      ctx.fillStyle = theme.bg;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  function tracePolyPath(ctx, pts, dx = 0, dy = 0) {
+    if (!pts || pts.length < 2) return;
+    ctx.moveTo(pts[0][0] + dx, pts[0][1] + dy);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0] + dx, pts[i][1] + dy);
+  }
+
+  function renderContourToOffscreen() {
+    const W = state.W, H = state.H;
+    const c = state.contourRenderCanvas || document.createElement('canvas');
+    c.width = W; c.height = H;
+    state.contourRenderCanvas = c;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    if (state.ghostOpacity > 0 && state.photoCanvas && state.activeView === 'contour') {
+      ctx.save();
+      ctx.globalAlpha = state.ghostOpacity / 100;
+      ctx.drawImage(state.photoCanvas, 0, 0, W, H);
+      ctx.restore();
+    }
+
+    ctx.strokeStyle = '#181822';
+    ctx.lineWidth = 1.45;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (const line of state.contours) tracePolyPath(ctx, line);
+    if (state.currentStroke.length >= 2) tracePolyPath(ctx, state.currentStroke);
+    ctx.stroke();
+  }
+
+  function renderCyberToOffscreen(scaleMul = 1) {
+    const W = Math.round(state.W * scaleMul);
+    const H = Math.round(state.H * scaleMul);
+    const c = (scaleMul === 1 && state.cyberRenderCanvas) ? state.cyberRenderCanvas : document.createElement('canvas');
+    c.width = W; c.height = H;
+    if (scaleMul === 1) state.cyberRenderCanvas = c;
+    const ctx = c.getContext('2d');
+
+    const theme = THEMES[state.theme] || THEMES.gallery;
+    drawPaperBackground(ctx, W, H, theme, state.paperGrain);
+
+    ctx.save();
+    ctx.scale(scaleMul, scaleMul);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const mainW = state.lineWeight;
+    const detailW = Math.max(0.42, mainW * 0.50);
+    const punkAlpha = state.punkAlpha / 100;
+
+    // Background punk splatters behind machinery
+    if (state.punkSplatter && state.splatters.length > 0) {
+      ctx.save();
+      ctx.globalAlpha = punkAlpha * 0.72;
+      for (const sp of state.splatters) {
+        if (sp.kind === 'dot') {
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = sp.color;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(sp.x - sp.r * 1.4, sp.y - sp.r * 1.4);
+          ctx.lineTo(sp.x + sp.r * 1.4, sp.y + sp.r * 1.4);
+          ctx.moveTo(sp.x + sp.r * 1.4, sp.y - sp.r * 1.4);
+          ctx.lineTo(sp.x - sp.r * 1.4, sp.y + sp.r * 1.4);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    for (const item of state.sceneItems) {
+      // 1. Opaque paper knockout fill for crisp 3D hidden-line occlusion
+      if (item.fills.length > 0) {
+        ctx.fillStyle = theme.bg;
+        ctx.beginPath();
+        for (const poly of item.fills) {
+          tracePolyPath(ctx, poly);
+          ctx.closePath();
+        }
+        ctx.fill();
+
+        // 1b. Optional Punk Risograph Color Fill (slightly misregistered for authentic zine print feel!)
+        if (item.punkColor) {
+          ctx.save();
+          ctx.globalAlpha = punkAlpha;
+          ctx.fillStyle = item.punkColor;
+          ctx.beginPath();
+          for (const poly of item.fills) {
+            tracePolyPath(ctx, poly, item.risoDx, item.risoDy);
+            ctx.closePath();
+          }
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // 2. Primary outer ink contours
+      if (item.outers.length > 0) {
+        ctx.strokeStyle = theme.ink;
+        ctx.lineWidth = mainW;
+        ctx.beginPath();
+        for (const poly of item.outers) tracePolyPath(ctx, poly);
+        ctx.stroke();
+      }
+
+      // 3. Fine pen details & cross-hatching
+      if (item.details.length > 0) {
+        ctx.strokeStyle = theme.detail;
+        ctx.lineWidth = detailW;
+        ctx.beginPath();
+        for (const poly of item.details) tracePolyPath(ctx, poly);
+        ctx.stroke();
+      }
+
+      // 4. Optional accent centerlines (in dark neon mode)
+      if (theme.dark && item.accents.length > 0) {
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = detailW * 0.9;
+        ctx.beginPath();
+        for (const poly of item.accents) tracePolyPath(ctx, poly);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    return c;
+  }
+
+  function presentMainCanvas() {
+    const canvas = document.getElementById('main-canvas');
+    const W = state.W, H = state.H;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    if (state.activeView === 'contour') {
+      renderContourToOffscreen();
+      ctx.drawImage(state.contourRenderCanvas, 0, 0);
+    } else if (state.activeView === 'cyber') {
+      if (!state.cyberRenderCanvas) renderCyberToOffscreen(1);
+      ctx.drawImage(state.cyberRenderCanvas, 0, 0);
+    } else {
+      if (!state.cyberRenderCanvas) renderCyberToOffscreen(1);
+      renderContourToOffscreen();
+      const splitX = Math.round((state.splitPos / 100) * W);
+      ctx.drawImage(state.cyberRenderCanvas, 0, 0);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, splitX, H);
+      ctx.clip();
+      const leftSrc = state.splitLeft === 'photo' ? state.photoCanvas : state.contourRenderCanvas;
+      if (leftSrc) ctx.drawImage(leftSrc, 0, 0, W, H);
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle = '#ec4899';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+      ctx.fillStyle = '#ec4899';
+      ctx.beginPath(); ctx.arc(splitX, H * 0.5, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('↔', splitX, H * 0.5);
+      ctx.restore();
+    }
+
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById('stat-size').textContent = `${state.W} × ${state.H} px`;
+    document.getElementById('stat-contours').textContent = `${state.contours.length} paths`;
+    document.getElementById('stat-parts').textContent = `${state.partCount.toLocaleString()}`;
+    const pct = state.partCount ? Math.round((state.coloredCount / state.partCount) * 100) : 0;
+    document.getElementById('stat-colored').textContent = `${state.coloredCount.toLocaleString()} (${pct}%)`;
+  }
+
+  // ============================================================
+  // 7. TRUE VECTOR SVG EXPORTERS (INCLUDING PUNK RISOGRAPH FILLS)
+  // ============================================================
+  function ptsToSvgD(pts, close = false, dx = 0, dy = 0) {
+    if (!pts || pts.length < 2) return '';
+    const f = v => v.toFixed(2);
+    let d = `M${f(pts[0][0] + dx)},${f(pts[0][1] + dy)}`;
+    for (let i = 1; i < pts.length; i++) {
+      d += `L${f(pts[i][0] + dx)},${f(pts[i][1] + dy)}`;
+    }
+    if (close) d += 'Z';
+    return d;
+  }
+
+  function exportContourSvg() {
+    const W = state.W, H = state.H;
+    let paths = '';
+    for (const line of state.contours) {
+      const d = ptsToSvgD(line, false);
+      if (d) paths += `    <path d="${d}" />\n`;
+    }
+    return `<?xml version="1.0" encoding="UTF-8"?>\n` +
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">\n` +
+      `  <rect width="${W}" height="${H}" fill="#ffffff" />\n` +
+      `  <g id="stage-1-contours" fill="none" stroke="#111115" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">\n` +
+      paths +
+      `  </g>\n</svg>\n`;
+  }
+
+  function exportCyberpunkSvg() {
+    const W = state.W, H = state.H;
+    const theme = THEMES[state.theme] || THEMES.gallery;
+    const mainW = state.lineWeight.toFixed(2);
+    const detW = Math.max(0.42, state.lineWeight * 0.50).toFixed(2);
+    const alpha = (state.punkAlpha / 100).toFixed(2);
+    const f = v => v.toFixed(2);
+
+    const chunks = [
+      `<?xml version="1.0" encoding="UTF-8"?>`,
+      `<!-- CyberInk Mechanical Studio v2 · ${state.partCount} parts · ${state.coloredCount} punk-colored -->`,
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" stroke-linecap="round" stroke-linejoin="round">`,
+      `  <rect width="${W}" height="${H}" fill="${theme.bg}" />`
+    ];
+
+    if (state.punkSplatter && state.splatters.length > 0) {
+      chunks.push(`  <g id="punk-splatters" opacity="${(state.punkAlpha * 0.0072).toFixed(2)}">`);
+      for (const sp of state.splatters) {
+        if (sp.kind === 'dot') {
+          chunks.push(`    <circle cx="${f(sp.x)}" cy="${f(sp.y)}" r="${f(sp.r)}" fill="${sp.color}" />`);
+        } else {
+          const r = sp.r * 1.4;
+          chunks.push(`    <path fill="none" stroke="${sp.color}" stroke-width="1.1" d="M${f(sp.x - r)},${f(sp.y - r)}L${f(sp.x + r)},${f(sp.y + r)}M${f(sp.x + r)},${f(sp.y - r)}L${f(sp.x - r)},${f(sp.y + r)}" />`);
+        }
+      }
+      chunks.push(`  </g>`);
+    }
+
+    chunks.push(`  <g id="cyberpunk-mechanical-assemblage">`);
+    for (const item of state.sceneItems) {
+      let fillD = '';
+      for (const poly of item.fills) fillD += ptsToSvgD(poly, true);
+      if (fillD) chunks.push(`    <path fill="${theme.bg}" stroke="none" d="${fillD}" />`);
+
+      if (item.punkColor && item.fills.length > 0) {
+        let colorD = '';
+        for (const poly of item.fills) colorD += ptsToSvgD(poly, true, item.risoDx, item.risoDy);
+        if (colorD) chunks.push(`    <path fill="${item.punkColor}" fill-opacity="${alpha}" stroke="none" d="${colorD}" />`);
+      }
+
+      let outD = '';
+      for (const poly of item.outers) outD += ptsToSvgD(poly, false);
+      if (outD) chunks.push(`    <path fill="none" stroke="${theme.ink}" stroke-width="${mainW}" d="${outD}" />`);
+
+      let detD = '';
+      for (const poly of item.details) detD += ptsToSvgD(poly, false);
+      if (detD) chunks.push(`    <path fill="none" stroke="${theme.detail}" stroke-width="${detW}" d="${detD}" />`);
+
+      if (theme.dark && item.accents.length > 0) {
+        let accD = '';
+        for (const poly of item.accents) accD += ptsToSvgD(poly, false);
+        if (accD) chunks.push(`    <path fill="none" stroke="${theme.accent}" stroke-width="${detW}" d="${accD}" />`);
+      }
+    }
+
+    chunks.push(`  </g>`, `</svg>`);
+    return chunks.join('\n') + '\n';
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  // ============================================================
+  // 8. INTERACTIVE CONTOUR DRAW & ERASE TOOLS
+  // ============================================================
+  function pushContourUndo() {
+    state.contourUndo.push(state.contours.map(line => line.map(p => [p[0], p[1]])));
+    if (state.contourUndo.length > 20) state.contourUndo.shift();
+    document.getElementById('btn-undo-contour').disabled = false;
+  }
+
+  function eraseContoursAt(cx, cy, radius) {
+    const r2 = radius * radius;
+    const nextContours = [];
+    for (const line of state.contours) {
+      let seg = [];
+      for (let i = 0; i < line.length; i++) {
+        const dx = line[i][0] - cx, dy = line[i][1] - cy;
+        if (dx * dx + dy * dy <= r2) {
+          if (seg.length >= 3) nextContours.push(seg);
+          seg = [];
+        } else {
+          seg.push(line[i]);
+        }
+      }
+      if (seg.length >= 3) nextContours.push(seg);
+    }
+    state.contours = nextContours;
+  }
+
+  function canvasEventToCoords(e) {
+    const canvas = document.getElementById('main-canvas');
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (canvas.width / rect.width),
+      y: (e.clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+
+  // ============================================================
+  // 9. PIPELINE SCHEDULER & UI WIRING
+  // ============================================================
+  let jobTimer = null;
+  function scheduleUpdate({ reSource = false, reContour = false, reMech = true, reColorOnly = false } = {}) {
+    clearTimeout(jobTimer);
+    if (reColorOnly && !reSource && !reContour && !reMech) {
+      assignPunkColors();
+      renderCyberToOffscreen(1);
+      presentMainCanvas();
+      return;
+    }
+    document.getElementById('busy-overlay').classList.add('show');
+    jobTimer = setTimeout(() => {
+      try {
+        if (reSource) prepareSourceImage();
+        if (reSource || reContour) {
+          extractContoursFromPhoto();
+          document.getElementById('btn-undo-contour').disabled = true;
+        }
+        if (reSource || reContour || reMech) {
+          buildMechanicalDrawing();
+          renderCyberToOffscreen(1);
+        }
+        presentMainCanvas();
+      } finally {
+        document.getElementById('busy-overlay').classList.remove('show');
+      }
+    }, 18);
+  }
+
+  function setViewMode(view) {
+    state.activeView = view;
+    document.querySelectorAll('#stage-tabs button').forEach(b => {
+      b.classList.toggle('active', b.dataset.view === view);
+    });
+    document.getElementById('toolbar-contour').style.display = (view === 'contour') ? 'flex' : 'none';
+    document.getElementById('toolbar-cyber').style.display = (view !== 'contour') ? 'flex' : 'none';
+    document.getElementById('split-slider-wrap').style.display = (view === 'split') ? 'flex' : 'none';
+    document.getElementById('cyber-quick-hint').style.display = (view === 'cyber') ? 'flex' : 'none';
+
+    const canvas = document.getElementById('main-canvas');
+    canvas.classList.toggle('draw-cursor', view === 'contour' && state.contourTool !== 'view');
+    presentMainCanvas();
+  }
+
+  function loadImageFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+        state.sourceCanvas = c;
+        state.sourceName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '-').toLowerCase() || 'cyberpunk-drawing';
+        setViewMode('split');
+        scheduleUpdate({ reSource: true, reContour: true, reMech: true });
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadDemo(kind) {
+    state.sourceCanvas = createDemoSource(kind);
+    state.sourceName = `cyber-${kind}`;
+    scheduleUpdate({ reSource: true, reContour: true, reMech: true });
+  }
+
+  function wireUI() {
+    document.querySelectorAll('#stage-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => setViewMode(btn.dataset.view));
+    });
+    document.getElementById('btn-go-contour').addEventListener('click', () => setViewMode('contour'));
+    document.getElementById('btn-go-cyber').addEventListener('click', () => {
+      setViewMode('cyber');
+      scheduleUpdate({ reMech: true });
+    });
+
+    document.getElementById('file-input').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) loadImageFile(e.target.files[0]);
+      e.target.value = '';
+    });
+    const dz = document.getElementById('drop-zone');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault(); dz.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0]);
+    });
+
+    document.querySelectorAll('.demo-chip').forEach(btn => {
+      btn.addEventListener('click', () => loadDemo(btn.dataset.demo));
+    });
+
+    const bindSlider = (id, valId, fmt, fn) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        if (valId) document.getElementById(valId).textContent = fmt(el.value);
+        fn(parseFloat(el.value));
+      });
+    };
+
+    // NEW IN V2: Punk Color Controls (instantaneous re-coloring!)
+    document.getElementById('ctrl-punk-palette').addEventListener('change', (e) => {
+      state.punkPalette = e.target.value;
+      renderPaletteSwatches();
+      scheduleUpdate({ reMech: false, reColorOnly: true });
+    });
+    bindSlider('ctrl-punk-amt', 'val-punk-amt', v => `${v}%`, v => {
+      state.punkAmount = v;
+      scheduleUpdate({ reMech: false, reColorOnly: true });
+    });
+    bindSlider('ctrl-riso', 'val-riso', v => `${parseFloat(v).toFixed(1)} px`, v => {
+      state.risoOffset = v;
+      scheduleUpdate({ reMech: false, reColorOnly: true });
+    });
+    bindSlider('ctrl-punk-alpha', 'val-punk-alpha', v => `${v}%`, v => {
+      state.punkAlpha = v;
+      renderCyberToOffscreen(1);
+      presentMainCanvas();
+    });
+    document.getElementById('chk-punk-splatter').addEventListener('change', (e) => {
+      state.punkSplatter = e.target.checked;
+      scheduleUpdate({ reMech: false, reColorOnly: true });
+    });
+    document.getElementById('btn-reroll-colors').addEventListener('click', () => {
+      state.colorSeed = (state.colorSeed * 1664525 + 1013904223) >>> 0;
+      if (state.punkAmount === 0) {
+        state.punkAmount = 45;
+        document.getElementById('ctrl-punk-amt').value = 45;
+        document.getElementById('val-punk-amt').textContent = '45%';
+      }
+      scheduleUpdate({ reMech: false, reColorOnly: true });
+    });
+
+    // Stage 1 controls
+    bindSlider('ctrl-sens', 'val-sens', v => `${v}%`, v => {
+      state.sensitivity = v;
+      scheduleUpdate({ reContour: true, reMech: true });
+    });
+    bindSlider('ctrl-ribs', 'val-ribs', v => `${v}%`, v => {
+      state.darkRibs = v;
+      scheduleUpdate({ reContour: true, reMech: true });
+    });
+    bindSlider('ctrl-blur', 'val-blur', v => v, v => {
+      state.blurRadius = v;
+      scheduleUpdate({ reContour: true, reMech: true });
+    });
+    bindSlider('ctrl-minlen', 'val-minlen', v => `${v} px`, v => {
+      state.minContourLen = v;
+      scheduleUpdate({ reContour: true, reMech: true });
+    });
+
+    // Stage 1 Tools
+    const setContourTool = (t) => {
+      state.contourTool = t;
+      ['view', 'draw', 'erase'].forEach(k => {
+        document.getElementById(`tool-${k}`).classList.toggle('active-tool', k === t);
+      });
+      document.getElementById('eraser-size-wrap').style.display = (t === 'erase') ? 'inline-flex' : 'none';
+      document.getElementById('main-canvas').classList.toggle('draw-cursor', state.activeView === 'contour' && t !== 'view');
+    };
+    document.getElementById('tool-view').addEventListener('click', () => setContourTool('view'));
+    document.getElementById('tool-draw').addEventListener('click', () => setContourTool('draw'));
+    document.getElementById('tool-erase').addEventListener('click', () => setContourTool('erase'));
+    document.getElementById('ctrl-eraser').addEventListener('input', (e) => { state.eraserRadius = parseFloat(e.target.value); });
+    document.getElementById('ctrl-ghost').addEventListener('input', (e) => { state.ghostOpacity = parseFloat(e.target.value); presentMainCanvas(); });
+    document.getElementById('btn-undo-contour').addEventListener('click', () => {
+      if (!state.contourUndo.length) return;
+      state.contours = state.contourUndo.pop();
+      document.getElementById('btn-undo-contour').disabled = state.contourUndo.length === 0;
+      scheduleUpdate({ reMech: true });
+    });
+    document.getElementById('btn-reset-contour').addEventListener('click', () => {
+      scheduleUpdate({ reContour: true, reMech: true });
+    });
+
+    // Canvas pointer interaction
+    const canvas = document.getElementById('main-canvas');
+    let draggingSplit = false;
+    canvas.addEventListener('pointerdown', (e) => {
+      const pt = canvasEventToCoords(e);
+      if (state.activeView === 'split') {
+        draggingSplit = true;
+        canvas.setPointerCapture(e.pointerId);
+        state.splitPos = Math.max(5, Math.min(95, (pt.x / state.W) * 100));
+        document.getElementById('ctrl-split').value = Math.round(state.splitPos);
+        presentMainCanvas();
+        return;
+      }
+      if (state.activeView !== 'contour' || state.contourTool === 'view') return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      pushContourUndo();
+      state.isDrawing = true;
+      if (state.contourTool === 'draw') {
+        state.currentStroke = [[pt.x, pt.y]];
+      } else if (state.contourTool === 'erase') {
+        eraseContoursAt(pt.x, pt.y, state.eraserRadius);
+        state.lastErasePt = pt;
+      }
+      presentMainCanvas();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const pt = canvasEventToCoords(e);
+      if (draggingSplit) {
+        state.splitPos = Math.max(5, Math.min(95, (pt.x / state.W) * 100));
+        document.getElementById('ctrl-split').value = Math.round(state.splitPos);
+        presentMainCanvas();
+        return;
+      }
+      if (!state.isDrawing) return;
+      if (state.contourTool === 'draw') {
+        const last = state.currentStroke[state.currentStroke.length - 1];
+        if (!last || Math.hypot(pt.x - last[0], pt.y - last[1]) >= 2.5) {
+          state.currentStroke.push([pt.x, pt.y]);
+          presentMainCanvas();
+        }
+      } else if (state.contourTool === 'erase') {
+        eraseContoursAt(pt.x, pt.y, state.eraserRadius);
+        presentMainCanvas();
+      }
+    });
+
+    const finishPointer = () => {
+      if (draggingSplit) { draggingSplit = false; return; }
+      if (!state.isDrawing) return;
+      state.isDrawing = false;
+      if (state.contourTool === 'draw' && state.currentStroke.length >= 3) {
+        const clean = smoothAndResamplePolyline(state.currentStroke, 3.5);
+        if (clean.length >= 3) state.contours.push(clean);
+      }
+      state.currentStroke = [];
+      scheduleUpdate({ reMech: true });
+    };
+    canvas.addEventListener('pointerup', finishPointer);
+    canvas.addEventListener('pointercancel', finishPointer);
+
+    // Stage 2 controls
+    document.getElementById('ctrl-preset').addEventListener('change', (e) => {
+      state.preset = e.target.value;
+      scheduleUpdate({ reMech: true });
+    });
+    bindSlider('ctrl-density', 'val-density', v => `${v}%`, v => {
+      state.density = v;
+      scheduleUpdate({ reMech: true });
+    });
+    bindSlider('ctrl-scale', 'val-scale', v => `${parseFloat(v).toFixed(2)}×`, v => {
+      state.partScale = v;
+      scheduleUpdate({ reMech: true });
+    });
+    bindSlider('ctrl-brace', 'val-brace', v => `${v}%`, v => {
+      state.crossBrace = v;
+      scheduleUpdate({ reMech: true });
+    });
+    bindSlider('ctrl-wobble', 'val-wobble', v => parseFloat(v).toFixed(2), v => {
+      state.wobble = v;
+      scheduleUpdate({ reMech: true });
+    });
+    bindSlider('ctrl-hatch', 'val-hatch', v => `${v}%`, v => {
+      state.hatching = v;
+      scheduleUpdate({ reMech: true });
+    });
+    bindSlider('ctrl-weight', 'val-weight', v => `${parseFloat(v).toFixed(2)} px`, v => {
+      state.lineWeight = v;
+      renderCyberToOffscreen(1);
+      presentMainCanvas();
+    });
+    document.getElementById('ctrl-theme').addEventListener('change', (e) => {
+      state.theme = e.target.value;
+      renderCyberToOffscreen(1);
+      presentMainCanvas();
+    });
+    document.getElementById('chk-paper-grain').addEventListener('change', (e) => {
+      state.paperGrain = e.target.checked;
+      renderCyberToOffscreen(1);
+      presentMainCanvas();
+    });
+
+    // Split view controls
+    document.getElementById('ctrl-split').addEventListener('input', (e) => { state.splitPos = parseFloat(e.target.value); presentMainCanvas(); });
+    document.getElementById('ctrl-split-left').addEventListener('change', (e) => { state.splitLeft = e.target.value; presentMainCanvas(); });
+
+    // Reroll & Exports
+    document.getElementById('btn-reroll').addEventListener('click', () => {
+      state.seed = (state.seed * 1664525 + 1013904223) >>> 0;
+      scheduleUpdate({ reMech: true });
+    });
+
+    document.getElementById('btn-export-contour-svg').addEventListener('click', () => {
+      const svg = exportContourSvg();
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), `${state.sourceName}-stage1-contour.svg`);
+    });
+
+    document.getElementById('btn-export-svg').addEventListener('click', () => {
+      const svg = exportCyberpunkSvg();
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), `${state.sourceName}-cyberpunk-punk-v2.svg`);
+    });
+
+    document.getElementById('btn-export-png').addEventListener('click', () => {
+      const hiRes = renderCyberToOffscreen(2);
+      hiRes.toBlob(blob => {
+        if (blob) downloadBlob(blob, `${state.sourceName}-cyberpunk-punk-v2.png`);
+      }, 'image/png');
+    });
+  }
+
+  // Boot
+  renderPaletteSwatches();
+  wireUI();
+  loadDemo('moto');
+})();
+</script>
+</body>
+</html>
